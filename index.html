@@ -571,7 +571,8 @@ input,textarea{-webkit-touch-callout:default;-webkit-user-select:text;user-selec
 .wlpk{flex:1;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:clamp(16px,3vw,36px);padding:10px}
 .wlc{position:relative;width:clamp(220px,28vw,340px);aspect-ratio:1;padding:0;border:0;border-radius:40px;background:linear-gradient(150deg,#fff,var(--c,#ffe6c2));box-shadow:0 10px 0 var(--d,#f0c48a),inset 0 0 0 6px #fff;overflow:hidden;animation:kiIn .45s cubic-bezier(.2,1.5,.4,1) both}
 .wlc i{position:absolute;left:8%;top:6%;font-size:clamp(90px,11vw,140px);font-style:normal;line-height:1}
-.wlc img{position:absolute;right:-4%;bottom:-2%;width:62%;height:auto;filter:drop-shadow(0 4px 4px #0002)}
+.wlc img{position:absolute;right:7%;bottom:9%;width:50%;height:auto}
+.wlc img,.wlov img,.wlqh img,.wlclr img{border-radius:26px;background:#fff;box-shadow:0 0 0 6px #fff,0 6px 0 6px #0000001a}
 .wlc u{position:absolute;left:8%;bottom:8%;display:grid;place-items:center;width:28%;aspect-ratio:1;border-radius:50%;background:#ff5a5f;box-shadow:0 5px 0 #d23a40}
 .wlc u::after{content:"";margin-left:12%;border-style:solid;border-width:16px 0 16px 26px;border-color:transparent transparent transparent #fff}
 .wlc:active{transform:translateY(6px);box-shadow:0 4px 0 var(--d,#f0c48a),inset 0 0 0 6px #fff}
@@ -581,8 +582,10 @@ input,textarea{-webkit-touch-callout:default;-webkit-user-select:text;user-selec
 #wlYT,#wlYT iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .wlov{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;gap:4%;background:linear-gradient(180deg,#fff4d6,#ffe1ec)}
 .wlov[hidden]{display:none}
-.wlov img{height:78%;width:auto;filter:drop-shadow(0 6px 6px #0002);animation:flFloat 3.2s ease-in-out infinite}
+.wlov img{height:74%;width:auto;animation:flFloat 3.2s ease-in-out infinite}
 .wlov p{max-width:44%;margin:0;padding:18px 26px;border-radius:30px;background:#fff;box-shadow:0 6px 0 #f3b6cf;font:900 clamp(26px,3.6vw,48px)/1.2 "Zen Maru Gothic",sans-serif;color:#b4489a}
+.wltap{position:absolute;left:50%;top:58%;z-index:3;font-size:90px;pointer-events:none;animation:wlTap 1s ease-in-out infinite}.wltap[hidden]{display:none}
+@keyframes wlTap{50%{transform:translateY(-18px)}}
 .wlbig{width:120px;height:120px;border-radius:50%;padding:0;border:0;display:grid;place-items:center;background:#00c96b;box-shadow:0 8px 0 #00a457}
 .wlbig svg{width:60px;height:60px;fill:#fff}
 .wlct{display:flex;gap:28px}
@@ -984,6 +987,7 @@ body:has(#hs:not([hidden])) #wlt span{display:none}
  <div class="wlpk" id="wlPk"></div>
  <div class="wlpl" id="wlPl" hidden><div class="wlfr"><div id="wlYT"></div>
    <div class="wlov" id="wlIt"><img id="wlItP" alt=""><p id="wlItT"></p><button class="wlbig" id="wlGo" hidden aria-label="Play"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></button></div>
+   <div class="wltap" id="wlTap" hidden>👆</div>
    <div class="wlov" id="wlRs" hidden><img id="wlRsP" alt=""><button class="wlbig" id="wlRe" aria-label="Play"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></button></div></div>
   <div class="wlct"><button id="wlPs" aria-label="Pause">⏸</button><button id="wlEnd">おわり</button></div></div>
  <div class="wlqz" id="wlQz" hidden><div class="wlqh"><img id="wlQp" alt=""><button class="wlsp" id="wlSp" aria-label="Listen again">🔊</button></div><div class="wlch" id="wlCh"></div><div class="fld" id="wlD"></div></div>
@@ -2147,7 +2151,7 @@ $('#pzBack')?.addEventListener('click',()=>{renderGrid();view('home')});
 {const hold=el=>{let t;el.classList.add('pzHold');const off=()=>{clearTimeout(t);el.classList.remove('hold')},on=e=>{e.preventDefault();off();el.classList.add('hold');t=setTimeout(()=>{off();chime();pzParent()},3000)};
  el.addEventListener('touchstart',on,{passive:false});el.addEventListener('touchend',off);el.addEventListener('touchcancel',off);el.onpointerdown=e=>{if(e.pointerType!=='touch')on(e)};el.onpointerup=e=>{if(e.pointerType!=='touch')off()}};
  const c=$('#pzCorner');if(c){hold(c);const h=c.parentNode.querySelector('.ptitle');if(h)hold(h)}}
-const APP_VER='2026.12.18-4';// こうしん する たび に かえる（おや よう せってい に でる）
+const APP_VER='2026.12.18-5';// こうしん する たび に かえる（おや よう せってい に でる）
 function pzParent(){const cats=Object.keys(PZ.price),st=(k,v)=>`<span class="pzSt"><button data-a="${k}" data-d="-1">−</button><b>${v}</b><button data-a="${k}" data-d="1">＋</button></span>`;
  pzModal(`<h3>おや よう せってい</h3><div class="pzPar">
  <p>プリンセス <button data-a="all">ぜんいん よぶ</button><button data-a="none">さいしょに もどす</button></p>
@@ -2798,7 +2802,7 @@ function wlOpen(){A();view('wl');pick().then(()=>ws('g:pick'))}
 // YouTube IFrame Player API（よみこみ は いちど。しっぱい したら つぎ また ためす）
 let api=null;const ytApi=()=>window.YT&&YT.Player?Promise.resolve():(api??=new Promise((y,n)=>{const p=window.onYouTubeIframeAPIReady;window.onYouTubeIframeAPIReady=()=>{p&&p();y()};
  const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=n;document.head.append(s);setTimeout(()=>n('timeout'),9000)}).catch(e=>{api=null;throw e}));
-function kill(){if(P)clearInterval(P.iv);try{yp&&yp.destroy()}catch(e){}yp=null;$('#wlYT').innerHTML='';$('#wlYT').style.visibility=''}
+function kill(){if(P)clearInterval(P.iv);$('#wlTap').hidden=true;try{yp&&yp.destroy()}catch(e){}yp=null;$('#wlYT').innerHTML='';$('#wlYT').style.visibility=''}
 async function play(t){const my=++tk;P={t,L:pl(t),i:0};$('#wlPk').hidden=true;$('#wlPl').hidden=false;$('#wlRs').hidden=true;
  $('#wlIt').hidden=false;$('#wlGo').hidden=true;$('#wlItP').src=$('#wlRsP').src=pzi();$('#wlItT').textContent=t.line;
  load(my);await W(await ws('l:'+t.book)*1000+300);if(my!==tk)return;P.intro=1;go(my)}
@@ -2806,9 +2810,9 @@ function load(my){const v=P.L[P.i];if(!v)return fail(my);const c=cf(v);P.v=v;P.r
  const to=setTimeout(()=>{if(my===tk&&!P.ready)next(my)},12000);
  ytApi().then(()=>{if(my!==tk)return;yp=new YT.Player('wlYTi',{videoId:v.yt,playerVars:{playsinline:1,controls:0,fs:0,disablekb:1,iv_load_policy:3,rel:0,autoplay:0,...(c.s!=null?{start:c.s}:{}),...(c.e!=null?{end:c.e}:{})},
   events:{onReady:()=>{if(my!==tk)return;clearTimeout(to);P.ready=1;go(my)},onError:()=>{if(my===tk){clearTimeout(to);next(my)}},
-   onStateChange:e=>{if(my!==tk)return;if(e.data===1&&!P.on){P.on=1;$('#wlIt').hidden=true;mon(my)}if(e.data===0)done(my)}}})}).catch(()=>{if(my===tk){clearTimeout(to);fail(my)}})}
-// iPad で じどう さいせい が とめられたら おおきな ▶ を だす（タップ で さいせい）
-function go(my){if(!P.ready||!P.intro)return;try{yp.playVideo()}catch(e){}setTimeout(()=>{if(my===tk&&P&&!P.on&&P.ready)$('#wlGo').hidden=false},2500)}
+   onStateChange:e=>{if(my!==tk)return;if(e.data===1&&!P.on){P.on=1;$('#wlIt').hidden=$('#wlTap').hidden=true;mon(my)}if(e.data===0)done(my)}}})}).catch(()=>{if(my===tk){clearTimeout(to);fail(my)}})}
+// iPad で じどう さいせい が とめられたら プリンセス を けして YouTube の ▶ を みせ、👆 で タップ を さそう（iframe の なか を じかに タップ しないと iPad は さいせい しない）
+function go(my){if(!P.ready||!P.intro)return;try{yp.playVideo()}catch(e){}setTimeout(()=>{if(my===tk&&P&&!P.on&&P.ready){$('#wlIt').hidden=true;$('#wlTap').hidden=false}},2500)}
 $('#wlGo').addEventListener('click',()=>{try{yp.playVideo()}catch(e){}});
 // おわり の やく 1びょう まえ に プレイヤー を けして クイズ へ（YouTube の おわり がめん・かんれん どうが を みせない）
 function mon(my){const v=P.v,c=cf(v);G().last[v.yt]=Date.now();save();clearInterval(P.iv);
