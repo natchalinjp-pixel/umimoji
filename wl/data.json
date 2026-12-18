@@ -1,44 +1,425 @@
-{"_":"Watch & Learn の どうが（ホワイトリスト）。ここ だけ が データ の もと。v[0]=本命、v[1..]=予備。dur=びょう（null=未確認）。s/e=区間（null=ぜんぶ）。かえたら make_wl.py で こえ を つくりなおす（line・q・a）",
-"themes":[
-{"book":1,"en":"Actions","ja":"うごき","theme":"動作","icon":"🏃","line":"Let's walk and run!","v":[
- {"yt":"P-uznC3AmaE","title":"Walking Walking","ch":"Noodle & Pals","dur":103},
- {"yt":"ysWLALtSlHc","title":"The Parachute Dance Song","ch":"Maple Leaf Learning","dur":113}],
- "quiz":[{"w":"walk","e":"🚶","q":"Who is walking?","a":"Walk!"},{"w":"run","e":"🏃","q":"Who is running?","a":"Run!"},{"w":"stop","e":"🛑","q":"Where is stop?","a":"Stop!"}]},
-{"book":2,"en":"Weather","ja":"てんき","theme":"天気","icon":"☀️","line":"How's the weather?","v":[
- {"yt":"rD6FRDd9Hew","title":"How's The Weather?","ch":"Super Simple Songs","dur":127},
- {"yt":"YCf-PGu55Nc","title":"Do You Like Broccoli Ice Cream?","ch":"Super Simple Songs","dur":153}],
- "quiz":[{"w":"sunny","e":"☀️","q":"Which one is sunny?","a":"It's sunny!"},{"w":"rainy","e":"🌧️","q":"Which one is rainy?","a":"It's rainy!"},{"w":"cloudy","e":"☁️","q":"Which one is cloudy?","a":"It's cloudy!"}]},
-{"book":3,"en":"Family","ja":"かぞく","theme":"家族","icon":"👨‍👩‍👧","line":"Let's meet the family!","v":[
- {"yt":"yDua9ms9_eg","title":"The People In My Family","ch":"Super Simple Songs","dur":147},
- {"yt":"ecm9HEFcfdQ","title":"The Family Tree","ch":"Super Simple Songs","dur":128}],
- "quiz":[{"w":"father","e":"👨","q":"Where is father?","a":"Father!"},{"w":"mother","e":"👩","q":"Where is mother?","a":"Mother!"},{"w":"sister","e":"👧","q":"Where is sister?","a":"Sister!"}]},
-{"book":4,"en":"Jobs","ja":"おしごと","theme":"仕事","icon":"🧑‍🚒","line":"Hello! What do you do?","v":[
- {"yt":"w2ZkIlB8xDw","title":"Hello, What Do You Do?","ch":"Noodle & Pals","dur":null},
- {"yt":"k8myH9M_ngQ","title":"What's in Your Town?","ch":"ELF Learning","dur":null}],
- "quiz":[{"w":"firefighter","e":"🧑‍🚒","q":"Who is the firefighter?","a":"I'm a firefighter!"},{"w":"doctor","e":"🧑‍⚕️","q":"Who is the doctor?","a":"I'm a doctor!"},{"w":"teacher","e":"🧑‍🏫","q":"Who is the teacher?","a":"I'm a teacher!"}]},
-{"book":5,"en":"Vegetables","ja":"やさい","theme":"野菜","icon":"🥕","line":"Let's eat vegetables!","v":[
- {"yt":"tjT_nFtKTas","title":"I Love Eating Vegetables","ch":"Super Simple Songs","dur":129},
- {"yt":"LFrKYjrIDs8","title":"Rain Rain Go Away","ch":"Super Simple Songs","dur":156}],
- "quiz":[{"w":"carrot","e":"🥕","q":"Where is the carrot?","a":"Carrot!"},{"w":"cucumber","e":"🥒","q":"Where is the cucumber?","a":"Cucumber!"},{"w":"broccoli","e":"🥦","q":"Where is the broccoli?","a":"Broccoli!"}]},
-{"book":6,"en":"Traffic Lights","ja":"しんごう","theme":"信号","icon":"🚦","line":"Red light, stop!","v":[
- {"yt":"iyvDPW3IKP0","title":"Red Light, Green Light","ch":"Super Simple Songs","dur":117},
- {"yt":"xIfPQJidQHY","title":"Are You Hungry?","ch":"Super Simple Songs","dur":118}],
- "quiz":[{"w":"red light","e":"🔴","q":"Which light says stop?","a":"Red light, stop!"},{"w":"green light","e":"🟢","q":"Which light says go?","a":"Green light, go!"},{"w":"car","e":"🚗","q":"Where is the car?","a":"Car!"}]},
-{"book":7,"en":"Farm","ja":"はたけ","theme":"食べ物・感謝","icon":"🧑‍🌾","line":"Let's plant the seeds!","v":[
- {"yt":"cRhGOdqWIIo","title":"Farmer Plants the Seeds","ch":"The Kiboomers","dur":132},
- {"yt":"8lu587o8T3c","title":"The Hand Washing Song","ch":"Super Simple Songs","dur":162}],
- "quiz":[{"w":"farmer","e":"🧑‍🌾","q":"Who is the farmer?","a":"The farmer!"},{"w":"sun","e":"☀️","q":"Where is the sun?","a":"The sun!"},{"w":"rain","e":"🌧️","q":"Where is the rain?","a":"The rain!"}]},
-{"book":8,"en":"Numbers","ja":"かず","theme":"数える","icon":"🔢","line":"Let's count and move!","v":[
- {"yt":"Aq4UAss33qA","title":"Count And Move","ch":"Super Simple Songs","dur":92},
- {"yt":"efMHLkyb7ho","title":"One Potato, Two Potatoes","ch":"Super Simple Songs","dur":98}],
- "quiz":[{"w":"two","e":"⭐⭐","q":"Where are two stars?","a":"One, two! Two!"},{"w":"four","e":"⭐⭐⭐⭐","q":"Where are four stars?","a":"One, two, three, four! Four!"},{"w":"six","e":"⭐⭐⭐⭐⭐⭐","q":"Where are six stars?","a":"One, two, three, four, five, six! Six!"}]},
-{"book":9,"en":"Winter","ja":"ふゆ","theme":"冬","icon":"⛄","line":"Let's make a snowman!","v":[
- {"yt":"FczqntFwb6k","title":"I'm A Little Snowman","ch":"Super Simple Songs","dur":97},
- {"yt":"AsZwvuUmHGU","title":"Put On Your Boots","ch":"Super Simple Songs","dur":188}],
- "quiz":[{"w":"snowman","e":"⛄","q":"Where is the snowman?","a":"Snowman!"},{"w":"hat","e":"🎩","q":"Where is the hat?","a":"Hat!"},{"w":"scarf","e":"🧣","q":"Where is the scarf?","a":"Scarf!"}]},
-{"book":10,"en":"Christmas","ja":"クリスマス","theme":"クリスマス","icon":"🦌","line":"Merry Christmas!","v":[
- {"yt":"qDL2HBPy9uQ","title":"Hello Reindeer, Goodbye Snowman","ch":"Super Simple Songs","dur":103},
- {"yt":"dGpxkD-hh8Q","title":"We Wish You A Merry Christmas","ch":"Super Simple Songs","dur":116},
- {"yt":"5qlbpMB-z_c","title":"Santa's On His Way","ch":"Super Simple Songs","dur":185}],
- "quiz":[{"w":"reindeer","e":"🦌","q":"Where is the reindeer?","a":"Reindeer!"},{"w":"Santa","e":"🎅","q":"Where is Santa?","a":"Santa!"},{"w":"snowman","e":"⛄","q":"Where is the snowman?","a":"Snowman!"}]}
-]}
+{
+ "_": "Watch & Learn の どうが（ホワイトリスト）。ここ だけ が データ の もと。v[0]=本命、v[1]=予備（ホワイトリスト は この 20ほん だけ）。dur=びょう（null=未確認）。s/e=区間（null=ぜんぶ）。かえたら make_wl.py で こえ を つくりなおす（line・q・a）",
+ "themes": [
+  {
+   "book": 1,
+   "en": "Actions",
+   "ja": "うごき",
+   "theme": "動作",
+   "icon": "🏃",
+   "line": "Let's walk and run!",
+   "v": [
+    {
+     "yt": "P-uznC3AmaE",
+     "title": "Walking Walking",
+     "ch": "Noodle & Pals",
+     "dur": 103
+    },
+    {
+     "yt": "ysWLALtSlHc",
+     "title": "The Parachute Dance Song",
+     "ch": "Maple Leaf Learning",
+     "dur": 113
+    }
+   ],
+   "quiz": [
+    {
+     "w": "walk",
+     "e": "🚶",
+     "q": "Who is walking?",
+     "a": "Walk!"
+    },
+    {
+     "w": "run",
+     "e": "🏃",
+     "q": "Who is running?",
+     "a": "Run!"
+    },
+    {
+     "w": "stop",
+     "e": "🛑",
+     "q": "Where is stop?",
+     "a": "Stop!"
+    }
+   ]
+  },
+  {
+   "book": 2,
+   "en": "Weather",
+   "ja": "てんき",
+   "theme": "天気",
+   "icon": "☀️",
+   "line": "How's the weather?",
+   "v": [
+    {
+     "yt": "rD6FRDd9Hew",
+     "title": "How's The Weather?",
+     "ch": "Super Simple Songs",
+     "dur": 127
+    },
+    {
+     "yt": "YCf-PGu55Nc",
+     "title": "Do You Like Broccoli Ice Cream?",
+     "ch": "Super Simple Songs",
+     "dur": 153
+    }
+   ],
+   "quiz": [
+    {
+     "w": "sunny",
+     "e": "☀️",
+     "q": "Which one is sunny?",
+     "a": "It's sunny!"
+    },
+    {
+     "w": "rainy",
+     "e": "🌧️",
+     "q": "Which one is rainy?",
+     "a": "It's rainy!"
+    },
+    {
+     "w": "cloudy",
+     "e": "☁️",
+     "q": "Which one is cloudy?",
+     "a": "It's cloudy!"
+    }
+   ]
+  },
+  {
+   "book": 3,
+   "en": "Family",
+   "ja": "かぞく",
+   "theme": "家族",
+   "icon": "👨‍👩‍👧",
+   "line": "Let's meet the family!",
+   "v": [
+    {
+     "yt": "yDua9ms9_eg",
+     "title": "The People In My Family",
+     "ch": "Super Simple Songs",
+     "dur": 147
+    },
+    {
+     "yt": "ecm9HEFcfdQ",
+     "title": "The Family Tree",
+     "ch": "Super Simple Songs",
+     "dur": 128
+    }
+   ],
+   "quiz": [
+    {
+     "w": "father",
+     "e": "👨",
+     "q": "Where is father?",
+     "a": "Father!"
+    },
+    {
+     "w": "mother",
+     "e": "👩",
+     "q": "Where is mother?",
+     "a": "Mother!"
+    },
+    {
+     "w": "sister",
+     "e": "👧",
+     "q": "Where is sister?",
+     "a": "Sister!"
+    }
+   ]
+  },
+  {
+   "book": 4,
+   "en": "Jobs",
+   "ja": "おしごと",
+   "theme": "仕事",
+   "icon": "🧑‍🚒",
+   "line": "Hello! What do you do?",
+   "v": [
+    {
+     "yt": "w2ZkIlB8xDw",
+     "title": "Hello, What Do You Do?",
+     "ch": "Noodle & Pals",
+     "dur": null
+    },
+    {
+     "yt": "k8myH9M_ngQ",
+     "title": "What's in Your Town?",
+     "ch": "ELF Learning",
+     "dur": null
+    }
+   ],
+   "quiz": [
+    {
+     "w": "firefighter",
+     "e": "🧑‍🚒",
+     "q": "Who is the firefighter?",
+     "a": "I'm a firefighter!"
+    },
+    {
+     "w": "doctor",
+     "e": "🧑‍⚕️",
+     "q": "Who is the doctor?",
+     "a": "I'm a doctor!"
+    },
+    {
+     "w": "teacher",
+     "e": "🧑‍🏫",
+     "q": "Who is the teacher?",
+     "a": "I'm a teacher!"
+    }
+   ]
+  },
+  {
+   "book": 5,
+   "en": "Vegetables",
+   "ja": "やさい",
+   "theme": "野菜",
+   "icon": "🥕",
+   "line": "Let's eat vegetables!",
+   "v": [
+    {
+     "yt": "tjT_nFtKTas",
+     "title": "I Love Eating Vegetables",
+     "ch": "Super Simple Songs",
+     "dur": 129
+    },
+    {
+     "yt": "LFrKYjrIDs8",
+     "title": "Rain Rain Go Away",
+     "ch": "Super Simple Songs",
+     "dur": 156
+    }
+   ],
+   "quiz": [
+    {
+     "w": "carrot",
+     "e": "🥕",
+     "q": "Where is the carrot?",
+     "a": "Carrot!"
+    },
+    {
+     "w": "cucumber",
+     "e": "🥒",
+     "q": "Where is the cucumber?",
+     "a": "Cucumber!"
+    },
+    {
+     "w": "vegetables",
+     "e": "🥗",
+     "q": "Where are the vegetables?",
+     "a": "Vegetables! Yummy!"
+    }
+   ]
+  },
+  {
+   "book": 6,
+   "en": "Traffic Lights",
+   "ja": "しんごう",
+   "theme": "信号",
+   "icon": "🚦",
+   "line": "Red light, stop!",
+   "v": [
+    {
+     "yt": "iyvDPW3IKP0",
+     "title": "Red Light, Green Light",
+     "ch": "Super Simple Songs",
+     "dur": 117
+    },
+    {
+     "yt": "xIfPQJidQHY",
+     "title": "Are You Hungry?",
+     "ch": "Super Simple Songs",
+     "dur": 118
+    }
+   ],
+   "quiz": [
+    {
+     "w": "red light",
+     "e": "🔴",
+     "q": "Which light says stop?",
+     "a": "Red light, stop!"
+    },
+    {
+     "w": "green light",
+     "e": "🟢",
+     "q": "Which light says go?",
+     "a": "Green light, go!"
+    },
+    {
+     "w": "stop",
+     "e": "🛑",
+     "q": "Where is stop?",
+     "a": "Stop!"
+    }
+   ]
+  },
+  {
+   "book": 7,
+   "en": "Farm",
+   "ja": "はたけ",
+   "theme": "食べ物・感謝",
+   "icon": "🧑‍🌾",
+   "line": "Let's plant the seeds!",
+   "v": [
+    {
+     "yt": "cRhGOdqWIIo",
+     "title": "Farmer Plants the Seeds",
+     "ch": "The Kiboomers",
+     "dur": 132
+    },
+    {
+     "yt": "8lu587o8T3c",
+     "title": "The Hand Washing Song",
+     "ch": "Super Simple Songs",
+     "dur": 162
+    }
+   ],
+   "quiz": [
+    {
+     "w": "farmer",
+     "e": "🧑‍🌾",
+     "q": "Who is the farmer?",
+     "a": "The farmer!"
+    },
+    {
+     "w": "sun",
+     "e": "☀️",
+     "q": "Where is the sun?",
+     "a": "The sun!"
+    },
+    {
+     "w": "rain",
+     "e": "🌧️",
+     "q": "Where is the rain?",
+     "a": "The rain!"
+    }
+   ]
+  },
+  {
+   "book": 8,
+   "en": "Numbers",
+   "ja": "かず",
+   "theme": "数える",
+   "icon": "🔢",
+   "line": "Let's count and move!",
+   "v": [
+    {
+     "yt": "Aq4UAss33qA",
+     "title": "Count And Move",
+     "ch": "Super Simple Songs",
+     "dur": 92
+    },
+    {
+     "yt": "efMHLkyb7ho",
+     "title": "One Potato, Two Potatoes",
+     "ch": "Super Simple Songs",
+     "dur": 98
+    }
+   ],
+   "quiz": [
+    {
+     "w": "one",
+     "e": "⭐",
+     "q": "Where is one star?",
+     "a": "One!"
+    },
+    {
+     "w": "two",
+     "e": "⭐⭐",
+     "q": "Where are two stars?",
+     "a": "One, two! Two!"
+    },
+    {
+     "w": "three",
+     "e": "⭐⭐⭐",
+     "q": "Where are three stars?",
+     "a": "One, two, three! Three!"
+    }
+   ]
+  },
+  {
+   "book": 9,
+   "en": "Winter",
+   "ja": "ふゆ",
+   "theme": "冬",
+   "icon": "⛄",
+   "line": "Let's make a snowman!",
+   "v": [
+    {
+     "yt": "FczqntFwb6k",
+     "title": "I'm A Little Snowman",
+     "ch": "Super Simple Songs",
+     "dur": 97
+    },
+    {
+     "yt": "AsZwvuUmHGU",
+     "title": "Put On Your Boots",
+     "ch": "Super Simple Songs",
+     "dur": 188
+    }
+   ],
+   "quiz": [
+    {
+     "w": "snowman",
+     "e": "⛄",
+     "q": "Where is the snowman?",
+     "a": "Snowman!"
+    },
+    {
+     "w": "hat",
+     "e": "🎩",
+     "q": "Where is the hat?",
+     "a": "Hat!"
+    },
+    {
+     "w": "scarf",
+     "e": "🧣",
+     "q": "Where is the scarf?",
+     "a": "Scarf!"
+    }
+   ]
+  },
+  {
+   "book": 10,
+   "en": "Christmas",
+   "ja": "クリスマス",
+   "theme": "クリスマス",
+   "icon": "🦌",
+   "line": "Merry Christmas!",
+   "v": [
+    {
+     "yt": "qDL2HBPy9uQ",
+     "title": "Hello Reindeer, Goodbye Snowman",
+     "ch": "Super Simple Songs",
+     "dur": 103
+    },
+    {
+     "yt": "dGpxkD-hh8Q",
+     "title": "We Wish You A Merry Christmas",
+     "ch": "Super Simple Songs",
+     "dur": 116
+    }
+   ],
+   "quiz": [
+    {
+     "w": "reindeer",
+     "e": "🦌",
+     "q": "Where is the reindeer?",
+     "a": "Reindeer!"
+    },
+    {
+     "w": "Santa",
+     "e": "🎅",
+     "q": "Where is Santa?",
+     "a": "Santa!"
+    },
+    {
+     "w": "Merry Christmas",
+     "e": "🎄",
+     "q": "Where is Merry Christmas?",
+     "a": "Merry Christmas!"
+    }
+   ]
+  }
+ ]
+}
