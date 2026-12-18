@@ -2235,7 +2235,7 @@ $('#pzBack')?.addEventListener('click',()=>{renderGrid();view('home')});
 {const hold=el=>{let t;el.classList.add('pzHold');const off=()=>{clearTimeout(t);el.classList.remove('hold')},on=e=>{e.preventDefault();off();el.classList.add('hold');t=setTimeout(()=>{off();chime();pzParent()},3000)};
  el.addEventListener('touchstart',on,{passive:false});el.addEventListener('touchend',off);el.addEventListener('touchcancel',off);el.onpointerdown=e=>{if(e.pointerType!=='touch')on(e)};el.onpointerup=e=>{if(e.pointerType!=='touch')off()}};
  const c=$('#pzCorner');if(c){hold(c);const h=c.parentNode.querySelector('.ptitle');if(h)hold(h)}}
-const APP_VER='2026.12.19-5';// こうしん する たび に かえる（おや よう せってい に でる）
+const APP_VER='2026.12.19-6';// こうしん する たび に かえる（おや よう せってい に でる）
 function pzParent(){const cats=Object.keys(PZ.price),st=(k,v)=>`<span class="pzSt"><button data-a="${k}" data-d="-1">−</button><b>${v}</b><button data-a="${k}" data-d="1">＋</button></span>`;
  pzModal(`<h3>おや よう せってい</h3><div class="pzPar">
  <p>プリンセス <button data-a="all">ぜんいん よぶ</button><button data-a="none">さいしょに もどす</button></p>
@@ -2906,10 +2906,10 @@ async function play(t){const my=++tk;P={t,L:pl(t),i:0};$('#wlPk').hidden=true;$(
  load(my);await W(await ws('l:'+t.book)*1000+300);if(my!==tk)return;P.intro=1;go(my)}
 function load(my){const v=P.L[P.i];if(!v)return fail(my);const c=cf(v),st=P.pos??c.s;P.v=v;P.ready=P.on=0;kill();$('#wlYT').innerHTML='<div id="wlYTi"></div>';
  const to=setTimeout(()=>{if(my===tk&&!P.ready)next(my)},12000);
- ytApi().then(()=>{if(my!==tk)return;yp=new YT.Player('wlYTi',{videoId:v.yt,playerVars:{playsinline:1,controls:0,fs:0,disablekb:1,iv_load_policy:3,rel:0,autoplay:0,...(st!=null?{start:Math.floor(st)}:{}),...(c.e!=null?{end:c.e}:{})},
+ ytApi().then(()=>{if(my!==tk)return;yp=new YT.Player('wlYTi',{videoId:v.yt,playerVars:{playsinline:1,controls:0,fs:0,disablekb:1,iv_load_policy:3,rel:0,autoplay:0,cc_load_policy:1,cc_lang_pref:'en',hl:'en',...(st!=null?{start:Math.floor(st)}:{}),...(c.e!=null?{end:c.e}:{})},
   events:{onReady:()=>{if(my!==tk)return;clearTimeout(to);P.ready=1;go(my)},onError:()=>{if(my===tk){clearTimeout(to);next(my)}},
    onStateChange:e=>{if(my!==tk)return;const s=e.data;// PLAYING に なって から みせる。PAUSED は どこから でも すぐ けして やすみ へ（とまった プレイヤー の「その他の動画」を みせない）
-   if(s===1&&!P.on){P.on=1;$('#wlIt').hidden=$('#wlTap').hidden=true;$('#wlYT').classList.remove('tap');mon(my)}else if(s===2&&P.on)rest(my);else if(s===0&&!ad())done(my)}}})}).catch(()=>{if(my===tk){clearTimeout(to);fail(my)}})}
+   if(s===1&&!P.on){P.on=1;try{yp.setOption('captions','track',{languageCode:'en'})}catch(e){}$('#wlIt').hidden=$('#wlTap').hidden=true;$('#wlYT').classList.remove('tap');mon(my)}else if(s===2&&P.on)rest(my);else if(s===0&&!ad())done(my)}}})}).catch(()=>{if(my===tk){clearTimeout(to);fail(my)}})}
 // iPad で じどう さいせい が とめられたら プリンセス を けして YouTube の ▶ を みせ、👆 で タップ を さそう（iframe の なか を じかに タップ しないと iPad は さいせい しない）
 function go(my){if(!P.ready||!P.intro)return;try{yp.playVideo()}catch(e){}setTimeout(()=>{if(my===tk&&P&&!P.on&&P.ready){$('#wlIt').hidden=true;$('#wlYT').classList.add('tap');$('#wlTap').hidden=false}},2500)}
 $('#wlGo').addEventListener('click',()=>{try{yp.playVideo()}catch(e){}});
@@ -2959,7 +2959,7 @@ var wlParent=async()=>{const T=await wd();pvKill();
  R();let cur=null;const V=y=>T.flatMap(t=>t.v).find(v=>v.yt===y);
  $('#wlPar').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const y=b.closest('.wlr').dataset.y,v=V(y),g=G(),c=g.c[y]=g.c[y]||{},a=b.dataset.a,d=+b.dataset.d||0;
   if(a==='pv'){cur=v;pvKill();$('#wlPv').innerHTML='<div id="wlPvI"></div>';$('#wlPvB').hidden=false;const f=cf(v);
-   ytApi().then(()=>{pv=new YT.Player('wlPvI',{videoId:y,playerVars:{playsinline:1,controls:1,rel:0,iv_load_policy:3,autoplay:1,...(f.s!=null?{start:f.s}:{}),...(f.e!=null?{end:f.e}:{})}})}).catch(()=>{$('#wlPv').textContent='よみこめません（オフライン？）'});return}
+   ytApi().then(()=>{pv=new YT.Player('wlPvI',{videoId:y,playerVars:{playsinline:1,controls:1,rel:0,iv_load_policy:3,autoplay:1,cc_load_policy:1,cc_lang_pref:'en',hl:'en',...(f.s!=null?{start:f.s}:{}),...(f.e!=null?{end:f.e}:{})}})}).catch(()=>{$('#wlPv').textContent='よみこめません（オフライン？）'});return}
   if(a==='s'||a==='e'){const b0=c[a]??(a==='s'?0:v.dur??120);c[a]=Math.min(v.dur??1e4,Math.max(0,b0+d))}
   if(a==='x'){delete c.s;delete c.e}if(a==='p')c.p=c.p?0:1;if(a==='h')c.h=c.h?0:1;save();R()};
  $('#wlPvB').onclick=e=>{const b=e.target.closest('[data-n]');if(!b||!pv||!cur||!pv.getCurrentTime)return;const g=G(),c=g.c[cur.yt]=g.c[cur.yt]||{};c[b.dataset.n]=Math.round(pv.getCurrentTime()/5)*5;save();chime();R()};
