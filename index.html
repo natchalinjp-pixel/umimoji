@@ -636,11 +636,13 @@ input,textarea{-webkit-touch-callout:default;-webkit-user-select:text;user-selec
 .wlh .back{flex:none;min-height:64px;font-size:20px}
 .wlh b{flex:1;text-align:center;font:900 clamp(26px,3.4vw,40px)/1 "Zen Maru Gothic",sans-serif;color:#d0622a;text-shadow:0 2px 0 #fff}
 .wlpk{flex:1;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:clamp(16px,3vw,36px);padding:10px}
-.wlc{position:relative;width:clamp(220px,28vw,340px);aspect-ratio:1;padding:0;border:0;border-radius:40px;background:linear-gradient(150deg,#fff,var(--c,#ffe6c2));box-shadow:0 10px 0 var(--d,#f0c48a),inset 0 0 0 6px #fff;overflow:hidden;animation:kiIn .45s cubic-bezier(.2,1.5,.4,1) both}
-.wlc i{position:absolute;left:8%;top:6%;font-size:clamp(90px,11vw,140px);font-style:normal;line-height:1}
-.wlc img{position:absolute;right:7%;bottom:9%;width:50%;height:auto}
-.wlc img,.wlov img,.wlqh img,.wlclr img{border-radius:26px;background:#fff;box-shadow:0 0 0 6px #fff,0 6px 0 6px #0000001a}
-.wlc u{position:absolute;left:8%;bottom:8%;display:grid;place-items:center;width:28%;aspect-ratio:1;border-radius:50%;background:#ff5a5f;box-shadow:0 5px 0 #d23a40}
+.wlc{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;width:clamp(240px,29vw,360px);padding:14px 14px 16px;border:0;border-radius:36px;background:linear-gradient(160deg,#fff,var(--c,#ffe6c2));box-shadow:0 10px 0 var(--d,#f0c48a),inset 0 0 0 6px #fff;animation:kiIn .45s cubic-bezier(.2,1.5,.4,1) both}
+.wlc s{position:relative;display:block;width:100%;aspect-ratio:16/9;border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 0 0 5px #fff}
+.wlc s img{width:100%;height:100%;object-fit:cover;display:block}
+.wlc b{display:flex;align-items:center;gap:8px;margin-top:6px;font:900 clamp(24px,2.9vw,34px)/1.1 "Zen Maru Gothic",sans-serif;color:#d0622a;text-shadow:0 2px 0 #fff}
+.wlc b i{font-style:normal;font-size:1.3em}
+.wlc small{font:900 clamp(18px,2vw,24px)/1 "Zen Maru Gothic",sans-serif;color:#b4489a}
+.wlc u{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:26%;aspect-ratio:1;border-radius:50%;background:#ff5a5fe6;box-shadow:0 5px 0 #d23a40}
 .wlc u::after{content:"";margin-left:12%;border-style:solid;border-width:16px 0 16px 26px;border-color:transparent transparent transparent #fff}
 .wlc:active{transform:translateY(6px);box-shadow:0 4px 0 var(--d,#f0c48a),inset 0 0 0 6px #fff}
 .wlpl{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;width:100%}
@@ -2228,7 +2230,7 @@ $('#pzBack')?.addEventListener('click',()=>{renderGrid();view('home')});
 {const hold=el=>{let t;el.classList.add('pzHold');const off=()=>{clearTimeout(t);el.classList.remove('hold')},on=e=>{e.preventDefault();off();el.classList.add('hold');t=setTimeout(()=>{off();chime();pzParent()},3000)};
  el.addEventListener('touchstart',on,{passive:false});el.addEventListener('touchend',off);el.addEventListener('touchcancel',off);el.onpointerdown=e=>{if(e.pointerType!=='touch')on(e)};el.onpointerup=e=>{if(e.pointerType!=='touch')off()}};
  const c=$('#pzCorner');if(c){hold(c);const h=c.parentNode.querySelector('.ptitle');if(h)hold(h)}}
-const APP_VER='2026.12.19-1';// こうしん する たび に かえる（おや よう せってい に でる）
+const APP_VER='2026.12.19-2';// こうしん する たび に かえる（おや よう せってい に でる）
 function pzParent(){const cats=Object.keys(PZ.price),st=(k,v)=>`<span class="pzSt"><button data-a="${k}" data-d="-1">−</button><b>${v}</b><button data-a="${k}" data-d="1">＋</button></span>`;
  pzModal(`<h3>おや よう せってい</h3><div class="pzPar">
  <p>プリンセス <button data-a="all">ぜんいん よぶ</button><button data-a="none">さいしょに もどす</button></p>
@@ -2874,7 +2876,7 @@ function recs(T){const g=G(),n=Date.now(),m=new Date().getMonth()+1,bk=NOW+1;
 const COL=[['#ffe6c2','#f0c48a'],['#ffd9e6','#f3b6cf'],['#dff3ff','#a9d3f0']];
 var wlCard=()=>'<button class="duIn wlIn" id="wlIn"><i class="wlA">🎬</i><div><b>Watch &amp; Learn</b><span>Watch, sing and move!</span></div></button>';
 async function pick(){tk++;kill();P=null;$('#wlPl').hidden=$('#wlQz').hidden=$('#wlClr').hidden=true;const K=$('#wlPk');K.hidden=false;K.innerHTML='';
- const R=recs(await wd());K.innerHTML=R.map((t,j)=>`<button class="wlc" data-b="${t.book}" style="--c:${COL[j][0]};--d:${COL[j][1]};animation-delay:${j*.12}s"><i>${t.icon}</i><img src="${pzi()}" alt=""><u></u></button>`).join('')}
+ const R=recs(await wd());K.innerHTML=R.map((t,j)=>`<button class="wlc" data-b="${t.book}" style="--c:${COL[j][0]};--d:${COL[j][1]};animation-delay:${j*.12}s"><s><img src="https://i.ytimg.com/vi/${pl(t)[0].yt}/hqdefault.jpg" alt=""><u></u></s><b><i>${t.icon}</i>${t.en||''}</b><small>${t.ja||''}</small></button>`).join('')}
 function wlOpen(){A();view('wl');pick().then(()=>ws('g:pick'))}
 // YouTube IFrame Player API（よみこみ は いちど。しっぱい したら つぎ また ためす）
 let api=null;const ytApi=()=>window.YT&&YT.Player?Promise.resolve():(api??=new Promise((y,n)=>{const p=window.onYouTubeIframeAPIReady;window.onYouTubeIframeAPIReady=()=>{p&&p();y()};
