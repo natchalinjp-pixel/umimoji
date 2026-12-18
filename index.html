@@ -2228,7 +2228,7 @@ $('#pzBack')?.addEventListener('click',()=>{renderGrid();view('home')});
 {const hold=el=>{let t;el.classList.add('pzHold');const off=()=>{clearTimeout(t);el.classList.remove('hold')},on=e=>{e.preventDefault();off();el.classList.add('hold');t=setTimeout(()=>{off();chime();pzParent()},3000)};
  el.addEventListener('touchstart',on,{passive:false});el.addEventListener('touchend',off);el.addEventListener('touchcancel',off);el.onpointerdown=e=>{if(e.pointerType!=='touch')on(e)};el.onpointerup=e=>{if(e.pointerType!=='touch')off()}};
  const c=$('#pzCorner');if(c){hold(c);const h=c.parentNode.querySelector('.ptitle');if(h)hold(h)}}
-const APP_VER='2026.12.18-6';// こうしん する たび に かえる（おや よう せってい に でる）
+const APP_VER='2026.12.19-1';// こうしん する たび に かえる（おや よう せってい に でる）
 function pzParent(){const cats=Object.keys(PZ.price),st=(k,v)=>`<span class="pzSt"><button data-a="${k}" data-d="-1">−</button><b>${v}</b><button data-a="${k}" data-d="1">＋</button></span>`;
  pzModal(`<h3>おや よう せってい</h3><div class="pzPar">
  <p>プリンセス <button data-a="all">ぜんいん よぶ</button><button data-a="none">さいしょに もどす</button></p>
@@ -2955,7 +2955,7 @@ for(const p of[1,2,3,4]){for(const h of T4)TB.push([h.join('・'),{p,h}]);TB.pus
 TB.push(['あさ〜ひる',{p:5,sc:[0,1,2,3]}],['ひる〜よる',{p:5,sc:[4,5,6,7]}]);
 const TD=()=>{const t=got.tk&&typeof got.tk==='object'?got.tk:(got.tk={});t.m=t.m||{};t.o=t.o||{};return t};
 const T={tok:0,q:null,help:0},W=ms=>new Promise(r=>setTimeout(r,ms));
-let TKV=null;const tkLoad=()=>TKV??=fetch('tk/voice.json').then(r=>r.json()).then(j=>{for(const k in j)if(!VOX[k])VOX[k]=j[k]}).catch(()=>{});
+let TKV=null;const tkLoad=()=>TKV??=fetch('tk/voice.json?v=2').then(r=>r.json()).then(j=>{for(const k in j)if(!VOX[k])VOX[k]=j[k]}).catch(()=>{});
 async function tkSay(t){await tkLoad();return(await say(t))||Math.max(1.2,t.length*.2)}
 // とけい（SVG）。h=みじかい はり の じこく（0=はり なし）、ok=さいしょ から ピンク の すうじ
 const SCAL=(()=>{let d='';for(let i=0;i<=24;i++){const a=i*Math.PI/12,b=(i+.5)*Math.PI/12,p=(r,x)=>(Math.sin(x)*r).toFixed(1)+' '+(-Math.cos(x)*r).toFixed(1);d+=(i?'Q'+p(112,a-Math.PI/24)+' ':'M')+p(101,a)+' '}return d+'Z'})(),
