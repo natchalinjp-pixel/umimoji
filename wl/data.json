@@ -41,6 +41,48 @@
      "q": "Where is stop?",
      "a": "Stop!"
     }
+   ],
+   "stages": [
+    {
+     "k": "word",
+     "q": [
+      {
+       "w": "stop"
+      },
+      {
+       "w": "walk"
+      }
+     ]
+    },
+    {
+     "k": "song",
+     "q": [
+      {
+       "w": "walk",
+       "s": "Walk, walk, walk! Walk, walk, walk! Walk, walk..."
+      },
+      {
+       "w": "run",
+       "s": "Run, run, run! Run, run, run! Run, run..."
+      }
+     ]
+    },
+    {
+     "k": "talk",
+     "q": [
+      {
+       "t": "What can you do?"
+      },
+      {
+       "t": "What else can you do?"
+      }
+     ],
+     "a": {
+      "walk": "I can walk!",
+      "run": "I can run!",
+      "stop": "I can stop!"
+     }
+    }
    ]
   },
   {
@@ -82,6 +124,48 @@
      "e": "☁️",
      "q": "Which one is cloudy?",
      "a": "It's cloudy!"
+    }
+   ],
+   "stages": [
+    {
+     "k": "word",
+     "q": [
+      {
+       "w": "cloudy"
+      },
+      {
+       "w": "sunny"
+      }
+     ]
+    },
+    {
+     "k": "song",
+     "q": [
+      {
+       "w": "sunny",
+       "s": "The sun is out. It's sunny, sunny! The sun is out. It's..."
+      },
+      {
+       "w": "rainy",
+       "s": "Drip, drop, drip, drop. It's rainy, rainy! Drip, drop, drip, drop. It's..."
+      }
+     ]
+    },
+    {
+     "k": "talk",
+     "q": [
+      {
+       "t": "How's the weather?"
+      },
+      {
+       "t": "How's the weather today?"
+      }
+     ],
+     "a": {
+      "sunny": "It's sunny!",
+      "rainy": "It's rainy!",
+      "cloudy": "It's cloudy!"
+     }
     }
    ]
   },
@@ -125,6 +209,48 @@
      "q": "Where is sister?",
      "a": "Sister!"
     }
+   ],
+   "stages": [
+    {
+     "k": "word",
+     "q": [
+      {
+       "w": "father"
+      },
+      {
+       "w": "sister"
+      }
+     ]
+    },
+    {
+     "k": "song",
+     "q": [
+      {
+       "w": "mother",
+       "s": "I love my mother. I love my mother. I love my..."
+      },
+      {
+       "w": "sister",
+       "s": "This is my sister. This is my sister. This is my..."
+      }
+     ]
+    },
+    {
+     "k": "talk",
+     "q": [
+      {
+       "t": "Who is this?"
+      },
+      {
+       "t": "And who is this?"
+      }
+     ],
+     "a": {
+      "father": "This is my father!",
+      "mother": "This is my mother!",
+      "sister": "This is my sister!"
+     }
+    }
    ]
   },
   {
@@ -166,6 +292,48 @@
      "e": "🧑‍🏫",
      "q": "Who is the teacher?",
      "a": "I'm a teacher!"
+    }
+   ],
+   "stages": [
+    {
+     "k": "word",
+     "q": [
+      {
+       "w": "teacher"
+      },
+      {
+       "w": "firefighter"
+      }
+     ]
+    },
+    {
+     "k": "song",
+     "q": [
+      {
+       "w": "doctor",
+       "s": "Hello, hello! I'm a doctor. Hello, hello! I'm a..."
+      },
+      {
+       "w": "firefighter",
+       "s": "Fire, fire! Call the firefighter! Fire, fire! Call the..."
+      }
+     ]
+    },
+    {
+     "k": "talk",
+     "q": [
+      {
+       "t": "What do you do?"
+      },
+      {
+       "t": "And what do you do?"
+      }
+     ],
+     "a": {
+      "firefighter": "I'm a firefighter!",
+      "doctor": "I'm a doctor!",
+      "teacher": "I'm a teacher!"
+     }
     }
    ]
   },
@@ -209,6 +377,48 @@
      "q": "Where are the vegetables?",
      "a": "Vegetables! Yummy!"
     }
+   ],
+   "stages": [
+    {
+     "k": "word",
+     "q": [
+      {
+       "w": "vegetables"
+      },
+      {
+       "w": "carrot"
+      }
+     ]
+    },
+    {
+     "k": "song",
+     "q": [
+      {
+       "w": "carrot",
+       "s": "Crunch, crunch, carrot! Crunch, crunch, carrot! Crunch, crunch..."
+      },
+      {
+       "w": "cucumber",
+       "s": "Green, green cucumber! Green, green cucumber! Green, green..."
+      }
+     ]
+    },
+    {
+     "k": "talk",
+     "q": [
+      {
+       "t": "What do you like to eat?"
+      },
+      {
+       "t": "What else do you like?"
+      }
+     ],
+     "a": {
+      "carrot": "I like carrots!",
+      "cucumber": "I like cucumbers!",
+      "vegetables": "I like vegetables!"
+     }
+    }
    ]
   },
   {
@@ -250,6 +460,48 @@
      "e": "🛑",
      "q": "Where is the stop sign?",
      "a": "Stop sign! Stop!"
+    }
+   ],
+   "stages": [
+    {
+     "k": "word",
+     "q": [
+      {
+       "w": "stop"
+      },
+      {
+       "w": "red light"
+      }
+     ]
+    },
+    {
+     "k": "song",
+     "q": [
+      {
+       "w": "green light",
+       "s": "Go, go, go! Green light! Go, go, go! Green..."
+      },
+      {
+       "w": "red light",
+       "s": "Stop, stop, stop! Red light! Stop, stop, stop! Red..."
+      }
+     ]
+    },
+    {
+     "k": "talk",
+     "q": [
+      {
+       "t": "What do you see?"
+      },
+      {
+       "t": "What else do you see?"
+      }
+     ],
+     "a": {
+      "red light": "I see a red light!",
+      "green light": "I see a green light!",
+      "stop": "I see a stop sign!"
+     }
     }
    ]
   },
@@ -293,6 +545,48 @@
      "q": "Where is the rain?",
      "a": "The rain!"
     }
+   ],
+   "stages": [
+    {
+     "k": "word",
+     "q": [
+      {
+       "w": "farmer"
+      },
+      {
+       "w": "rain"
+      }
+     ]
+    },
+    {
+     "k": "song",
+     "q": [
+      {
+       "w": "sun",
+       "s": "Shine, shine, shine, the sun! Shine, shine, shine, the..."
+      },
+      {
+       "w": "rain",
+       "s": "Drip, drop, drip, the rain! Drip, drop, drip, the..."
+      }
+     ]
+    },
+    {
+     "k": "talk",
+     "q": [
+      {
+       "t": "What do the seeds need?"
+      },
+      {
+       "t": "What else do they need?"
+      }
+     ],
+     "a": {
+      "farmer": "The seeds need a farmer!",
+      "sun": "The seeds need the sun!",
+      "rain": "The seeds need rain!"
+     }
+    }
    ]
   },
   {
@@ -334,6 +628,48 @@
      "e": "⭐⭐⭐",
      "q": "Where are three stars?",
      "a": "One, two, three! Three!"
+    }
+   ],
+   "stages": [
+    {
+     "k": "word",
+     "q": [
+      {
+       "w": "two"
+      },
+      {
+       "w": "one"
+      }
+     ]
+    },
+    {
+     "k": "song",
+     "q": [
+      {
+       "w": "three",
+       "s": "One, two, three! One, two, three! One, two..."
+      },
+      {
+       "w": "one",
+       "s": "Three, two, one! Three, two, one! Three, two..."
+      }
+     ]
+    },
+    {
+     "k": "talk",
+     "q": [
+      {
+       "t": "How many do you want?"
+      },
+      {
+       "t": "How many now?"
+      }
+     ],
+     "a": {
+      "one": "One, please!",
+      "two": "Two, please!",
+      "three": "Three, please!"
+     }
     }
    ]
   },
@@ -377,6 +713,48 @@
      "q": "Where is the scarf?",
      "a": "Scarf!"
     }
+   ],
+   "stages": [
+    {
+     "k": "word",
+     "q": [
+      {
+       "w": "scarf"
+      },
+      {
+       "w": "snowman"
+      }
+     ]
+    },
+    {
+     "k": "song",
+     "q": [
+      {
+       "w": "snowman",
+       "s": "Roll the snow. Make a snowman! Roll the snow. Make a..."
+      },
+      {
+       "w": "hat",
+       "s": "On my head, I put my hat. On my head, I put my..."
+      }
+     ]
+    },
+    {
+     "k": "talk",
+     "q": [
+      {
+       "t": "What do you see?"
+      },
+      {
+       "t": "What else do you see?"
+      }
+     ],
+     "a": {
+      "snowman": "I see a snowman!",
+      "hat": "I see a hat!",
+      "scarf": "I see a scarf!"
+     }
+    }
    ]
   },
   {
@@ -418,6 +796,48 @@
      "e": "🎄",
      "q": "Where is Merry Christmas?",
      "a": "Merry Christmas!"
+    }
+   ],
+   "stages": [
+    {
+     "k": "word",
+     "q": [
+      {
+       "w": "Merry Christmas"
+      },
+      {
+       "w": "reindeer"
+      }
+     ]
+    },
+    {
+     "k": "song",
+     "q": [
+      {
+       "w": "reindeer",
+       "s": "Hello, reindeer! Hello, reindeer! Hello..."
+      },
+      {
+       "w": "Santa",
+       "s": "Ho, ho, ho! Here comes Santa! Ho, ho, ho! Here comes..."
+      }
+     ]
+    },
+    {
+     "k": "talk",
+     "q": [
+      {
+       "t": "Who do you see?"
+      },
+      {
+       "t": "What do you see?"
+      }
+     ],
+     "a": {
+      "reindeer": "I see a reindeer!",
+      "Santa": "I see Santa!",
+      "Merry Christmas": "Merry Christmas to you!"
+     }
     }
    ]
   }
