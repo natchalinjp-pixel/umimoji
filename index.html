@@ -2230,7 +2230,7 @@ $('#pzBack')?.addEventListener('click',()=>{renderGrid();view('home')});
 {const hold=el=>{let t;el.classList.add('pzHold');const off=()=>{clearTimeout(t);el.classList.remove('hold')},on=e=>{e.preventDefault();off();el.classList.add('hold');t=setTimeout(()=>{off();chime();pzParent()},3000)};
  el.addEventListener('touchstart',on,{passive:false});el.addEventListener('touchend',off);el.addEventListener('touchcancel',off);el.onpointerdown=e=>{if(e.pointerType!=='touch')on(e)};el.onpointerup=e=>{if(e.pointerType!=='touch')off()}};
  const c=$('#pzCorner');if(c){hold(c);const h=c.parentNode.querySelector('.ptitle');if(h)hold(h)}}
-const APP_VER='2026.12.19-2';// こうしん する たび に かえる（おや よう せってい に でる）
+const APP_VER='2026.12.19-3';// こうしん する たび に かえる（おや よう せってい に でる）
 function pzParent(){const cats=Object.keys(PZ.price),st=(k,v)=>`<span class="pzSt"><button data-a="${k}" data-d="-1">−</button><b>${v}</b><button data-a="${k}" data-d="1">＋</button></span>`;
  pzModal(`<h3>おや よう せってい</h3><div class="pzPar">
  <p>プリンセス <button data-a="all">ぜんいん よぶ</button><button data-a="none">さいしょに もどす</button></p>
@@ -2859,8 +2859,8 @@ function ybEnd(){yBusy=true;ym=0;gSt=null;const g=got.sg=got.sg||{},i=stgI;stgI=
 {
 let WD=null,WV=null,P=null,yp=null,pv=null,tk=0;
 const G=()=>{const g=got.wl=got.wl||{};for(const k of['c','last','cw','cq','m'])g[k]=g[k]||{};g.h=g.h||[];return g};
-const wd=()=>WD??=fetch('wl/data.json').then(r=>r.json()).then(j=>j.themes).catch(()=>(WD=null,[]));
-const wv=()=>WV??=fetch('wl/voice.json').then(r=>r.json()).catch(()=>({}));
+const wd=()=>WD??=fetch('wl/data.json?v='+APP_VER).then(r=>r.json()).then(j=>j.themes).catch(()=>(WD=null,[]));
+const wv=()=>WV??=fetch('wl/voice.json?v='+APP_VER).then(r=>r.json()).catch(()=>({}));
 async function ws(k){const t='wl:'+k;try{if(!VB[t]){const b=(await wv())[k];if(!b)return 1;VB[t]=await A().decodeAudioData(Uint8Array.from(atob(b),c=>c.charCodeAt(0)).buffer);VOX[t]=1}return(await say(t))||1}catch(e){return 1}}
 const W=ms=>new Promise(r=>setTimeout(r,ms)),shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const pzi=()=>{try{return pzCard(pzCur())}catch(e){return KSB}};// えらんでいる／よんだ プリンセス だけ
