@@ -236,20 +236,20 @@
     {
      "w": "red light",
      "e": "🔴",
-     "q": "Which light says stop?",
+     "q": "Which one is the red light?",
      "a": "Red light, stop!"
     },
     {
      "w": "green light",
      "e": "🟢",
-     "q": "Which light says go?",
+     "q": "Which one is the green light?",
      "a": "Green light, go!"
     },
     {
      "w": "stop",
      "e": "🛑",
-     "q": "Where is stop?",
-     "a": "Stop!"
+     "q": "Where is the stop sign?",
+     "a": "Stop sign! Stop!"
     }
    ]
   },
