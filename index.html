@@ -689,6 +689,8 @@ input,textarea{-webkit-touch-callout:default;-webkit-user-select:text;user-selec
 .wls.lock{background:#eee;box-shadow:0 8px 0 #cfcfcf}.wls.lock i{filter:grayscale(1);opacity:.35}
 .wls em,.wls b{position:absolute;font-style:normal;font-size:.5em}.wls em{right:-6px;top:-10px}.wls b{right:-4px;bottom:-6px}
 .wlct #wlFin{background:#9a78e8;box-shadow:0 7px 0 #7556c4}
+.wlmic{min-width:140px;min-height:140px;border-radius:50%;border:0;font-size:70px;background:#ff7eb6;box-shadow:0 7px 0 #e0559a,0 0 0 8px #ffd84d;animation:wlTurn 1s ease-in-out infinite}.wlmic[hidden]{display:none}
+.wlmic.hear{background:#3fbf95;box-shadow:0 7px 0 #2a9a76,0 0 0 12px #b8f5dc}/* こえ が きこえた */
 .wlqh img.turn{animation:wlTurn 1s ease-in-out infinite;filter:drop-shadow(0 0 16px #ffd84d)}@keyframes wlTurn{50%{transform:scale(1.08)}}
 .wlclr[hidden]{display:none}
 .wlclr>div{display:grid;justify-items:center;gap:14px;padding:22px 30px;background:#fff;border-radius:40px;box-shadow:0 10px 0 #0000001a}
@@ -1082,7 +1084,7 @@ body:has(#hs:not([hidden])) #wlt span{display:none}
    <div class="wlov" id="wlIt"><img id="wlItP" alt=""><p id="wlItT"></p><button class="wlbig" id="wlGo" hidden aria-label="Play"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></button></div>
    <div class="wlov" id="wlRs" hidden><img id="wlRsP" alt=""><button class="wlbig" id="wlRe" aria-label="Play"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></button></div></div>
   <div class="wlct"><div class="wltap" id="wlTap" hidden>👆</div><button id="wlPs" aria-label="Pause">⏸</button><button id="wlEnd">おわり</button></div></div>
- <div class="wlqz" id="wlQz" hidden><div class="wlqh"><img id="wlQp" alt=""><button class="wlsp" id="wlSp" aria-label="Listen again">🔊</button></div><div class="wlch" id="wlCh"></div><div class="fld" id="wlD"></div></div>
+ <div class="wlqz" id="wlQz" hidden><div class="wlqh"><img id="wlQp" alt=""><button class="wlsp" id="wlSp" aria-label="Listen again">🔊</button><button class="wlmic" id="wlMic" hidden aria-label="Say it">🎤</button></div><div class="wlch" id="wlCh"></div><div class="fld" id="wlD"></div></div>
  <div class="wlmp" id="wlMp" hidden><img id="wlMpP" alt=""><div class="wlms" id="wlMs"></div><div class="wlct"><button id="wlAgn">🎬 もういちど みる</button><button id="wlFin">おわり</button></div></div>
  <div class="wlclr" id="wlClr" hidden><div><img id="wlClP" alt=""><p class="kist"><span>⭐</span><span>⭐</span><span>⭐</span></p><button class="wlbig" id="wlOk" aria-label="OK"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></button></div></div>
 </section>
@@ -2252,7 +2254,7 @@ $('#pzBack')?.addEventListener('click',()=>{renderGrid();view('home')});
 {const hold=el=>{let t;el.classList.add('pzHold');const off=()=>{clearTimeout(t);el.classList.remove('hold')},on=e=>{e.preventDefault();off();el.classList.add('hold');t=setTimeout(()=>{off();chime();pzParent()},3000)};
  el.addEventListener('touchstart',on,{passive:false});el.addEventListener('touchend',off);el.addEventListener('touchcancel',off);el.onpointerdown=e=>{if(e.pointerType!=='touch')on(e)};el.onpointerup=e=>{if(e.pointerType!=='touch')off()}};
  const c=$('#pzCorner');if(c){hold(c);const h=c.parentNode.querySelector('.ptitle');if(h)hold(h)}}
-const APP_VER='2026.12.19-11';// こうしん する たび に かえる（おや よう せってい に でる）
+const APP_VER='2026.12.19-12';// こうしん する たび に かえる（おや よう せってい に でる）
 function pzParent(){const cats=Object.keys(PZ.price),st=(k,v)=>`<span class="pzSt"><button data-a="${k}" data-d="-1">−</button><b>${v}</b><button data-a="${k}" data-d="1">＋</button></span>`;
  pzModal(`<h3>おや よう せってい</h3><div class="pzPar">
  <p>プリンセス <button data-a="all">ぜんいん よぶ</button><button data-a="none">さいしょに もどす</button></p>
@@ -2911,7 +2913,7 @@ function recs(T){const g=G(),n=Date.now(),m=new Date().getMonth()+1,bk=NOW+1;
  .filter(Boolean).sort((a,b)=>{for(let i=0;i<a.k.length;i++)if(a.k[i]!==b.k[i])return b.k[i]-a.k[i];return 0}).slice(0,3).map(x=>x.t)}
 const COL=[['#ffe6c2','#f0c48a'],['#ffd9e6','#f3b6cf'],['#dff3ff','#a9d3f0']];
 var wlCard=()=>'<button class="duIn wlIn" id="wlIn"><i class="wlA">🎬</i><div><b>Watch &amp; Learn</b><span>Watch, sing and move!</span></div></button>';
-async function pick(){tk++;kill();P=null;$('#wlMp').hidden=$('#wlPl').hidden=$('#wlQz').hidden=$('#wlClr').hidden=true;const K=$('#wlPk');K.hidden=false;K.innerHTML='';
+async function pick(){tk++;kill();try{micStop()}catch(e){}P=null;$('#wlMp').hidden=$('#wlPl').hidden=$('#wlQz').hidden=$('#wlClr').hidden=true;const K=$('#wlPk');K.hidden=false;K.innerHTML='';
  const T=await wd(),R=recs(T),g=G(),seen=t=>t.v.some(v=>g.cw[v.yt])||g.h.some(x=>x.b===t.book),// みた＝さいご まで みた か クイズ を した
   card=(t,j,c)=>`<button class="wlc${c}" data-b="${t.book}" style="--c:${COL[j%3][0]};--d:${COL[j%3][1]};animation-delay:${j*.08}s">${seen(t)?'<em>✓ みたよ</em>':''}<s><img src="https://i.ytimg.com/vi/${pl(t)[0].yt}/hqdefault.jpg" alt=""><u></u></s><b><i>${t.icon}</i>${t.en||''}</b><small>${t.ja||''}</small></button>`,
   M=T.filter(t=>seen(t)&&!R.includes(t)&&pl(t).length);// みた どうが は いつでも みかえせる よう に した に のこす
@@ -2950,7 +2952,7 @@ $('#wlEnd').addEventListener('click',()=>{if(!P||P.q)return;kill();map()});
 const SI=['👀','🎵','💬','🙌','🔍','🔢','🎤','💖'];
 const sd=t=>G().st[t.book]=G().st[t.book]||[];
 const can=(t,i)=>!!(t.stages||[])[i]&&(i===0||sd(t).includes(i-1));
-function map(){const my=++tk,t=P.t,c=sd(t);kill();P.q=null;$('#wlPl').hidden=$('#wlQz').hidden=$('#wlClr').hidden=true;$('#wlMp').hidden=false;$('#wlMpP').src=pzi();
+function map(){micStop();const my=++tk,t=P.t,c=sd(t);kill();P.q=null;$('#wlPl').hidden=$('#wlQz').hidden=$('#wlClr').hidden=true;$('#wlMp').hidden=false;$('#wlMpP').src=pzi();
  $('#wlMs').innerHTML=SI.map((x,i)=>{const d=c.includes(i),o=can(t,i);return`<button class="wls${d?' done':''}${o?'':' lock'}${o&&!d?' now':''}" data-i="${i}" style="animation-delay:${i*.06}s"${o?'':' disabled'}><i>${x}</i>${d?'<em>⭐</em>':''}${o?'':'<b>🔒</b>'}</button>`}).join('');
  setTimeout(()=>{if(my===tk)ws('g:map')},400)}
 $('#wlMs').addEventListener('click',e=>{const b=e.target.closest('.wls');if(!b||b.disabled||!P)return;A();stage(+b.dataset.i)});
@@ -2959,7 +2961,7 @@ $('#wlFin').addEventListener('click',()=>pick());
 function stage(i){const my=++tk;P.s=i;P.S=P.t.stages[i];$('#wlMp').hidden=true;$('#wlQz').hidden=false;$('#wlQp').src=pzi();P.q=P.S.q;P.k=0;P.ok=[];qz(my)}
 // こえ: たんご=もんだい、うた=プリンセス が とちゅう まで、かいわ=しつもん（こたえた あと は その ぶん）
 const qk=()=>{const b=P.t.book,q=P.q[P.k],k=P.S.k;return k==='word'?'q:'+b+':'+q.w:k==='song'?'s:'+b+':'+P.k:P.said?'r:'+b+':'+P.said:'t:'+b+':'+P.k};
-function qz(my){P.miss=0;P.busy=0;P.said=null;$('#wlQp').classList.remove('turn');$('#wlD').innerHTML=P.q.map((_,j)=>`<i class="${j<P.k?'on':''}"></i>`).join('');
+function qz(my){P.miss=0;P.busy=0;P.said=null;clearInterval(mz);$('#wlMic').hidden=true;$('#wlQp').classList.remove('turn');$('#wlD').innerHTML=P.q.map((_,j)=>`<i class="${j<P.k?'on':''}"></i>`).join('');
  $('#wlCh').innerHTML=shuf(P.t.quiz).map((x,j)=>`<button class="wlo${!x.i&&/⭐/.test(x.e)?' n':''}" data-w="${x.w}" style="animation-delay:${j*.1}s">${x.i?`<img src="wl/img/${x.i}?v=${APP_VER}" alt="">`:x.e}</button>`).join('');
  setTimeout(()=>{if(my===tk)ws(qk())},500)}
 $('#wlSp').addEventListener('click',()=>{if(P&&P.q&&!P.busy)ws(qk())});
@@ -2967,14 +2969,24 @@ const joy=()=>{const I=$('#wlQp');I.classList.remove('joy');void I.offsetWidth;I
 const nx=my=>{if(my!==tk)return;if(++P.k<P.q.length)qz(my);else win(my)};
 $('#wlCh').addEventListener('click',async e=>{const b=e.target.closest('.wlo');if(!b||!P||!P.q||P.busy||P.said)return;const q=P.q[P.k],my=tk,g=G(),bk=P.t.book,w=b.dataset.w;
  if(P.S.k==='talk'){// かいわ: どれ を えらんでも OK（さいてん なし）。ぶん を よむ → Your turn! → いえたら プリンセス を タップ
-  P.busy=1;P.said=w;b.classList.add('ok');chime();joy();await W(300);await W(await ws(qk())*1000+300);if(my!==tk)return;await W(await ws('g:turn')*1000);if(my!==tk)return;$('#wlQp').classList.add('turn');P.busy=0;return}
+  P.busy=1;P.said=w;b.classList.add('ok');chime();joy();await W(300);await W(await ws(qk())*1000+300);if(my!==tk)return;await W(await ws('g:turn')*1000);if(my!==tk)return;$('#wlQp').classList.add('turn');P.busy=0;micOn(my);return}
  if(w!==q.w){b.classList.remove('wig');void b.offsetWidth;b.classList.add('wig');const k=bk+':'+q.w;g.m[k]=(g.m[k]||0)+1;save();
   if(++P.miss>=2)$(`#wlCh .wlo[data-w="${q.w}"]`).classList.add('hint');ws(qk());return}
  P.busy=1;P.ok.push(P.miss?0:1);b.classList.remove('hint');b.classList.add('ok');chime();joy();
  if(!P.miss&&g.m[bk+':'+q.w])g.m[bk+':'+q.w]--;// できたら にがて を へらす
  await W(400);const d=await ws('a:'+bk+':'+q.w);await W(d*1000+600);nx(my)});
-$('#wlQp').addEventListener('click',async()=>{if(!P||!P.said||P.busy)return;const my=tk;P.busy=1;$('#wlQp').classList.remove('turn');joy();chime();P.ok.push(1);await W(await ws('g:good')*1000+300);nx(my)});
-async function win(my){const g=G(),b=P.t.book,c=sd(P.t);$('#wlD').innerHTML=P.q.map(()=>'<i class="on"></i>').join('');
+// まねっこ（2026-12-19 なおし）: 🎤 が でて、こえ が きこえたら じどう で つぎ へ。🎤・プリンセス の タップ でも すすむ（マイク が つかえない とき）。ろくおん・ほぞん は しない
+let ms=null,mz=null;
+const micStop=()=>{clearInterval(mz);if(ms){ms.getTracks().forEach(x=>x.stop());ms=null}};
+async function micOn(my){const B=$('#wlMic');B.hidden=false;B.classList.remove('hear');
+ try{ms=ms||await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){return}
+ if(my!==tk||!P||!P.said||P.busy)return;const c=A(),an=c.createAnalyser(),src=c.createMediaStreamSource(ms);an.fftSize=1024;src.connect(an);const d=new Uint8Array(an.fftSize);let n=0;clearInterval(mz);
+ mz=setInterval(()=>{if(my!==tk||!P||!P.said||P.busy){clearInterval(mz);try{src.disconnect()}catch(e){}return}an.getByteTimeDomainData(d);let q=0;for(const v of d)q+=(v-128)**2;
+  if(Math.sqrt(q/d.length)>12){B.classList.add('hear');if(++n>=4)said()}else n=Math.max(0,n-1)},100)}
+$('#wlMic').addEventListener('click',()=>said());
+$('#wlQp').addEventListener('click',()=>said());
+async function said(){if(!P||!P.said||P.busy)return;const my=tk;P.busy=1;clearInterval(mz);$('#wlMic').hidden=true;$('#wlQp').classList.remove('turn');joy();chime();P.ok.push(1);await W(await ws('g:good')*1000+300);nx(my)}
+async function win(my){micStop();const g=G(),b=P.t.book,c=sd(P.t);$('#wlD').innerHTML=P.q.map(()=>'<i class="on"></i>').join('');
  g.h.push({d:today(),yt:P.v&&P.v.yt,b,s:P.s,ok:P.ok});if(g.h.length>200)g.h.splice(0,g.h.length-200);
  learned();P.pg=0;if(!c.includes(P.s)){c.push(P.s);coin(1,true);if(c.length>=8&&!g.bn[b]){g.bn[b]=1;P.pg=gameClear(true,2)}}save();// さいプレイ・さいしちょう では ふえない
  fanfare();$('#wlClP').src=pzi();await W(700);if(my!==tk)return;$('#wlClr').hidden=false;ws('g:great')}

@@ -47,10 +47,13 @@
      "k": "word",
      "q": [
       {
-       "w": "stop"
+       "w": "walk"
       },
       {
-       "w": "walk"
+       "w": "run"
+      },
+      {
+       "w": "stop"
       }
      ]
     },
@@ -131,10 +134,13 @@
      "k": "word",
      "q": [
       {
-       "w": "cloudy"
+       "w": "sunny"
       },
       {
-       "w": "sunny"
+       "w": "rainy"
+      },
+      {
+       "w": "cloudy"
       }
      ]
     },
@@ -218,6 +224,9 @@
        "w": "father"
       },
       {
+       "w": "mother"
+      },
+      {
        "w": "sister"
       }
      ]
@@ -299,10 +308,13 @@
      "k": "word",
      "q": [
       {
-       "w": "teacher"
+       "w": "firefighter"
       },
       {
-       "w": "firefighter"
+       "w": "doctor"
+      },
+      {
+       "w": "teacher"
       }
      ]
     },
@@ -383,10 +395,13 @@
      "k": "word",
      "q": [
       {
-       "w": "vegetables"
+       "w": "carrot"
       },
       {
-       "w": "carrot"
+       "w": "cucumber"
+      },
+      {
+       "w": "vegetables"
       }
      ]
     },
@@ -467,10 +482,13 @@
      "k": "word",
      "q": [
       {
-       "w": "stop"
+       "w": "red light"
       },
       {
-       "w": "red light"
+       "w": "green light"
+      },
+      {
+       "w": "stop"
       }
      ]
     },
@@ -554,6 +572,9 @@
        "w": "farmer"
       },
       {
+       "w": "sun"
+      },
+      {
        "w": "rain"
       }
      ]
@@ -635,10 +656,13 @@
      "k": "word",
      "q": [
       {
+       "w": "one"
+      },
+      {
        "w": "two"
       },
       {
-       "w": "one"
+       "w": "three"
       }
      ]
     },
@@ -719,10 +743,13 @@
      "k": "word",
      "q": [
       {
-       "w": "scarf"
+       "w": "snowman"
       },
       {
-       "w": "snowman"
+       "w": "hat"
+      },
+      {
+       "w": "scarf"
       }
      ]
     },
@@ -803,10 +830,13 @@
      "k": "word",
      "q": [
       {
-       "w": "Merry Christmas"
+       "w": "reindeer"
       },
       {
-       "w": "reindeer"
+       "w": "Santa"
+      },
+      {
+       "w": "Merry Christmas"
       }
      ]
     },
