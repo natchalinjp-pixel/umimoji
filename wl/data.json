@@ -27,19 +27,22 @@
      "w": "walk",
      "e": "🚶",
      "q": "Who is walking?",
-     "a": "Walk!"
+     "a": "Walk!",
+     "i": "wl-book01-walk.webp"
     },
     {
      "w": "run",
      "e": "🏃",
      "q": "Who is running?",
-     "a": "Run!"
+     "a": "Run!",
+     "i": "wl-book01-run.webp"
     },
     {
      "w": "stop",
      "e": "🛑",
      "q": "Where is stop?",
-     "a": "Stop!"
+     "a": "Stop!",
+     "i": "wl-book01-stop.webp"
     }
    ],
    "stages": [
@@ -114,19 +117,22 @@
      "w": "sunny",
      "e": "☀️",
      "q": "Which one is sunny?",
-     "a": "It's sunny!"
+     "a": "It's sunny!",
+     "i": "wl-book02-sunny.webp"
     },
     {
      "w": "rainy",
      "e": "🌧️",
      "q": "Which one is rainy?",
-     "a": "It's rainy!"
+     "a": "It's rainy!",
+     "i": "wl-book02-rainy.webp"
     },
     {
      "w": "cloudy",
      "e": "☁️",
      "q": "Which one is cloudy?",
-     "a": "It's cloudy!"
+     "a": "It's cloudy!",
+     "i": "wl-book02-cloudy.webp"
     }
    ],
    "stages": [
@@ -201,19 +207,22 @@
      "w": "father",
      "e": "👨",
      "q": "Where is father?",
-     "a": "Father!"
+     "a": "Father!",
+     "i": "wl-book03-father.webp"
     },
     {
      "w": "mother",
      "e": "👩",
      "q": "Where is mother?",
-     "a": "Mother!"
+     "a": "Mother!",
+     "i": "wl-book03-mother.webp"
     },
     {
      "w": "sister",
      "e": "👧",
      "q": "Where is sister?",
-     "a": "Sister!"
+     "a": "Sister!",
+     "i": "wl-book03-sister.webp"
     }
    ],
    "stages": [
@@ -288,19 +297,22 @@
      "w": "firefighter",
      "e": "🧑‍🚒",
      "q": "Who is the firefighter?",
-     "a": "I'm a firefighter!"
+     "a": "I'm a firefighter!",
+     "i": "wl-book04-firefighter.webp"
     },
     {
      "w": "doctor",
      "e": "🧑‍⚕️",
      "q": "Who is the doctor?",
-     "a": "I'm a doctor!"
+     "a": "I'm a doctor!",
+     "i": "wl-book04-doctor.webp"
     },
     {
      "w": "teacher",
      "e": "🧑‍🏫",
      "q": "Who is the teacher?",
-     "a": "I'm a teacher!"
+     "a": "I'm a teacher!",
+     "i": "wl-book04-teacher.webp"
     }
    ],
    "stages": [
@@ -375,19 +387,22 @@
      "w": "carrot",
      "e": "🥕",
      "q": "Where is the carrot?",
-     "a": "Carrot!"
+     "a": "Carrot!",
+     "i": "wl-book05-carrot.webp"
     },
     {
      "w": "cucumber",
      "e": "🥒",
      "q": "Where is the cucumber?",
-     "a": "Cucumber!"
+     "a": "Cucumber!",
+     "i": "wl-book05-cucumber.webp"
     },
     {
      "w": "vegetables",
      "e": "🥗",
      "q": "Where are the vegetables?",
-     "a": "Vegetables! Yummy!"
+     "a": "Vegetables! Yummy!",
+     "i": "wl-book05-vegetables.webp"
     }
    ],
    "stages": [
@@ -462,19 +477,22 @@
      "w": "red light",
      "e": "🔴",
      "q": "Which one is the red light?",
-     "a": "Red light, stop!"
+     "a": "Red light, stop!",
+     "i": "wl-book06-red-light.webp"
     },
     {
      "w": "green light",
      "e": "🟢",
      "q": "Which one is the green light?",
-     "a": "Green light, go!"
+     "a": "Green light, go!",
+     "i": "wl-book06-green-light.webp"
     },
     {
      "w": "stop",
      "e": "🛑",
      "q": "Where is the stop sign?",
-     "a": "Stop sign! Stop!"
+     "a": "Stop sign! Stop!",
+     "i": "wl-book06-stop.webp"
     }
    ],
    "stages": [
@@ -549,19 +567,22 @@
      "w": "farmer",
      "e": "🧑‍🌾",
      "q": "Who is the farmer?",
-     "a": "The farmer!"
+     "a": "The farmer!",
+     "i": "wl-book07-farmer.webp"
     },
     {
      "w": "sun",
      "e": "☀️",
      "q": "Where is the sun?",
-     "a": "The sun!"
+     "a": "The sun!",
+     "i": "wl-book07-sun.webp"
     },
     {
      "w": "rain",
      "e": "🌧️",
      "q": "Where is the rain?",
-     "a": "The rain!"
+     "a": "The rain!",
+     "i": "wl-book07-rain.webp"
     }
    ],
    "stages": [
@@ -636,19 +657,22 @@
      "w": "one",
      "e": "⭐",
      "q": "Where is one star?",
-     "a": "One!"
+     "a": "One!",
+     "i": "wl-book08-one.webp"
     },
     {
      "w": "two",
      "e": "⭐⭐",
      "q": "Where are two stars?",
-     "a": "One, two! Two!"
+     "a": "One, two! Two!",
+     "i": "wl-book08-two.webp"
     },
     {
      "w": "three",
      "e": "⭐⭐⭐",
      "q": "Where are three stars?",
-     "a": "One, two, three! Three!"
+     "a": "One, two, three! Three!",
+     "i": "wl-book08-three.webp"
     }
    ],
    "stages": [
@@ -723,19 +747,22 @@
      "w": "snowman",
      "e": "⛄",
      "q": "Where is the snowman?",
-     "a": "Snowman!"
+     "a": "Snowman!",
+     "i": "wl-book09-snowman.webp"
     },
     {
      "w": "hat",
      "e": "🎩",
      "q": "Where is the hat?",
-     "a": "Hat!"
+     "a": "Hat!",
+     "i": "wl-book09-hat.webp"
     },
     {
      "w": "scarf",
      "e": "🧣",
      "q": "Where is the scarf?",
-     "a": "Scarf!"
+     "a": "Scarf!",
+     "i": "wl-book09-scarf.webp"
     }
    ],
    "stages": [
@@ -810,19 +837,22 @@
      "w": "reindeer",
      "e": "🦌",
      "q": "Where is the reindeer?",
-     "a": "Reindeer!"
+     "a": "Reindeer!",
+     "i": "wl-book10-reindeer.webp"
     },
     {
      "w": "Santa",
      "e": "🎅",
      "q": "Where is Santa?",
-     "a": "Santa!"
+     "a": "Santa!",
+     "i": "wl-book10-santa.webp"
     },
     {
      "w": "Merry Christmas",
      "e": "🎄",
      "q": "Where is Merry Christmas?",
-     "a": "Merry Christmas!"
+     "a": "Merry Christmas!",
+     "i": "wl-book10-merry-christmas.webp"
     }
    ],
    "stages": [

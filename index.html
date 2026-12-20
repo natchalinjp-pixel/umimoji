@@ -2957,7 +2957,7 @@ $('#wlEnd').addEventListener('click',()=>{if(!P||P.q)return;kill();map()});
 const SI=['👀','🎵','💬','🙌','🔍','🔢','🎤','💖'];
 const sd=t=>G().st[t.book]=G().st[t.book]||[];
 const can=(t,i)=>!!(t.stages||[])[i]&&(i===0||sd(t).includes(i-1));
-function map(){micStop();const my=++tk,t=P.t,c=sd(t);kill();P.q=null;$('#wlPl').hidden=$('#wlQz').hidden=$('#wlClr').hidden=true;$('#wlMp').hidden=false;$('#wlMpP').src=pzi();
+function map(){micStop();const my=++tk,t=P.t,c=sd(t);kill();P.q=null;$('#wlPl').hidden=$('#wlQz').hidden=$('#wlClr').hidden=true;$('#wlMp').hidden=false;$('#wlMpP').src=pzi();t.quiz.forEach(x=>{if(x.i)new Image().src=`wl/img/${x.i}?v=${APP_VER}`});// その テーマ の え 3まい だけ さきよみ
  $('#wlMs').innerHTML=SI.map((x,i)=>{const d=c.includes(i),o=can(t,i);return`<button class="wls${d?' done':''}${o?'':' lock'}${o&&!d?' now':''}" data-i="${i}" style="animation-delay:${i*.06}s"${o?'':' disabled'}><i>${x}</i>${d?'<em>⭐</em>':''}${o?'':'<b>🔒</b>'}</button>`}).join('');
  setTimeout(()=>{if(my===tk)ws('g:map')},400)}
 $('#wlMs').addEventListener('click',e=>{const b=e.target.closest('.wls');if(!b||b.disabled||!P)return;A();stage(+b.dataset.i)});
@@ -2967,7 +2967,7 @@ function stage(i){const my=++tk;P.s=i;P.S=P.t.stages[i];$('#wlMp').hidden=true;$
 // こえ: たんご=もんだい、うた=プリンセス が とちゅう まで、かいわ=しつもん（こたえた あと は その ぶん）
 const qk=()=>{const b=P.t.book,q=P.q[P.k],k=P.S.k;return k==='word'?'q:'+b+':'+q.w:k==='song'?'s:'+b+':'+P.k:P.said?'r:'+b+':'+P.said:'t:'+b+':'+P.k};
 function qz(my){P.miss=0;P.busy=0;P.said=null;clearInterval(mz);$('#wlMic').hidden=true;$('#wlQp').classList.remove('turn');$('#wlD').innerHTML=P.q.map((_,j)=>`<i class="${j<P.k?'on':''}"></i>`).join('');
- $('#wlCh').innerHTML=shuf(P.t.quiz).map((x,j)=>`<button class="wlo${!x.i&&/⭐/.test(x.e)?' n':''}" data-w="${x.w}" style="animation-delay:${j*.1}s">${x.i?`<img src="wl/img/${x.i}?v=${APP_VER}" alt="">`:x.e}</button>`).join('');
+ $('#wlCh').innerHTML=shuf(P.t.quiz).map((x,j)=>`<button class="wlo${!x.i&&/⭐/.test(x.e)?' n':''}" data-w="${x.w}" data-e="${x.e}" style="animation-delay:${j*.1}s">${x.i?`<img src="wl/img/${x.i}?v=${APP_VER}" alt="${x.w}" onerror="const b=this.parentNode;b.textContent=b.dataset.e;if(/⭐/.test(b.dataset.e))b.classList.add('n')">`:x.e}</button>`).join('');
  setTimeout(()=>{if(my===tk)ws(qk())},500)}
 $('#wlSp').addEventListener('click',()=>{if(P&&P.q&&!P.busy)ws(qk())});
 const joy=()=>{const I=$('#wlQp');I.classList.remove('joy');void I.offsetWidth;I.classList.add('joy')};
