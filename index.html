@@ -905,7 +905,7 @@ body:has(#hs:not([hidden])) #wlt span{display:none}
 #ko{touch-action:manipulation;overscroll-behavior:none;-webkit-touch-callout:none}
 #ko .ptitle{margin:2px 0 12px}
 #koProg{margin:0 auto;display:flex;align-items:center;gap:12px;padding-right:90px;font-weight:900;color:var(--soft)}
-.hgmenu{justify-content:center;grid-template-columns:repeat(auto-fill,minmax(200px,260px));gap:22px 20px}
+.hgmenu{justify-content:center;grid-template-columns:repeat(auto-fit,minmax(200px,260px));gap:22px 20px}
 .hggc .pic{aspect-ratio:16/12}.hggc b{font-size:26px;font-weight:400}
 .hgbig{font-style:normal;font-size:clamp(64px,10vw,100px);line-height:1}
 .hgok{position:absolute;right:8px;top:4px;font-style:normal;font-size:34px}
@@ -922,25 +922,26 @@ body:has(#hs:not([hidden])) #wlt span{display:none}
 .hgemo{font-style:normal;font-size:calc(var(--s) * .58);line-height:1}
 .hgcol{display:block;width:62%;aspect-ratio:1;border-radius:50%;background:var(--k);box-shadow:inset 0 -10px 0 #0002,0 0 0 8px #fff,0 0 0 11px #0001}
 .hgop.no{animation:shake .4s}.hgop.ok{box-shadow:0 0 0 8px var(--gold),0 6px 0 var(--line)}
-.hgop.hint{animation:hghint 1.2s ease-in-out infinite}@keyframes hghint{50%{box-shadow:0 0 0 10px #ffe58a,0 0 34px 12px #ffd23d}}
+.hgop.hint{box-shadow:0 0 0 7px #ffe58a,0 0 24px 8px #ffd23d99,0 6px 0 var(--line);animation:hghint 1.4s ease-in-out infinite}@keyframes hghint{50%{box-shadow:0 0 0 12px #ffe58a,0 0 42px 16px #ffd23d,0 6px 0 var(--line)}}
 .hgw{--s:min(calc((92vw - (var(--n) - 1) * 24px) / var(--n)),300px)}.hgw .hgop{aspect-ratio:auto;height:min(20vh,170px)}
 .hgwd{display:flex;font-weight:400;line-height:1.15;font-size:min(calc(var(--s) * .3),84px)}
 .hgwd span{border-radius:14px;padding:0 .05em;transition:background .15s,color .15s}.hgwd span.on{background:var(--gold);color:#5a3a00}
 .hgspk{position:absolute;right:6px;top:6px;width:56px;height:56px;min-height:0;border-radius:50%;background:var(--tile2);font-size:26px;padding:0}
 .hgpic{--s:min(32vh,290px);width:var(--s);aspect-ratio:1;border-radius:36px;background:#fff;box-shadow:0 6px 0 var(--line);display:grid;place-items:center}
-.hgbub{text-align:center;font-size:clamp(28px,4.6vw,40px);margin:0 0 16px}
+.hgbub{position:relative;display:table;margin:0 auto 22px;padding:8px 34px;background:#fff;border-radius:999px;box-shadow:0 4px 0 var(--line);text-align:center;font-size:clamp(28px,4.6vw,40px)}.hgbub::after{content:"";position:absolute;left:50%;bottom:-14px;translate:-50% 0;border:12px solid transparent;border-bottom:0;border-top:16px solid #fff;filter:drop-shadow(0 3px 0 var(--line))}
 .hgans{position:fixed;inset:0;z-index:9;display:grid;place-items:center;background:#ffffffa0;backdrop-filter:blur(3px)}
 .hgcard{--s:min(36vh,300px);background:#fff;border-radius:40px;padding:22px 44px;box-shadow:0 8px 0 var(--line);display:grid;justify-items:center;gap:6px}
 .hgcard .hgwd{font-size:clamp(72px,12vw,124px)}.hgpr{margin:0;font-size:36px;color:var(--pink);min-height:1.3em}
 .hgbook{display:grid;justify-items:center;gap:clamp(10px,2.2vh,22px)}
 .hgscene{position:relative;width:min(92vw,760px);height:min(44vh,400px);border-radius:32px;overflow:hidden;background:linear-gradient(180deg,#e2f8fc,#aee6ef 58%,#6fd3df 59%,#22bfcc);display:flex;align-items:center;justify-content:center;gap:5%;box-shadow:0 6px 0 var(--line)}
-.hgscene i{font-style:normal;font-size:min(16vh,140px);line-height:1;filter:drop-shadow(0 4px 4px #0002)}
-.hgscene img{height:82%;width:auto;object-fit:contain}.hgscene .hgneck{height:42%}
-.hgscene .hgpink{filter:sepia(1) saturate(3.5) hue-rotate(290deg) drop-shadow(0 4px 4px #0002)}
+.hgscene i{font-style:normal;font-size:min(22vh,180px);line-height:1;filter:drop-shadow(0 4px 4px #0002)}
+.hgscene img{height:86%;width:auto;object-fit:contain}.gc .pic .hgscene img{width:auto;height:86%;object-fit:contain}.hgscene .hgneck{height:42%}
+.hgscene .hgpink{transform:scaleX(-1);filter:sepia(1) saturate(3.5) hue-rotate(290deg) drop-shadow(0 4px 4px #0002)}
 .pic .hgscene{width:100%;height:100%;border-radius:0;box-shadow:none}.pic .hgscene i{font-size:64px}
 .hgbs{margin:0;font-size:clamp(34px,6.2vw,62px);display:flex;flex-wrap:wrap;justify-content:center;gap:0 .35em;text-align:center}
 .hgbs span{border-radius:12px;padding:0 6px;cursor:pointer;transition:background .15s}.hgbs span.on{background:var(--gold);color:#5a3a00}
 .hgctl button{min-width:100px;min-height:80px;font-size:36px}
+.hgwin{z-index:20;cursor:pointer}.hgyay{font-size:clamp(84px,14vw,140px);font-weight:900;color:var(--pink);line-height:1.15;text-shadow:0 4px 0 #ffe0ef}.hgcoin{display:flex;align-items:center;gap:10px;margin:0;font-size:60px;font-weight:900;color:#c98a00}.hgcoin .ci{width:68px;height:68px}.hgci{width:1.25em;height:1em;vertical-align:-.12em}.gc .pic .hgci{width:1.75em;height:1.4em}body:has(#ko:not([hidden])) #wlt span{font-size:0}body:has(#ko:not([hidden])) #wlt span::after{content:"지갑";font-size:13px}
 .hgdone{display:grid;justify-items:center;margin-top:8vh}.hgstamp{font-style:normal;font-size:min(30vh,220px);animation:pop .6s cubic-bezier(.3,1.6,.5,1) both}.hgdone p{font-size:50px;margin:0;color:var(--pink)}
 @media(max-width:760px){.hgst{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}}
 /* 2026-12-21 がくしゅう タイマー */
@@ -1323,7 +1324,7 @@ body:has(#hs:not([hidden])) #wlt span{display:none}
   <div id="enB"></div>
  </section>
 <section id="ko" class="wrap" hidden>
-  <div class="top"><button class="back" id="koBack">もどる</button><span id="koProg"></span></div>
+  <div class="top"><button class="back" id="koBack">뒤로</button><span id="koProg"></span></div>
   <div id="koV"></div>
  </section>
 <section id="hs" class="wrap" hidden>
@@ -2377,7 +2378,7 @@ $('#pzBack')?.addEventListener('click',()=>{renderGrid();view('home')});
 {const hold=el=>{let t;el.classList.add('pzHold');const off=()=>{clearTimeout(t);el.classList.remove('hold')},on=e=>{e.preventDefault();off();el.classList.add('hold');t=setTimeout(()=>{off();chime();pzParent()},3000)};
  el.addEventListener('touchstart',on,{passive:false});el.addEventListener('touchend',off);el.addEventListener('touchcancel',off);el.onpointerdown=e=>{if(e.pointerType!=='touch')on(e)};el.onpointerup=e=>{if(e.pointerType!=='touch')off()}};
  const c=$('#pzCorner');if(c){hold(c);const h=c.parentNode.querySelector('.ptitle');if(h)hold(h)}}
-const APP_VER='2026.12.21-4';// こうしん する たび に かえる（おや よう せってい に でる）
+const APP_VER='2026.12.21-5';// こうしん する たび に かえる（おや よう せってい に でる）
 function pzParent(){const cats=Object.keys(PZ.price),st=(k,v)=>`<span class="pzSt"><button data-a="${k}" data-d="-1">−</button><b>${v}</b><button data-a="${k}" data-d="1">＋</button></span>`;
  pzModal(`<h3>おや よう せってい</h3><div class="pzPar">
  <p>プリンセス <button data-a="all">ぜんいん よぶ</button><button data-a="none">さいしょに もどす</button></p>
@@ -3631,7 +3632,9 @@ const card=(k,e,n,c,c2,x='')=>`<button class="gc hggc" data-k="${k}" style="--c:
 // ---- ゲーム と ステージ
 // ST[i]: t=テーマ（なし＝ぜんぶ）、n=せんたくし、sim=にている もの を まぜる、weak=よわい たんご ゆうせん。ステージ 1〜4 は おなじ テーマ・さいしょ の おんせつ が ちがう ごとう
 const ST=[{t:['가족','동물'],n:2},{t:['음식','색깔'],n:2},{t:['몸','동물'],n:3},{n:3},{n:3,sim:1},{n:4},{n:4},{n:4,weak:1}];
-const KG={listen:{n:'듣고 골라요',e:'👂',c:'#ff8fc2',c2:'#d9649a'},card:{n:'그림 카드 찾기',e:'🃏',c:'#7fa8ff',c2:'#5a84e0'}};
+// 그림 카드 찾기 の アイコン: え の カード と もじ の カード（ジョーカー は こわい ので やめた 2026-12-21）
+const KCI='<svg class="hgci" viewBox="0 0 100 80" aria-hidden="true"><g transform="rotate(-9 31 44)"><rect x="8" y="14" width="46" height="60" rx="10" fill="#fff6fa" stroke="#ff9cc8" stroke-width="5"/><circle cx="31" cy="48" r="13" fill="#ff8e8e"/><circle cx="26" cy="43" r="4" fill="#fff" opacity=".6"/><path d="M31 35q2-9 10-10q-1 9-10 10" fill="#7fcf8e"/></g><g transform="rotate(8 69 40)"><rect x="46" y="8" width="46" height="60" rx="10" fill="#f3f7ff" stroke="#8fb6ff" stroke-width="5"/><text x="69" y="50" text-anchor="middle" font-size="30" font-weight="700" fill="#5a84e0" font-family="sans-serif">가</text></g></svg>';
+const KG={listen:{n:'듣고 골라요',e:'👂',c:'#ff8fc2',c2:'#d9649a'},card:{n:'그림 카드 찾기',e:KCI,c:'#7fa8ff',c2:'#5a84e0'}};
 const FREE=['listen','card'],ADV2=['card'];
 const pool=st=>KW.filter(x=>!st.t||st.t.includes(x.t));
 // よわい たんご: weak=1 は さき に ぜんぶ、mixW は 2つ まで まぜる
@@ -3651,23 +3654,25 @@ function koMap(g){S.tok++;S.adv=0;back(koFree);prog('');const c=KD().g[g]||0;
  V.innerHTML=`<h2 class="ptitle">${KG[g].e} ${KG[g].n}</h2><div class="hgst">${ST.map((_,i)=>`<button data-i="${i}" class="${i<c?'done':i===c?'open':'lock'}" ${i>c?'disabled':''} style="--c:${KG[g].c};--c2:${KG[g].c2}"><b>${i+1}</b><i>${i<c?'⭐':i>c?'🔒':''}</i></button>`).join('')}</div>`;
  V.querySelectorAll('.hgst button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;play(g,i,pickQ(ST[i]),()=>stageDone(g,i))})}
 // 1もん: g=listen（きいて え を えらぶ）／card（え を みて たんご を えらぶ）
-function play(g,si,ids,done){S.g=g;S.si=si;S.st=ST[si];S.q=ids.map(id=>({id,re:0}));S.i=0;S.won=0;S.done=done;S.used=new Set(ids);S.lp=-1;show()}
+function play(g,si,ids,done){S.g=g;S.si=si;S.st=ST[si];S.q=ids.map(id=>({id,re:0}));S.i=0;S.won=0;S.done=done;S.lp=-1;show()}
 const ask=()=>{const q=S.q&&S.q[S.i];if(!q)return;const x=KX[q.id];return S.g==='listen'?kSay(obj(x.w)+' 골라 봐!'):kSay('이건 뭐야? 알맞은 글자를 골라 봐!')};
 function show(){const t=++S.tok,q=S.q[S.i],x=KX[q.id],o=opts(x),n=o.length;q.m=0;S.lock=0;S.wait=null;
  prog((S.adv?advBar():'')+`<span class="hgdots">${S.q.map((_,i)=>`<i class="${i<S.i?'on':i===S.i?'now':''}"></i>`).join('')}</span>`);
- V.innerHTML=(S.g==='listen'?`<div class="hgq"><button class="hgre" id="kRe" aria-label="다시 듣기">🔊</button></div><div class="hgch" style="--n:${n}">${o.map(y=>`<button class="hgop" data-id="${y.id}">${pic(y)}</button>`).join('')}</div>`
+  V.innerHTML=(S.g==='listen'?`<p class="hgbub">잘 듣고 골라 봐!</p><div class="hgq"><button class="hgre" id="kRe" aria-label="다시 듣기">🔊</button></div><div class="hgch" style="--n:${n}">${o.map(y=>`<button class="hgop" data-id="${y.id}">${pic(y)}</button>`).join('')}</div>`
   :`<div class="hgq"><div class="hgpic">${pic(x)}</div><button class="hgre" id="kRe" aria-label="다시 듣기">🔊</button></div><p class="hgbub">이건 뭐야?</p><div class="hgch hgw" style="--n:${n}">${o.map(y=>`<div class="hgop" role="button" data-id="${y.id}">${wd(y)}<button class="hgspk" data-s="${y.id}" aria-label="${y.w}">🔈</button></div>`).join('')}</div>`)+'<div class="hgans" id="kAns" hidden></div>';
  $('#kRe').onclick=()=>{S.wait=null;ask()};
  V.querySelector('.hgch').onclick=e=>{const sp=e.target.closest('.hgspk');if(sp){S.wait=null;return kSay(KX[sp.dataset.s].w)}const b=e.target.closest('.hgop');if(b)pick(b)};
  auto(ask)}
 function shake(b){b.classList.remove('no');void b.offsetWidth;b.classList.add('no')}
-// まちがい: ゆれる だけ。はじめて の まちがい → 2もん あけて もういちど。2かい → ヒント。もういちど でも まちがい → ヒント で こたえ を みせて つぎ、よわい たんご に
+// まちがい: ゆれる だけ（ブザー・×・げんてん なし）。2かい → こたえ の カード が ひかりつづける ヒント、こども が じぶん で タップ して すすむ（じどう で せいかい に しない）
+// 1もん は いつも 4もん。はじめて の まちがい は 2もん あけた ところ が まだ あれば その もんだい と いれかえて もういちど、なければ weak（あと の ステージ・ぼうけん で でる）
+// もういちど の もんだい で まちがえたら すぐ ヒント ＋ weak
 function pick(b){if(S.lock)return;const q=S.q[S.i],K=KD(),ok=V.querySelector(`.hgop[data-id="${q.id}"]`);S.wait=null;
- if(b===ok){S.lock=1;return right(ok)}
- shake(b);q.m++;K.miss[q.id]=(K.miss[q.id]||0)+1;
- if(q.re){K.weak[q.id]=(K.weak[q.id]||0)+1;save();S.lock=1;ok.classList.add('hint');const t=S.tok;return setTimeout(()=>t===S.tok&&right(ok),1300)}
- if(q.m===1)requeue(q.id);if(q.m>=2)ok.classList.add('hint');save()}
-function requeue(id){const at=S.i+3;while(S.q.length<at){const y=mix(pool(S.st)).find(z=>!S.used.has(z.id));if(!y)break;S.used.add(y.id);S.q.push({id:y.id,re:0})}S.q.splice(Math.min(at,S.q.length),0,{id,re:1})}
+  if(b===ok){S.lock=1;return right(ok)}
+  shake(b);q.m++;K.miss[q.id]=(K.miss[q.id]||0)+1;
+  if(q.m===1&&(q.re||!requeue(q.id)))K.weak[q.id]=(K.weak[q.id]||0)+1;
+  if(q.m>=2||q.re)ok.classList.add('hint');save()}
+function requeue(id){const at=S.i+3;if(at>=S.q.length)return false;S.q[at]={id,re:1};return true}
 // せいかい: え と たんご を いっしょ に、おんせつ を ひだり から ひからせて よむ → ほめる → つぎ
 async function reveal(el,x,t){const sp=[...el.querySelectorAll('.hgwd span')];
  if(sp.length>1)for(let i=0;i<sp.length;i++){sp.forEach((s,j)=>s.classList.toggle('on',j===i));await Promise.all([kSay(x.s[i]),W(480)]);if(t!==S.tok)return;await W(120)}
@@ -3678,14 +3683,16 @@ async function right(b){const t=S.tok,q=S.q[S.i],x=KX[q.id],K=KD();chime();b.cla
  await W(450);if(t!==S.tok)return;await reveal(A,x,t);if(t!==S.tok)return;
  const p=PR[kPr++%PR.length];A.querySelector('.hgpr').textContent=p;await Promise.all([kSay(p),W(700)]);if(t!==S.tok)return;await W(450);if(t!==S.tok)return;
  if(++S.i<S.q.length)return show();S.done()}
-// クリア: コイン は ほかの ゲーム と おなじ gameClear（GCOIN）。S.won で 1かい だけ
-function koEnd(next,txt,pay){fanfare();let pg=false;if(pay){learned();pg=gameClear(true)}
- $('#bigS').innerHTML='<use href="#crown" fill="#ffc23d" stroke="#ffc23d"/>';$('#yayT').textContent=txt;$('#yay').hidden=false;koFx($('#yay div'),16);setTimeout(()=>kSay(txt),900);
- const t=S.tok;setTimeout(()=>{$('#yay').hidden=true;if(t===S.tok)next();if(pg)pop(showPiece)},3600)}
-function stageDone(g,i){if(S.won)return;S.won=1;const K=KD();if(i>=(K.g[g]||0))K.g[g]=i+1;save();koEnd(()=>koMap(g),'다 했어!',true)}
+// クリア: 「잘했어!」＋キラキラ＋もらった コイン。タップ か 2.6びょう で つぎ。コイン は ほかの ゲーム と おなじ gameClear（GCOIN）、よびだし は S.won／adv.paid で 1かい だけ
+// えんしゅつ は #koV の なか（もどる で きえる）。ぜんめん で タップ を うけて、した の もんだい は おせない
+function koEnd(next,pay){const t=S.tok;fanfare();let pg=false,n=0;if(pay){learned();const c0=got.coin;pg=gameClear(true);n=got.coin-c0}
+  const A=document.createElement('div');A.className='hgans hgwin';A.innerHTML=`<div class="hgcard pop"><b class="hgyay">잘했어!</b>${n>0?`<p class="hgcoin">${CI}+${n}</p>`:''}</div>`;V.append(A);
+  koFx(A.firstChild,22);setTimeout(()=>t===S.tok&&koFx(A.firstChild,16),600);setTimeout(()=>t===S.tok&&kSay('잘했어!'),300);
+  let gone=0;const go=()=>{if(gone)return;gone=1;A.remove();if(t===S.tok)next();if(pg)pop(showPiece)};A.onclick=go;setTimeout(go,2600)}
+function stageDone(g,i){if(S.won)return;S.won=1;const K=KD();if(i>=(K.g[g]||0))K.g[g]=i+1;save();koEnd(()=>koMap(g),true)}
 // ---- えほん「리아와 분홍 토끼」: 1ページ 1ぶん。え は うみ の はいけい ＋ えもじ・プリンセス・ネックレス（pz/common）
-const BKT='리아와 분홍 토끼',BK=[['리아가 바다에 왔어요.','👧 🌊'],['분홍 토끼가 있어요.','🐰'],['토끼가 사과를 먹어요.','🐰 🍎'],['리아와 토끼가 물고기를 봐요.','👧 🐰 🐟'],['예쁜 목걸이를 골라요.','P N'],['리아와 토끼는 친구예요.','👧 💖 🐰']];
-const scene=s=>`<div class="hgscene">${s.split(' ').map(e=>e==='P'?`<img src="${kPz()}" alt="">`:e==='N'?'<img class="hgneck" src="pz/common/necklace-pink.webp" alt="">':`<i class="${e==='🐰'?'hgpink':''}">${e}</i>`).join('')}</div>`;
+const BKT='리아와 분홍 토끼',BK=[['리아가 바다에 왔어요.','R 🌊'],['분홍 토끼가 있어요.','🐇'],['토끼가 사과를 먹어요.','🐇 🍎'],['리아와 토끼가 물고기를 봐요.','R 🐇 🐟'],['예쁜 목걸이를 골라요.','P N'],['리아와 토끼는 친구예요.','R 💖 🐇']];
+const scene=s=>`<div class="hgscene">${s.split(' ').map(e=>e==='P'?`<img src="${kPz()}" alt="">`:e==='N'?'<img class="hgneck" src="pz/common/necklace-pink.webp" alt="">':e==='R'?'<img src="ko/ria.webp" alt="">':`<i class="${e==='🐇'?'hgpink':''}">${e}</i>`).join('')}</div>`;
 // よみあげ に あわせて たんご を ひからせる。onboundary が くれば それ、こなければ もじ の ながさ で わりふり（ponytail: だいたい あう。ぴったり は ことば ごと の こえ が いる）
 async function readPage(j,t){const s=BK[j][0],sp=[...V.querySelectorAll('.hgbs span')],ws=s.split(' '),st=[];let a=0,bd=0;ws.forEach(w=>{st.push(a);a+=w.length+1});
  const on=m=>sp.forEach((e,i)=>e.classList.toggle('on',i===m));
@@ -3703,7 +3710,7 @@ function koBook(a,b,end,adv){let j=a;const page=async()=>{const t=++S.tok;S.wait
   koFx(V.querySelector('.hgbook')||V,18);chime();const p=PR[kPr++%PR.length];await Promise.all([kSay(p),W(700)]);await W(900);if(t===S.tok)end()};
  page()}
 function koLib(){S.tok++;back(koHome);prog('');const n=KD().book.n;
- V.innerHTML=`<h2 class="ptitle">도서관</h2><div class="games hgmenu"><button class="gc hggc hgbk" style="--c:#ff7eb9;--c2:#d9549a"><span class="pic">${scene('👧 🐰')}${n?'<em class="hgok">⭐</em>':''}</span><b>${BKT}</b></button></div>`;
+ V.innerHTML=`<h2 class="ptitle">도서관</h2><div class="games hgmenu"><button class="gc hggc hgbk" style="--c:#ff7eb9;--c2:#d9549a"><span class="pic">${scene('R 🐇')}${n?'<em class="hgok">⭐</em>':''}</span><b>${BKT}</b></button></div>`;
  V.querySelector('.hgbk').onclick=()=>openSay(BKT,()=>{back(koLib);koBook(0,BK.length,koLib)})}
 // ---- きょうの ぼうけん: えほん 3ページ → 듣고 골라요 4もん → こうはん ゲーム 4もん（ADV2 から ひがわり）
 // ひづけ を たね に して きめ、K.adv に ほぞん（よみこみ なおし・とちゅう から の さいかい）。あいて いる ステージ の はんい だけ、よわい たんご を まぜる
@@ -3711,14 +3718,14 @@ function rng(sd){let h=1779033703;for(const c of sd)h=Math.imul(h^c.charCodeAt(0
 function advPlan(){const d=today(),K=KD(),A=K.adv;if(A.d===d&&A.plan){if(A.step>=A.plan.length)A.step=0;save();return A}
  const r=rng('ko'+d),mk=g=>{const si=r()*(Math.min(K.g[g]||0,ST.length-1)+1)|0;return{k:g,si,q:pickQ(ST[si],r,1)}};
  K.adv={d,step:0,plan:[{k:'book',p:r()*(BK.length-2)|0},mk('listen'),mk(ADV2[r()*ADV2.length|0])],paid:A.paid,hist:A.hist||[]};save();return K.adv}
-const AI={book:'📖',listen:'👂',card:'🃏'};
+const AI={book:'📖',listen:'👂',card:KCI};
 const advBar=()=>{const A=KD().adv;return`<span class="hgab">${A.plan.map((s,i)=>`<i class="${i<A.step?'on':i===A.step?'now':''}">${i<A.step?'⭐':AI[s.k]||'🎮'}</i>`).join('')}</span>`};
 function koAdv(){S.tok++;S.adv=1;back(koHome);advPlan();advRun()}
 function advRun(){const A=KD().adv,s=A.plan[A.step];if(!s)return advDone();const nx=()=>{A.step++;save();advRun()};
  if(s.k==='book')return koBook(s.p,s.p+3,nx,1);play(s.k,s.si,s.q,nx)}
 function advDone(){const K=KD(),A=K.adv,d=today(),first=A.paid!==d;S.adv=0;if(first){A.paid=d;A.hist=[...(A.hist||[]),d].slice(-30)}save();prog('');
  V.innerHTML='<div class="hgdone"><i class="hgstamp">💮</i><p>오늘의 모험 끝!</p></div>';koFx($('.hgstamp'),20);
- koEnd(koHome,'오늘의 모험 끝!',first)}// ほうしゅう は 1にち 1かい（A.paid）
+ koEnd(koHome,first)}// ほうしゅう は 1にち 1かい（A.paid）
 $('#kobtn').addEventListener('click',()=>{A();openSay('한글로 놀자',koHome)});
 }
 
