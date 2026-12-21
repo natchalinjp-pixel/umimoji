@@ -77,10 +77,14 @@
      "k": "talk",
      "q": [
       {
-       "t": "What can you do?"
+       "t": "What can you do?",
+       "w": "run",
+       "sc": "🏃💨"
       },
       {
-       "t": "What else can you do?"
+       "t": "What else can you do?",
+       "w": "walk",
+       "sc": "🚶🌳"
       }
      ],
      "a": {
@@ -167,10 +171,14 @@
      "k": "talk",
      "q": [
       {
-       "t": "How's the weather?"
+       "t": "Look! How's the weather?",
+       "w": "sunny",
+       "sc": "🏠🌳☀️"
       },
       {
-       "t": "How's the weather today?"
+       "t": "How's the weather in this picture?",
+       "w": "rainy",
+       "sc": "👧☂️🌧️"
       }
      ],
      "a": {
@@ -257,10 +265,14 @@
      "k": "talk",
      "q": [
       {
-       "t": "Who is this?"
+       "t": "Who is this?",
+       "w": "mother",
+       "sc": "👩"
       },
       {
-       "t": "And who is this?"
+       "t": "And who is this?",
+       "w": "father",
+       "sc": "👨"
       }
      ],
      "a": {
@@ -347,10 +359,14 @@
      "k": "talk",
      "q": [
       {
-       "t": "What do you do?"
+       "t": "There's a fire! Who are you?",
+       "w": "firefighter",
+       "sc": "🏠🔥🚒"
       },
       {
-       "t": "And what do you do?"
+       "t": "Someone is sick! Who are you?",
+       "w": "doctor",
+       "sc": "🤒🩺💊"
       }
      ],
      "a": {
@@ -437,15 +453,19 @@
      "k": "talk",
      "q": [
       {
-       "t": "What do you like to eat?"
+       "t": "What does the bunny like?",
+       "w": "carrot",
+       "sc": "🐰❤️🥕"
       },
       {
-       "t": "What else do you like?"
+       "t": "What does the hamster like?",
+       "w": "cucumber",
+       "sc": "🐹❤️🥒"
       }
      ],
      "a": {
-      "carrot": "I like carrots!",
-      "cucumber": "I like cucumbers!",
+      "carrot": "It likes carrots!",
+      "cucumber": "It likes cucumbers!",
       "vegetables": "I like vegetables!"
      }
     }
@@ -527,10 +547,14 @@
      "k": "talk",
      "q": [
       {
-       "t": "What do you see?"
+       "t": "What do you see?",
+       "w": "green light",
+       "sc": "🟢🚗💨"
       },
       {
-       "t": "What else do you see?"
+       "t": "What else do you see?",
+       "w": "red light",
+       "sc": "🔴✋🚶"
       }
      ],
      "a": {
@@ -617,10 +641,14 @@
      "k": "talk",
      "q": [
       {
-       "t": "What do the seeds need?"
+       "t": "What do the seeds need?",
+       "w": "rain",
+       "sc": "🌧️🌱"
       },
       {
-       "t": "What else do they need?"
+       "t": "What else do they need?",
+       "w": "sun",
+       "sc": "☀️🌱"
       }
      ],
      "a": {
@@ -707,16 +735,20 @@
      "k": "talk",
      "q": [
       {
-       "t": "How many do you want?"
+       "t": "How many apples?",
+       "w": "two",
+       "sc": "🍎🍎"
       },
       {
-       "t": "How many now?"
+       "t": "How many cookies?",
+       "w": "three",
+       "sc": "🍪🍪🍪"
       }
      ],
      "a": {
       "one": "One, please!",
-      "two": "Two, please!",
-      "three": "Three, please!"
+      "two": "Two apples!",
+      "three": "Three cookies!"
      }
     }
    ]
@@ -797,10 +829,14 @@
      "k": "talk",
      "q": [
       {
-       "t": "What do you see?"
+       "t": "What do you see?",
+       "w": "snowman",
+       "sc": "❄️⛄❄️"
       },
       {
-       "t": "What else do you see?"
+       "t": "What else do you see?",
+       "w": "scarf",
+       "sc": "🧒🧣❄️"
       }
      ],
      "a": {
@@ -887,10 +923,14 @@
      "k": "talk",
      "q": [
       {
-       "t": "Who do you see?"
+       "t": "Who do you see?",
+       "w": "Santa",
+       "sc": "🛷🎅🎁"
       },
       {
-       "t": "What do you see?"
+       "t": "What do you see?",
+       "w": "reindeer",
+       "sc": "🌲🦌❄️"
       }
      ],
      "a": {
