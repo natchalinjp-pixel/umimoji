@@ -2396,7 +2396,7 @@ $('#pzBack')?.addEventListener('click',()=>{renderGrid();view('home')});
 {const hold=el=>{let t;el.classList.add('pzHold');const off=()=>{clearTimeout(t);el.classList.remove('hold')},on=e=>{e.preventDefault();off();el.classList.add('hold');t=setTimeout(()=>{off();chime();pzParent()},3000)};
  el.addEventListener('touchstart',on,{passive:false});el.addEventListener('touchend',off);el.addEventListener('touchcancel',off);el.onpointerdown=e=>{if(e.pointerType!=='touch')on(e)};el.onpointerup=e=>{if(e.pointerType!=='touch')off()}};
  const c=$('#pzCorner');if(c){hold(c);const h=c.parentNode.querySelector('.ptitle');if(h)hold(h)}}
-const APP_VER='2026.12.21-7';// こうしん する たび に かえる（おや よう せってい に でる）
+const APP_VER='2026.12.22-1';// こうしん する たび に かえる（おや よう せってい に でる）
 function pzParent(){const cats=Object.keys(PZ.price),st=(k,v)=>`<span class="pzSt"><button data-a="${k}" data-d="-1">−</button><b>${v}</b><button data-a="${k}" data-d="1">＋</button></span>`;
  pzModal(`<h3>おや よう せってい</h3><div class="pzPar">
  <p>プリンセス <button data-a="all">ぜんいん よぶ</button><button data-a="none">さいしょに もどす</button></p>
@@ -3609,7 +3609,7 @@ $('#sjb').addEventListener('click',()=>{A();sjLoad();openG('sj');sjSay('すう�
 
 //KOREAN 한글로 놀자 セッションA＋B＋C（2026-12-21、指示書 ~/Downloads/韓国語メニュー_한글로놀자_Claude指示書.md）。しくみ patch_ko.py（ko_block.js）
 // ほぞん: got.korean={g:{ゲーム:クリア数},weak:{id:n},miss:{id:n},book:{n,last,pg:{ページ:n}},adv:{d,step,plan,paid,hist}}。KD() が しょきち（ふるい バックアップ OK）
-// こえ: speechSynthesis lang ko-KR rate .85。韓国語 の 声 が ない たんまつ では よまない（日本語 の 声 で ハングル を よませない）
+// こえ: ko/voice.json（ko_voice/lines.py→tts.py→build.py、キー＝よむ もじ そのまま。セリフ・たんご を ふやしたら つくりなおす）。ない セリフ だけ speechSynthesis ko-KR rate .85。韓国語 の 声 が ない たんまつ では よまない（日本語 の 声 で ハングル を よませない）
 // ふやす とき: KG に ゲーム（セッションB・C）、FREE に じゆうあそび の じゅん、ADV2 に きょうの ぼうけん の こうはん こうほ
 {
 const KW=[['eomma','엄/마','가족','👩'],['appa','아/빠','가족','👨'],['ria','리/아','가족','👧'],
@@ -3638,11 +3638,18 @@ const mix=(a,r=Math.random)=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=r()
 let KV=null,kvL=0,kHeard=false,ksT=0;
 const kvPick=()=>{try{const vs=speechSynthesis.getVoices();if(vs.length)kvL=1;const sc=v=>(/yuna|sora|유나|google/i.test(v.name)?4:0)-(/eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley/i.test(v.name)?4:0)+v.localService;KV=vs.filter(v=>/^ko/i.test(v.lang)).sort((a,b)=>sc(b)-sc(a))[0]||null}catch(e){}};
 try{kvPick();speechSynthesis.addEventListener('voiceschanged',kvPick)}catch(e){}
-function kSay(t,ob){const my=++ksT;return new Promise(res=>{let to=0,end=0;const fin=()=>{if(end)return;end=1;clearTimeout(to);res()};
+let KJ=null;const kj=()=>KJ??=fetch('ko/voice.json?v='+APP_VER).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>{KJ=null;return{}});setTimeout(kj,2500);// さき に よんで おく
+async function kSay(t,ob){const my=++ksT,k='ko:'+t;try{speechSynthesis.cancel()}catch(e){}
+ const j=await Promise.race([kj(),W(4000).then(()=>({}))]);if(my!==ksT)return;
+ try{if(!j[t])throw 0;if(!VB[k]){VB[k]=await A().decodeAudioData(Uint8Array.from(atob(j[t]),c=>c.charCodeAt(0)).buffer);VOX[k]=1}}catch(e){console.warn('ko voice なし:',t);return kTts(t,ob,my)}
+ if(my!==ksT)return;const d=await say(k);if(my!==ksT)return;if(A().state==='running')kHeard=true;
+ if(ob)(j._t[t]||[]).forEach((s,i)=>setTimeout(()=>my===ksT&&ob(t.split(' ').slice(0,i).join(' ').length+(i?1:0)),s*1000));
+ await W((d||.5)*1000)}
+function kTts(t,ob,my){return new Promise(res=>{let to=0,end=0;const fin=()=>{if(end)return;end=1;clearTimeout(to);res()};
  try{const s=speechSynthesis;s.cancel();if(!KV)kvPick();if(kvL&&!KV)return void setTimeout(fin,350);
   const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=.85;if(KV)u.voice=KV;u.onstart=()=>{kHeard=true};u.onend=u.onerror=fin;if(ob)u.onboundary=e=>my===ksT&&ob(e.charIndex);
   s.speak(u);to=setTimeout(fin,1200+t.length*320)}catch(e){fin()}})}
-const kStop=()=>{ksT++;try{speechSynthesis.cancel()}catch(e){}};
+const kStop=()=>{ksT++;vt++;try{speechSynthesis.cancel()}catch(e){}try{vsrc&&vsrc.stop()}catch(e){}};
 // ---- え・たんご
 const pic=x=>x.p==='c'?`<i class="hgcol" style="--k:${KC[x.w]}"></i>`:`<i class="hgemo">${x.p}</i>`;
 const wd=x=>`<b class="hgwd">${x.s.map(s=>`<span>${s}</span>`).join('')}</b>`;
