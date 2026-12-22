@@ -997,14 +997,14 @@ main:has(>#home:not([hidden])){max-width:1280px;padding-bottom:10px}
 #home .tmb{background:#fff;box-shadow:inset 0 0 0 2px #cfe8f2}#home .tmb i{background:radial-gradient(circle at 40% 35%,#fff 0 15%,#ffe3f1 40%,#d9b8ea 75%,#b9a2e0) 0 50%/20px 20px round}
 #wlt,#bgb{margin:env(safe-area-inset-top) env(safe-area-inset-right) 0 0}
 body:has(#home:not([hidden])) #wlt{background:linear-gradient(180deg,#fff,#fff0f7);box-shadow:inset 0 0 0 2px #fff,0 0 0 2px #ffc6dd,0 4px 10px #3b8fa840}
-#hm{position:relative;display:flex;flex-direction:column;--mw:min(40vw,calc((100dvh - 440px)*1.55));min-height:calc(100dvh - 96px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+#hm{position:relative;display:flex;flex-direction:column;--mw:min(40vw,calc((100dvh - 440px)*1.55));min-height:calc(100dvh - 100px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
 .hmT{position:relative;z-index:1;width:47%;pointer-events:none}.hmT .calc{pointer-events:auto}
 #hm h1{margin:10px 0 14px;text-align:center;color:#1c62b8;font-size:clamp(38px,min(6.4vw,9dvh),84px);line-height:1.12;white-space:nowrap}
 #hm h1 span{display:block}#hm h1 i{font-style:normal;display:inline-block;transform:translateY(var(--y)) rotate(var(--r));text-shadow:4px 0 #fff,-4px 0 #fff,0 4px #fff,0 -4px #fff,3px 3px #fff,-3px 3px #fff,3px -3px #fff,-3px -3px #fff,0 7px 10px #2a7fa060}
 #hm .calc,#hm .calc.todo{outline:0;margin:0;padding:18px 22px;border-radius:30px;gap:16px;box-shadow:0 4px 12px #3b8fa850;
  --p:radial-gradient(circle at 38% 32%,#fff 0 12%,#ffe9f4 34%,#dcc3ec 62%,#a994d2 68%,#0000 72%);background:var(--p) 14px 3px/14px 14px repeat-x,var(--p) 14px calc(100% - 3px)/14px 14px repeat-x,var(--p) 3px 14px/14px 14px repeat-y,var(--p) calc(100% - 3px) 14px/14px 14px repeat-y,linear-gradient(180deg,#fffffff5,#f1f6ffe8);background-clip:border-box}
 #hm .calc .hprin{width:70px;border-radius:0;box-shadow:none;animation:none;background:url(sea/cal.webp) 50%/contain no-repeat}
-#hm .cal{font-size:clamp(28px,3.9vw,50px);white-space:nowrap}
+#hm .cal{font-size:clamp(28px,3.5vw,50px);white-space:nowrap;flex-wrap:nowrap}#hm .cal rt{font-size:clamp(11px,1.35vw,17px)}
 .hmB{position:relative;z-index:1;margin:auto auto 0;width:min(100%,72vw,calc((100dvh - 390px)*2.1));display:grid;grid-template-columns:1fr 1fr;gap:10px 2.4%;pointer-events:none}
 .lb{position:relative;pointer-events:auto;display:block;padding:0;background:none;min-height:0;border-radius:24px;transition:transform .12s;filter:drop-shadow(0 4px 5px #2a7fa050)}.lb img{display:block;width:100%;height:auto}.lb:active{transform:scale(.96)}
 .lb-rw{grid-column:1/-1;width:54%;justify-self:center}
@@ -1022,7 +1022,7 @@ body:has(#home:not([hidden])) #wlt{background:linear-gradient(180deg,#fff,#fff0f
 #home .gc .pic{background:linear-gradient(180deg,#fff,#f6fbff)}#home .games:not(.rw){grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}#home[data-isl=num] .games{grid-template-columns:repeat(auto-fit,minmax(200px,320px));justify-content:center}
 #home .games.rw{background:none;border:0;padding:4px}
 #home[data-isl=en] #mode,#home[data-isl=ja] #mode [data-m=a],#kiTab [data-m=a]{display:none}
-@media(orientation:portrait){#sea .cl,#sea .cr{display:block}#hm{--mw:min(56vw,calc((100dvh - 790px)*1.3))}.hmT{width:auto}#hm h1{font-size:clamp(38px,9.6vw,92px);margin-top:22px}#hm .calc,#hm .calc.todo{width:min(100%,600px);margin:0 auto}#hm .cal{font-size:clamp(28px,5.6vw,52px)}
+@media(orientation:portrait){#sea .cl,#sea .cr{display:block}#hm{--mw:min(56vw,calc((100dvh - 790px)*1.3))}.hmT{width:auto}#hm h1{font-size:clamp(38px,9.6vw,92px);margin-top:22px}#hm .calc,#hm .calc.todo{width:min(100%,600px);margin:0 auto}#hm .cal{font-size:clamp(28px,5.6vw,52px)}#hm .cal rt{font-size:clamp(11px,2.1vw,17px)}
  .swim{left:0;width:calc(100% - var(--mw));top:calc(min(9.6vw,92px)*2.24 + 170px)}.hmB{width:min(100%,calc((100dvh - 500px)*1.6))}.isn{margin-right:0;margin-top:52px}.isn button{flex-basis:118px}.isn .hb{flex-basis:52px}.isn .rb{flex-basis:166px}}
 @media(max-width:760px){.hmB{width:100%}.isn{flex-wrap:wrap}.isn button{flex-basis:92px}}
 @media(prefers-reduced-motion:reduce){#sea *,.swim,.turn,.bob{animation:none!important}#sea .bb,.ray{display:none!important}.swim{transform:translateX(100%)}.lb{transition:none}}
@@ -2461,7 +2461,7 @@ $('#pzBack')?.addEventListener('click',()=>{renderGrid();view('home')});
 {const hold=el=>{let t;el.classList.add('pzHold');const off=()=>{clearTimeout(t);el.classList.remove('hold')},on=e=>{e.preventDefault();off();el.classList.add('hold');t=setTimeout(()=>{off();chime();pzParent()},3000)};
  el.addEventListener('touchstart',on,{passive:false});el.addEventListener('touchend',off);el.addEventListener('touchcancel',off);el.onpointerdown=e=>{if(e.pointerType!=='touch')on(e)};el.onpointerup=e=>{if(e.pointerType!=='touch')off()}};
  const c=$('#pzCorner');if(c){hold(c);const h=c.parentNode.querySelector('.ptitle');if(h)hold(h)}}
-const APP_VER='2026.12.22-5';// こうしん する たび に かえる（おや よう せってい に でる）
+const APP_VER='2026.12.22-6';// こうしん する たび に かえる（おや よう せってい に でる）
 function pzParent(){const cats=Object.keys(PZ.price),st=(k,v)=>`<span class="pzSt"><button data-a="${k}" data-d="-1">−</button><b>${v}</b><button data-a="${k}" data-d="1">＋</button></span>`;
  pzModal(`<h3>おや よう せってい</h3><div class="pzPar">
  <p>プリンセス <button data-a="all">ぜんいん よぶ</button><button data-a="none">さいしょに もどす</button></p>

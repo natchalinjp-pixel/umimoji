@@ -1,5 +1,5 @@
 // りあと ことばのうみ: オフライン。V は build_sw.py が APP_VER に そろえる（てで かえない）
-const V='2026.12.22-5',CORE='umi-core-'+V,AST='umi-asset',FNT='umi-font',IDX='./__idx';
+const V='2026.12.22-6',CORE='umi-core-'+V,AST='umi-asset',FNT='umi-font',IDX='./__idx';
 const FILES=['./','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png','assets.json'];
 // あたらしい バージョン は まつ（skipWaiting は おや が おした とき だけ）
 self.addEventListener('install',e=>e.waitUntil(caches.open(CORE).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'}))))));
