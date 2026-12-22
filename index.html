@@ -969,8 +969,12 @@ body:has(#hs:not([hidden])) #wlt span{display:none}
 @media(max-width:760px){.hgst{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}}
 /* 2026-12-21 がくしゅう タイマー */
 .tmw{margin:4px 210px 4px 0;padding:8px 16px 6px;border-radius:22px;background:var(--tile);box-shadow:0 4px 0 var(--line)}
-.tmr{display:flex;align-items:center;gap:12px}.tmr>i{font-style:normal;font-size:30px}
-.tmb{flex:1;height:20px;border-radius:10px;background:var(--tile2);overflow:hidden}.tmb i{display:block;height:100%;border-radius:10px;background:linear-gradient(90deg,#22bfcc,#a98bff);transition:width .8s}
+.tmr{display:flex;align-items:center;gap:12px}.tmr>svg{flex:none;width:30px;height:30px}
+/* のこり じかん の バー: くぎり の ない リボン。あわ は px で おく（ちぢむ と みぎ から きえる）。ほし は ぬり の みぎはし */
+.tmb{flex:1;height:20px;border-radius:10px;background:linear-gradient(#e6f3f9,#fbfeff);overflow:hidden}
+.tmb i{position:relative;display:block;height:100%;min-width:20px;border-radius:10px;background:radial-gradient(circle at 34px 13px,#ffffffd9 0 2px,#fff0 2.8px),radial-gradient(circle at 96px 8px,#ffffffd9 0 1.5px,#fff0 2.3px),radial-gradient(circle at 178px 14px,#ffffffd9 0 2.2px,#fff0 3.0px),radial-gradient(circle at 290px 12px,#ffffffd9 0 1.6px,#fff0 2.4000000000000004px),radial-gradient(circle at 420px 14px,#ffffffd9 0 2px,#fff0 2.8px),linear-gradient(90deg,#8fe3ea,#c9b8f7 55%,#ffbfdc);transition:width 4s ease-in-out,min-width 4s ease-in-out}.tmw.end .tmb i{min-width:0}
+.tmb i::before{content:'';position:absolute;left:7px;right:7px;top:2px;height:7px;border-radius:7px;background:linear-gradient(#ffffffd0,#ffffff26)}
+.tmb i::after{content:'';position:absolute;right:2px;top:2px;width:16px;height:16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z' fill='%23ffd257' stroke='%23e9a92c' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
 .tmr b{font-size:30px;font-weight:900;white-space:nowrap}.tmw small{display:block;text-align:right;font-size:12px;color:var(--soft)}
 .tmw.end .tmr b{color:#d9549a}
 .tmPr .tmNw{font-size:26px;color:#d9549a}.tmPr .tmL{min-width:80px;font-size:24px;text-align:center}.tmPr button{min-width:52px}.tmPr .tmHs{font-size:14px;gap:4px 14px}
@@ -994,7 +998,7 @@ main:has(>#home:not([hidden])){max-width:1280px;padding-bottom:10px}
 .bb{position:absolute;width:var(--z);height:var(--z);border-radius:50%;pointer-events:none;background:radial-gradient(circle at 32% 28%,#fff 0 12%,#ffffff70 20%,#d8f6ff30 55%,#ffffffa0 92%);box-shadow:0 0 0 1px #ffffffa0}
 .bb.up{bottom:-40px;animation:bbu var(--t) var(--d) linear infinite}@keyframes bbu{0%{transform:translate(0,0);opacity:0}10%{opacity:.85}50%{transform:translate(16px,-55vh)}92%{opacity:.7}100%{transform:translate(-6px,-108vh);opacity:0}}
 #home .tmw{background:linear-gradient(180deg,#fffffff2,#f3f0ffe0);box-shadow:inset 0 0 0 2px #fff,0 3px 10px #3b8fa840;border-radius:999px;padding:8px 22px 6px}
-#home .tmb{background:#fff;box-shadow:inset 0 0 0 2px #cfe8f2}#home .tmb i{background:radial-gradient(circle at 40% 35%,#fff 0 15%,#ffe3f1 40%,#d9b8ea 75%,#b9a2e0) 0 50%/20px 20px round}
+#home .tmb{box-shadow:inset 0 0 0 1.5px #cfe8f2}
 #wlt,#bgb{margin:env(safe-area-inset-top) env(safe-area-inset-right) 0 0}
 body:has(#home:not([hidden])) #wlt{background:linear-gradient(180deg,#fff,#fff0f7);box-shadow:inset 0 0 0 2px #fff,0 0 0 2px #ffc6dd,0 4px 10px #3b8fa840}
 #hm{position:relative;display:flex;flex-direction:column;--mw:min(40vw,calc((100dvh - 440px)*1.55));min-height:calc(100dvh - 100px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
@@ -1021,7 +1025,8 @@ body:has(#home:not([hidden])) #wlt{background:linear-gradient(180deg,#fff,#fff0f
 .ilp{background:#ffffffb8;border-radius:32px;padding:12px 18px 6px;margin-bottom:16px;box-shadow:0 4px 14px #3b8fa830}
 #home .gc .pic{background:linear-gradient(180deg,#fff,#f6fbff)}#home .games:not(.rw){grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}#home[data-isl=num] .games{grid-template-columns:repeat(auto-fit,minmax(200px,320px));justify-content:center}
 #home .games.rw{background:none;border:0;padding:4px}
-#home[data-isl=en] #mode,#home[data-isl=ja] #mode [data-m=a],#kiTab [data-m=a]{display:none}
+#kiTab [data-m=a]{display:none}
+.jT{display:flex;gap:14px;align-items:center}.jT .gh{margin:0}#home .jT .games{display:block;margin:0 0 6px auto}#jStg{display:flex;align-items:center;gap:14px;text-align:left}#jStg .pic{width:104px;flex:none;margin:0}#jStg span:last-child{display:none}#home .gc b{word-break:keep-all}
 @media(orientation:portrait){#sea .cl,#sea .cr{display:block}#hm{--mw:min(56vw,calc((100dvh - 790px)*1.3))}.hmT{width:auto}#hm h1{font-size:clamp(38px,9.6vw,92px);margin-top:22px}#hm .calc,#hm .calc.todo{width:min(100%,600px);margin:0 auto}#hm .cal{font-size:clamp(28px,5.6vw,52px)}#hm .cal rt{font-size:clamp(11px,2.1vw,17px)}
  .swim{left:0;width:calc(100% - var(--mw));top:calc(min(9.6vw,92px)*2.24 + 170px)}.hmB{width:min(100%,calc((100dvh - 500px)*1.6))}.isn{margin-right:0;margin-top:52px}.isn button{flex-basis:118px}.isn .hb{flex-basis:52px}.isn .rb{flex-basis:166px}}
 @media(max-width:760px){.hmB{width:100%}.isn{flex-wrap:wrap}.isn button{flex-basis:92px}}
@@ -1059,7 +1064,7 @@ body:has(#home:not([hidden])) #wlt{background:linear-gradient(180deg,#fff,#fff0f
 <button class="wlt" id="wlt" aria-label="おさいふ"><svg class="ci" viewBox="0 0 24 24"><use href="#coin"/></svg><b id="wltN">0</b><span>おさいふ</span></button>
 <button class="bgb" id="bgb" aria-label="おんがく" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 18V5l11-2v13" /><circle cx="6.5" cy="18" r="2.5" fill="currentColor"/><circle cx="17.5" cy="16" r="2.5" fill="currentColor"/><path class="x" d="M3 3l18 18" stroke="#e05" stroke-width="2.6"/></svg></button>
 <section id="home" data-isl="" hidden>
- <div class="tmw" id="tmW"><div class="tmr"><i aria-hidden="true">⏳</i><div class="tmb"><i id="tmF"></i></div><b id="tmT"></b></div><small id="tmS"></small></div>
+ <div class="tmw" id="tmW"><div class="tmr"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.5" fill="#c9b8f7"/><circle cx="18" cy="18" r="15.5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="18" cy="18" r="11" fill="#f4fdff"/><path d="M18 11.5V18l4.5 3" fill="none" stroke="#7f8fd6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18" cy="18" r="1.8" fill="#ff9cc6"/></svg><div class="tmb"><i id="tmF"></i></div><b id="tmT"></b></div><small id="tmS"></small></div>
  <div id="sea" aria-hidden="true"><i class="ray" style="left:22%"></i><i class="ray" style="left:46%;--d:-4s"></i><i class="ray" style="left:74%;--d:-7s"></i><b class="cl"></b><b class="cr"></b>
   <i class="fsh" style="top:24%;--w:34px;--t:80s;--d:-10s"><svg viewBox="0 0 40 20"><path d="M2 10Q14 0 28 9L38 2 35 10 38 18 28 11Q14 20 2 10Z" fill="currentColor"/></svg></i><i class="fsh" style="top:29%;--w:24px;--t:95s;--d:-60s"><svg viewBox="0 0 40 20"><path d="M2 10Q14 0 28 9L38 2 35 10 38 18 28 11Q14 20 2 10Z" fill="currentColor"/></svg></i><i class="fsh" style="top:47%;--w:28px;--t:110s;--d:-35s"><svg viewBox="0 0 40 20"><path d="M2 10Q14 0 28 9L38 2 35 10 38 18 28 11Q14 20 2 10Z" fill="currentColor"/></svg></i>
   <i class="bb up" style="left:4%;--z:14px;--t:17s;--d:-3s"></i><i class="bb up" style="left:9%;--z:22px;--t:22s;--d:-12s"></i><i class="bb up" style="left:16%;--z:10px;--t:14s;--d:-7s"></i><i class="bb up" style="left:27%;--z:16px;--t:20s;--d:-16s"></i><i class="bb up" style="left:38%;--z:9px;--t:15s;--d:-2s"></i><i class="bb up" style="left:49%;--z:18px;--t:24s;--d:-9s"></i><i class="bb up" style="left:58%;--z:11px;--t:16s;--d:-13s"></i><i class="bb up" style="left:67%;--z:20px;--t:21s;--d:-5s"></i><i class="bb up" style="left:76%;--z:12px;--t:18s;--d:-17s"></i><i class="bb up" style="left:84%;--z:24px;--t:25s;--d:-1s"></i><i class="bb up" style="left:91%;--z:10px;--t:15s;--d:-10s"></i><i class="bb up" style="left:96%;--z:17px;--t:19s;--d:-14s"></i></div>
@@ -1069,7 +1074,7 @@ body:has(#home:not([hidden])) #wlt{background:linear-gradient(180deg,#fff,#fff0f
   <div class="swim" id="mer"><div class="turn"><div class="bob"><div class="act" id="merA"><img src="sea/ria.webp" alt="" width="1200" height="873"><button class="hit" id="merB" aria-label="りあ"></button><i id="merT"></i></div></div></div></div>
   <div class="hmB"><button id="goJa" class="lb lb-ja" aria-label="にほんご"><img src="sea/ja.webp" alt="" width="622" height="228"></button><button id="enbtn" class="lb lb-en" aria-label="English"><img src="sea/en.webp" alt="" width="622" height="228"></button><button id="kobtn" class="lb lb-ko" aria-label="한국어"><img src="sea/ko.webp" alt="" width="622" height="229"></button><button id="goNum" class="lb lb-num" aria-label="かずと とけい"><img src="sea/num.webp" alt="" width="623" height="229"></button><button id="goRw" class="lb lb-rw" aria-label="ごほうび"><img src="sea/rw.webp" alt="" width="648" height="131"><i class="pzBadge" id="rwBadge" hidden>！</i></button></div>
  </div>
- <div id="isn" data-in="ja en num rw"></div>
+ <div id="isn" data-in="ja jh jk en num rw"></div>
  <div class="ilp" data-in="ja"><h2 class="gh">にほんごの しま</h2><div class="games">
    <button class="gc" id="three" style="--c:#22bfcc;--c2:#139aa5"><span class="pic"><svg viewBox="0 0 160 110" aria-hidden="true">
    <g font-family="Klee One,serif" font-weight="600" text-anchor="middle" font-size="40" fill="#43307a"><rect x="8" y="30" width="44" height="50" rx="12" fill="#ffe6f3"/><text x="30" y="68">あ</text>
@@ -1078,7 +1083,7 @@ body:has(#home:not([hidden])) #wlt{background:linear-gradient(180deg,#fff,#fff0f
    <path d="M66 46c2 10 3 18 8 24M90 46c3 6 4 12 2 18" stroke="#ff7eb9" stroke-width="5" stroke-linecap="round" fill="none" stroke-dasharray="3 6"/>
    <circle cx="92" cy="64" r="8" fill="#ffc23d" stroke="#fff" stroke-width="3"/>
    <g fill="#ffc23d"><path d="M30 8l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></g></svg></span>
-   <b>ひらがな なぞり</b><span>ゆびで なぞろう</span></button>
+   <b>もじれんしゅう</b><span>ひらがなを なぞろう</span></button>
    <button class="gc" id="kbtn" style="--c:#7fa8ff;--c2:#5a84e0"><span class="pic"><svg viewBox="0 0 160 110" aria-hidden="true">
    <g font-family="Klee One,serif" font-weight="600" text-anchor="middle" font-size="40" fill="#43307a"><rect x="8" y="30" width="44" height="50" rx="12" fill="#ffe6f3"/><text x="30" y="68">ア</text>
    <rect x="58" y="30" width="44" height="50" rx="12" fill="#ffe6f3"/><text x="80" y="68" fill="#d9c8f2">イ</text>
@@ -1086,7 +1091,7 @@ body:has(#home:not([hidden])) #wlt{background:linear-gradient(180deg,#fff,#fff0f
    <path d="M66 46c2 10 3 18 8 24M90 46c3 6 4 12 2 18" stroke="#ff7eb9" stroke-width="5" stroke-linecap="round" fill="none" stroke-dasharray="3 6"/>
    <circle cx="92" cy="64" r="8" fill="#ffc23d" stroke="#fff" stroke-width="3"/>
    <g fill="#ffc23d"><path d="M30 8l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></g></svg></span>
-   <b>カタカナ なぞり</b><span>ゆびで なぞろう</span></button>
+   <b>カタカナ<wbr>れんしゅう</b><span>カタカナを なぞろう</span></button>
    <button class="gc" id="gmb" style="--c:#a98bff;--c2:#7f62d6"><span class="pic"><svg viewBox="0 0 160 110" aria-hidden="true">
    <rect x="8" y="10" width="86" height="90" rx="14" fill="#f4effe"/>
    <text x="51" y="80" font-family="Klee One,serif" font-weight="600" text-anchor="middle" font-size="70" fill="#43307a">あ</text>
@@ -1213,13 +1218,14 @@ body:has(#home:not([hidden])) #wlt{background:linear-gradient(180deg,#fff,#fff0f
    <path d="M98 26l2 5 5 .5-4 3.5 1 5-4-2.5-4 2.5 1-5-4-3.5 5-.5z" fill="#ffc23d"/></svg><small id="pzn"></small></span>
    <b>パズル ずかん</b><span>ゲームで ピースを あつめよう</span></button>
  </div></div>
- <div class="bar" data-in="ja en">
-  <div class="seg" id="mode" role="group" aria-label="もじの しゅるい"><button data-m="h" aria-pressed="true">ひらがな</button><button data-m="k" aria-pressed="false">カタカナ</button><button data-m="a" aria-pressed="false">ABC</button></div>
+ <div class="ilp" data-in="jh jk"><div class="jT"><button class="back jBack">もどる</button><h2 class="gh" id="jT"></h2><div class="games"><button class="gc" id="jStg"></button></div></div></div>
+ <div class="bar" data-in="jh jk en">
   <div class="seg" id="sec" role="group" aria-label="ページ"><button data-s="0"></button><button data-s="1"></button><button data-s="2"></button></div>
   <span class="count"><svg><use href="#shell" fill="#ff7eb9"/></svg><span id="cnt">0</span> / <span id="tot">46</span></span>
  </div>
- <div class="grid" id="grid" data-in="ja en"></div>
- <div class="reset" data-in="ja en"><button id="rst">シールを ぜんぶ けす（おとなよう）</button>
+ <div class="grid" id="grid" data-in="jh jk en"></div>
+ <div class="ilp" data-in="jk"><h2 class="gh">カタカナの ゲーム</h2><div class="games" id="jkG"></div></div>
+ <div class="reset" data-in="jh jk en"><button id="rst">シールを ぜんぶ けす（おとなよう）</button>
   <p class="credit">書き順データ：<a href="https://kanjivg.tagaini.net">KanjiVG</a>（Ulrich Apel、CC BY-SA 3.0）</p></div>
 </section>
 
@@ -1445,15 +1451,16 @@ const kata=s=>s.replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+96))
 var mode='h',queue=[],qi=0,cur='',done=false,strokes=[],live=null,S=0;
 // ---- 2026-12-22 海の ホーム: 島（ja・en・num・rw）は #home の なか の data-in で だしわける。ko は #ko（いままで の 한글로 놀자）
 // view('home') は いま の 島 に もどる。さいご の 島 は umimoji_isl（あたらしい キー。しんちょく の かきだし には いれない）
-var isl='',jm='h',isT=0;
+var isl='',isT=0;
 const islSave=k=>{try{localStorage.setItem('umimoji_isl',k)}catch(e){}};
 const NUML='ja',NUMW={ja:{one:['','いち','に','さん','よん','ご','ろく','なな','はち','きゅう'],ten:['','じゅう','にじゅう','さんじゅう'],cnt:['','いっこ','にこ','さんこ','よんこ','ごこ','ろっこ','ななこ','はっこ','きゅうこ'],
  num:['','いち','に','さん','よん','ご','ろく','なな','はち','きゅう','じゅう','じゅういち','じゅうに'],hour:['','いちじ','にじ','さんじ','よじ','ごじ','ろくじ','しちじ','はちじ','くじ','じゅうじ','じゅういちじ','じゅうにじ']}};
-const isNav=k=>`<nav class="isn"><button class="hb" data-go="" aria-label="ホーム">🏠</button>${[['ja','にほんご'],['en','English'],['ko','한국어'],['num','かずと とけい'],['rw','ごほうび']].map(([i,l])=>`<button data-go="${i}" class="${i==='rw'?'rb':''}" aria-label="${l}"${i===k?' aria-current="page"':''}><img src="sea/${i}.webp" alt=""></button>`).join('')}</nav>`;
+const isNav=k=>`<nav class="isn"><button class="hb" data-go="" aria-label="ホーム">🏠</button>${[['ja','にほんご'],['en','English'],['ko','한국어'],['num','かずと とけい'],['rw','ごほうび']].map(([i,l])=>`<button data-go="${i}" class="${i==='rw'?'rb':''}" aria-label="${l}"${i===k?' aria-current="page"':i==='ja'&&/^j[hk]$/.test(k)?' aria-current="true"':''}><img src="sea/${i}.webp" alt=""></button>`).join('')}</nav>`;
 function goIsl(k){isT++;isl=k;const H=$('#home');H.dataset.isl=k;H.querySelectorAll('[data-in]').forEach(e=>e.hidden=!e.dataset.in.split(' ').includes(k||'top'));$('#isn').innerHTML=k?isNav(k):'';
- // もじ の しゅるい: English の 島 は ABC、ほか は ひらがな／カタカナ
- sgPrev=null;if(mode!=='a')jm=mode;const m=k==='en'?'a':jm;if(m!==mode){mode=m;sec=0}
- document.querySelectorAll('#mode button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.m===mode));renderGrid();if(k&&k!=='rw')islSave(k);scrollTo(0,0)}
+ // もじ の しゅるい: English の 島 は ABC、カタカナれんしゅう（jk）は カタカナ、ほか は ひらがな
+ sgPrev=null;const m={en:'a',jk:'k'}[k]||'h';if(m!==mode){mode=m;sec=0}
+ if(k==='jh'||k==='jk')$('#jT').textContent=$(k==='jk'?'#kbtn b':'#three b').textContent,$('#jStg').style.cssText=$(k==='jk'?'#kbtn':'#three').style.cssText,$('#jStg').innerHTML=$(k==='jk'?'#kbtn .pic':'#three .pic').outerHTML+'<b>ステージで なぞる</b><span>シールを あつめよう</span>';
+ renderGrid();if(k&&k!=='rw')islSave(k[0]==='j'?'ja':k);scrollTo(0,0)}
 let got={h:[],k:[],a:[],n:0};
 try{Object.assign(got,JSON.parse(localStorage.getItem('umimoji')||'{}'))}catch(e){}
 const today=()=>new Date().toLocaleDateString('ja'),learned=()=>{got.ul=today();save()};
@@ -1677,12 +1684,13 @@ function win(){
  $('#next').classList.add('ready');
 }
 
-$('#mode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;
- document.querySelectorAll('#mode button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderGrid()});
 $('#sec').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sec=+b.dataset.s;renderGrid()});
 $('#grid').addEventListener('click',e=>{const b=e.target.closest('.t');if(b){const a=items();start(a.slice(a.indexOf(b.dataset.c)))}});
 var sgPrev=null;const openStg=(m,k=m)=>{if(sgPrev===null)sgPrev=mode;mode=m;sk=k;renderStg();view('stg');stick()};// ステージの あいだだけ mode を かえ、もどるで もとに
-$('#three').addEventListener('click',()=>openStg('h'));$('#kbtn').addEventListener('click',()=>openStg('k'));$('#abtn').addEventListener('click',()=>openStg('a'));$('#lbtn').addEventListener('click',()=>openStg('a','al'));
+$('#three').addEventListener('click',()=>goIsl('jh'));$('#kbtn').addEventListener('click',()=>goIsl('jk'));$('#jStg').addEventListener('click',()=>openStg(mode));$('.jBack').addEventListener('click',()=>goIsl('ja'));
+// カタカナ の ゲーム: にほんごの 島 の カード を うつして もじ を カタカナ に（mode は 'k' の まま ひらく。しんちょく の キー は いままで と おなじ）
+for(const[i,g]of[['gmb','pzk'],['dtb','dt'],['ewbtn','ew'],['nbbtn','nb'],['mrbtn','mr'],['kmbtn','kmk'],['nmbtn','nm']]){const c=$('#'+i).cloneNode(true);c.removeAttribute('id');c.querySelectorAll('.pic text').forEach(t=>t.textContent=kata(t.textContent));c.addEventListener('click',()=>openG(g));$('#jkG').append(c)}
+$('#abtn').addEventListener('click',()=>openStg('a'));$('#lbtn').addEventListener('click',()=>openStg('a','al'));
 $('#hear').addEventListener('click',speakCur);
 $('#pzlb').addEventListener('click',()=>{renderPuzzle();view('puzzle')});
 $('#pzback').addEventListener('click',()=>{renderGrid();view('home')});
@@ -2461,7 +2469,7 @@ $('#pzBack')?.addEventListener('click',()=>{renderGrid();view('home')});
 {const hold=el=>{let t;el.classList.add('pzHold');const off=()=>{clearTimeout(t);el.classList.remove('hold')},on=e=>{e.preventDefault();off();el.classList.add('hold');t=setTimeout(()=>{off();chime();pzParent()},3000)};
  el.addEventListener('touchstart',on,{passive:false});el.addEventListener('touchend',off);el.addEventListener('touchcancel',off);el.onpointerdown=e=>{if(e.pointerType!=='touch')on(e)};el.onpointerup=e=>{if(e.pointerType!=='touch')off()}};
  const c=$('#pzCorner');if(c){hold(c);const h=c.parentNode.querySelector('.ptitle');if(h)hold(h)}}
-const APP_VER='2026.12.22-6';// こうしん する たび に かえる（おや よう せってい に でる）
+const APP_VER='2026.12.22-8';// こうしん する たび に かえる（おや よう せってい に でる）
 function pzParent(){const cats=Object.keys(PZ.price),st=(k,v)=>`<span class="pzSt"><button data-a="${k}" data-d="-1">−</button><b>${v}</b><button data-a="${k}" data-d="1">＋</button></span>`;
  pzModal(`<h3>おや よう せってい</h3><div class="pzPar">
  <p>プリンセス <button data-a="all">ぜんいん よぶ</button><button data-a="none">さいしょに もどす</button></p>
@@ -3985,7 +3993,8 @@ function tmOn(){const h=s=>{const e=$(s);return!e||e.hidden};
  return Date.now()-TMI<60000}
 function tmDraw(){const T=$('#tmT');if(!T)return;const d=tmDay(),off=TM().off,end=tmDue(),L=(d.lim+d.ex)*60,left=Math.max(0,L-d.s);
  $('#tmW').classList.toggle('end',end);T.textContent=off?'タイマー おやすみ':end?'きょうは おしまい':`あと ${Math.ceil(left/60)} ぷん`;
- $('#tmF').style.width=(off?100:end?0:Math.min(100,Math.max(3,100*left/L)))+'%';
+ // ホーム が みえない あいだ は バー を うごかさない → もどった とき に へった ぶん が なめらか に ちぢむ
+ const F=$('#tmF');if(!$('#home').hidden){if(F.style.width)void F.offsetWidth;F.style.width=(off?100:end?0:Math.min(100,Math.max(3,100*left/L)))+'%'}
  $('#tmS').textContent=off?`きょう ${tmMin(d)}ぷん`:`きょう ${Math.floor(d.s/60)}ぷん / せってい ${d.lim}ぷん${tmEx(d)}${d.t?'（テスト）':''}`}
 function tmMsg(txt,vk){const ko=isKo()&&vk==='tm:w'&&'조금만 더 하면 끝이야!';if(ko)txt=ko;const m=$('#tmMs');$('#tmMP').src=tmPic();$('#tmMT').textContent=txt;m.hidden=false;m.classList.remove('in');void m.offsetWidth;m.classList.add('in');
  clearTimeout(TMH);TMH=setTimeout(()=>m.hidden=true,4500);if(vk)setTimeout(()=>{try{ko?isKo()&&koSay(ko):say(vk)}catch(e){}},300)}
