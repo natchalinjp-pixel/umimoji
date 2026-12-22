@@ -1074,6 +1074,22 @@ body:has(#home:not([hidden])) #wlt{background:linear-gradient(180deg,#fff,#fff0f
  .crt .sc{left:0;width:calc(100% - var(--mw));top:var(--py)}.fl{left:var(--pl);top:var(--py)}
  .swim{left:0;width:calc(100% - var(--mw));top:calc(min(9.6vw,92px)*2.24 + 170px)}.hmB{width:min(100%,calc((100dvh - 500px)*1.6))}.isn{margin-right:0;margin-top:52px}.isn button{flex-basis:118px}.isn .hb{flex-basis:52px}.isn .rb{flex-basis:166px}}
 @media(max-width:760px){.hmB{width:100%}.isn{flex-wrap:wrap}.isn button{flex-basis:92px}}
+/* 한국어 の 島（2026-12-22）: ダークモード でも ほか の 島 と おなじ あかるい 海。#sea は view() が #home と #ko の あいだ で うつす */
+body:has(#ko:not([hidden])){color-scheme:light;color:var(--ink)}
+body:has(#ko:not([hidden])) #wlt{background:linear-gradient(180deg,#fff,#fff0f7);box-shadow:inset 0 0 0 2px #fff,0 0 0 2px #ffc6dd,0 4px 10px #3b8fa840}
+#koBack{background:linear-gradient(180deg,#fff,#ffeaf5);box-shadow:inset 0 0 0 2px #fff,0 0 0 2px #ffc6dd,0 4px 10px #3b8fa840}
+#ko .ptitle{text-shadow:0 0 6px #fff,0 0 6px #fff,0 2px 10px #fff}
+.hgnt>:not(.isn){pointer-events:none}
+/* え は 角 まで かいて ある（そとがわ は 白）→ おなじ まるみ で くりぬく。w700×h788／500×500 */
+#ko .hgim{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50%;border-radius:21%}
+.hgtop{display:flex;flex-wrap:wrap;justify-content:center;gap:22px;margin:6px 0 10px;--w:min(calc((100% - 44px)/3),calc((100dvh - 330px)*.8))}
+.hgtop .gc{width:var(--w);padding:10px 10px 12px;border-radius:34px;gap:0;background:linear-gradient(180deg,#fff,var(--c));background:linear-gradient(180deg,color-mix(in srgb,var(--c) 45%,#fff),var(--c));border:4px solid #fff;box-shadow:0 0 0 3px var(--c2),0 8px 18px #3b8fa850;transition:transform .12s}
+.hgtop .gc:active{transform:scale(.97)}
+.hgtop .pic,.hgtop .gc:active .pic{aspect-ratio:700/788;border:0;box-shadow:none;background:none;border-radius:0;margin:0 0 8px;overflow:visible;transform:none}.hgtop .hgim{border-radius:21%/18.7%!important}
+.hgtop .gc b{font-weight:400;font-size:clamp(22px,3.6vw,38px);line-height:1.2;color:var(--ink);word-break:keep-all}.hgtop .hgok{right:-4px;top:-10px;font-size:52px;filter:drop-shadow(0 2px 3px #0003)}
+.hgic .pic{aspect-ratio:1;border-radius:22.5%;background:color-mix(in srgb,var(--c) 25%,#fff)}#ko .hgcn .hgim{position:static;width:34px;height:34px;margin-right:4px}.hgbig:has(>.hgim){position:absolute;inset:0}.hgic b{word-break:keep-all}.hgic .hgcn{background:#ffffffc8;border-radius:999px;padding:2px 10px 2px 4px}
+@media(orientation:landscape) and (min-width:900px){.hgmenu.hgic{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(orientation:portrait){.hgtop{--w:min(calc(50% - 11px),calc((100dvh - 420px)*.42))}}
 @media(prefers-reduced-motion:reduce){#sea *,.swim,.turn,.bob{animation:none!important}#sea .bb,.ray{display:none!important}.swim{transform:translateX(100%)}.sc{transform:translateX(var(--x))}.jly,.k1,.k2{animation:none}.crt .k2{display:none}.lb{transition:none}}
 </style>
 </head>
@@ -1530,7 +1546,7 @@ function renderGrid(){$('#rwBox').classList.toggle('lk',got.ul!==today());if(!SS
  $('#cnt').textContent=items().filter(c=>got[mode].includes(c)).length;$('#tot').textContent=items().length;
  $('#pzn').textContent=`${got.pc} / 10`;$('#wltN').textContent=got.coin;calRender();if(typeof KSB!='undefined'&&!$('#ksImg').src)$('#ksImg').src=KSB;$('#shn').textContent='コイン '+got.coin;if(!$('#shImg').src)$('#shImg').src=PICS[0];$('#ksn').textContent=`${(got.ko||[]).length} / ${KS.length}`;
 }
-function view(v){v=tmGo(v);for(const s of['hello','home','practice','stg','puzzle','game','dsel','dplay','kise','ew','nb','mr','nmg','yb','ybg','ki','shop','room','pzg','en','du','hs','pz','fl','tk','wl','kz','sj','ko'])$('#'+s).hidden=v!==s;$('#wlt').hidden=$('#bgb').hidden=v==='hello'||v==='ki'||v==='fl'||v==='tk'||v==='wl'||v==='kz';scrollTo(0,0);try{bgm({hello:'home',home:'home',kise:'kise',shop:'kise',room:'room',pz:'kise',wl:'off'}[v]||'game')}catch(e){}}
+function view(v){v=tmGo(v);for(const s of['hello','home','practice','stg','puzzle','game','dsel','dplay','kise','ew','nb','mr','nmg','yb','ybg','ki','shop','room','pzg','en','du','hs','pz','fl','tk','wl','kz','sj','ko'])$('#'+s).hidden=v!==s;$($('#ko').hidden?'#home':'#ko').prepend($('#sea'));$('#wlt').hidden=$('#bgb').hidden=v==='hello'||v==='ki'||v==='fl'||v==='tk'||v==='wl'||v==='kz';scrollTo(0,0);try{bgm({hello:'home',home:'home',kise:'kise',shop:'kise',room:'room',pz:'kise',wl:'off'}[v]||'game')}catch(e){}}
 
 // パズル: なぞり成功10回でピース1まい、ピース10まいで え が かんせい
 // えは pics/ に おいて じゅんばんに つかう（ぜんぶ かんせいしたら さいしょに もどる）
@@ -2551,7 +2567,7 @@ $('#pzBack')?.addEventListener('click',()=>{renderGrid();view('home')});
 {const hold=el=>{let t;el.classList.add('pzHold');const off=()=>{clearTimeout(t);el.classList.remove('hold')},on=e=>{e.preventDefault();off();el.classList.add('hold');t=setTimeout(()=>{off();chime();pzParent()},3000)};
  el.addEventListener('touchstart',on,{passive:false});el.addEventListener('touchend',off);el.addEventListener('touchcancel',off);el.onpointerdown=e=>{if(e.pointerType!=='touch')on(e)};el.onpointerup=e=>{if(e.pointerType!=='touch')off()}};
  const c=$('#pzCorner');if(c){hold(c);const h=c.parentNode.querySelector('.ptitle');if(h)hold(h)}}
-const APP_VER='2026.12.22-12';// こうしん する たび に かえる（おや よう せってい に でる）
+const APP_VER='2026.12.23-1';// こうしん する たび に かえる（おや よう せってい に でる）
 function pzParent(){const cats=Object.keys(PZ.price),st=(k,v)=>`<span class="pzSt"><button data-a="${k}" data-d="-1">−</button><b>${v}</b><button data-a="${k}" data-d="1">＋</button></span>`;
  pzModal(`<h3>おや よう せってい</h3><div class="pzPar">
  <p>プリンセス <button data-a="all">ぜんいん よぶ</button><button data-a="none">さいしょに もどす</button></p>
@@ -3876,10 +3892,12 @@ function koFx(el,n=14){const r=el.getBoundingClientRect();for(let j=0;j<n;j++){c
 const back=f=>{$('#koBack').onclick=()=>{S.tok++;S.wait=null;kStop();f()}};
 const prog=h=>{$('#koProg').innerHTML=h};
 // じどう よみあげ: iPad で とめられたら（こえ が はじまらない）、さいしょ の タップ で よむ
-function auto(f){const t=S.tok;setTimeout(()=>{if(t!==S.tok)return;f();setTimeout(()=>{if(t===S.tok&&!kHeard)S.wait=f},1100)},400)}
+function auto(f){const t=S.tok,w=ksT===kTk&&kT,k=ksT;kT=null;setTimeout(async()=>{if(w)await w;if(t!==S.tok||w&&ksT!==k&&!V.querySelector('.hgbook'))return;f();setTimeout(()=>{if(t===S.tok&&!kHeard)S.wait=f},1100)},400)}
 $('#ko').addEventListener('pointerdown',e=>{if(!S.wait)return;const f=S.wait;S.wait=null;if(!e.target.closest('button,.hgop,.hgbs span'))setTimeout(f,60)},true);
-// カード: なまえ を よんで から ひらく
-let kOpen=0;function openSay(n,f){if(kOpen)return;kOpen=1;Promise.race([kSay(n),W(2400)]).then(()=>{kOpen=0;f()})}
+// カード: すぐ ひらく。なまえ は かさねて よむ（まえ の こえ は とめる）。ひらいた 0.35びょう は 2かいめ の タップ が つぎ の がめん の カード に あたらない ように する
+// kT=なまえ の こえ: つぎ の がめん の じどう よみあげ（auto）だけ が おわり を まつ。がめん は またない
+let kT=null,kTk=0,ntT=0;function openSay(n,f){kStop();kT=Promise.race([kSay(n),W(2400)]);kTk=ksT;f();V.classList.add('hgnt');clearTimeout(ntT);ntT=setTimeout(()=>V.classList.remove('hgnt'),350)}
+const kIm=(f,n)=>`<img class="hgim" src="ko/kr-${f}.webp" alt="${n}">`,KGI={write:'tracing',mal:'malplay',listen:'listen',card:'picture-card',same:'same-letter',piece:'puzzle',dress:'dressup',sound:'sound',magic:'letter-magic'},gIm=(g,n)=>kIm('game-'+KGI[g],n);
 const card=(k,e,n,c,c2,x='')=>`<button class="gc hggc" data-k="${k}" style="--c:${c};--c2:${c2}"><span class="pic"><i class="hgbig">${e}</i>${x}</span><b>${n}</b></button>`;
 // ---- ゲーム と ステージ
 // ST[i]: t=テーマ（なし＝ぜんぶ）、n=せんたくし、sim=にている もの を まぜる、weak=よわい たんご ゆうせん。ステージ 1〜4 は おなじ テーマ・さいしょ の おんせつ が ちがう ごとう
@@ -4119,7 +4137,7 @@ const FREE=['mal','listen','card','same','piece','dress','sound','magic'],ADV2=[
 const LK={sound:['listen',5,'듣고 골라요 5단계까지 해 봐!','듣고 골라요 오 단계까지 해 봐!'],magic:['piece',4,'조각 맞추기 4단계까지 해 봐!','조각 맞추기 사 단계까지 해 봐!']};// [さき に やる ゲーム, ステージ, もじ, よみ]
 const gOpen=g=>!LK[g]||(KD().g[LK[g][0]]||0)>=LK[g][1]||KD().g[g]>0;
 // かいほう まえ: かぎ＋じょうけん＋さき に やる ゲーム の アイコン と ほし。タップ → じょうけん が おおきく なって よむ、その ゲーム の カード が ひかる
-const lkCard=g=>{const[k,n,t]=LK[g],c=Math.min(n,KD().g[k]||0);return`<button class="gc hggc hglk" data-k="${g}" style="--c:${KG[g].c};--c2:${KG[g].c2}"><span class="pic"><i class="hgbig">${KG[g].e}</i><em class="hgkey">🔒</em></span><b>${KG[g].n}</b><span class="hgcn"><i>${KG[k].e}</i>${'<u class="on">★</u>'.repeat(c)}${'<u>★</u>'.repeat(n-c)}</span><span class="hgct">${t}</span></button>`};
+const lkCard=g=>{const[k,n,t]=LK[g],c=Math.min(n,KD().g[k]||0);return`<button class="gc hggc hglk" data-k="${g}" style="--c:${KG[g].c};--c2:${KG[g].c2}"><span class="pic"><i class="hgbig">${gIm(g,KG[g].n)}</i><em class="hgkey">🔒</em></span><b>${KG[g].n}</b><span class="hgcn">${gIm(k,KG[k].n)}${'<u class="on">★</u>'.repeat(c)}${'<u>★</u>'.repeat(n-c)}</span><span class="hgct">${t}</span></button>`};
 function lkTap(b){const g=b.dataset.k,T=V.querySelector(`.hggc[data-k="${LK[g][0]}"]`);for(const e of[b,T]){e.classList.remove('hgtp');void e.offsetWidth;e.classList.add('hgtp');setTimeout(()=>e.classList.remove('hgtp'),3000)}kSay(LK[g][3])}
 // おと・おんせつ の もんだい: ちがう もの 4つ。pre='s:'／'m:' を つけて weak・miss に ほぞん
 function pickK(keys,pre,st,r=Math.random,mixW){const wk=KD().weak;let a=mix(keys,r);if(st.weak||mixW){const w=mix(Object.keys(wk).filter(k=>k.startsWith(pre)).map(k=>k.slice(2)),r).slice(0,st.weak?4:2);/* よわい おと は ほか の ステージ で まちがえた もの も */a=[...w,...a.filter(k=>!w.includes(k))]}return mix(a.slice(0,4),r).map(k=>pre+k)}
@@ -4213,11 +4231,11 @@ const ST5=[0,2,4,7,9];
 // ぼうけん の 1もじ: まだ かいて いない もの を 리아 から じゅんばん に。ぜんぶ かいたら どれか
 const tNext=r=>(TALL.find(x=>!tOn(x))||TALL[r()*TALL.length|0]).id;
 function koHome(){S.tok++;S.wait=null;S.adv=0;kStop();goIsl('');islSave('ko');view('ko');back(()=>{renderGrid();view('home')});prog('');const A=KD().adv,dn=A.paid===today();
- V.innerHTML=isNav('ko')+`<h2 class="ptitle">한글로 놀자</h2><div class="games hgmenu">${card('adv','🗺️','오늘의 모험','#ffb347','#e08a1e',dn?'<em class="hgok">⭐</em>':'')+card('free','🧸','자유놀이','#a98bff','#7f62d6')+card('lib','📚','도서관','#22bfcc','#139aa5')}</div>`;
+ V.innerHTML=isNav('ko')+`<h2 class="ptitle">한글로 놀자</h2><div class="hgtop">${card('adv',kIm('menu-adventure','오늘의 모험'),'오늘의 모험','#ffc9b8','#ff9f8a',dn?'<em class="hgok">⭐</em>':'')+card('free',kIm('menu-freeplay','자유놀이'),'자유놀이','#dccbf7','#b497ea')+card('lib',kIm('menu-library','도서관'),'도서관','#b5e8dc','#6cc9b8')}</div>`;
  V.querySelectorAll('.hggc').forEach(b=>b.onclick=()=>{const k=b.dataset.k;openSay(b.querySelector('b').textContent,{adv:koAdv,free:koFree,lib:koLib}[k])})}
 function koFree(){S.tok++;mj();back(koHome);prog('');
- V.innerHTML=`<h2 class="ptitle">자유놀이</h2><div class="games hgmenu hgfree">${card('write','✏️','글자 따라 쓰기','#ff7eb9','#d9549a')+FREE.map(g=>gOpen(g)?card(g,KG[g].e,KG[g].n,KG[g].c,KG[g].c2):lkCard(g)).join('')}</div>`;
- V.querySelectorAll('.hggc').forEach(b=>b.onclick=()=>b.dataset.k==='write'?openSay('글자 따라 쓰기',trHome):gOpen(b.dataset.k)?openSay(KG[b.dataset.k].n,()=>koMap(b.dataset.k)):kOpen||lkTap(b))}
+ V.innerHTML=`<h2 class="ptitle">자유놀이</h2><div class="games hgmenu hgfree hgic">${card('write',gIm('write','글자 따라 쓰기'),'글자 따라 쓰기','#ff7eb9','#d9549a')+FREE.map(g=>gOpen(g)?card(g,gIm(g,KG[g].n),KG[g].n,KG[g].c,KG[g].c2):lkCard(g)).join('')}</div>`;
+ V.querySelectorAll('.hggc').forEach(b=>b.onclick=()=>b.dataset.k==='write'?openSay('글자 따라 쓰기',trHome):gOpen(b.dataset.k)?openSay(KG[b.dataset.k].n,()=>koMap(b.dataset.k)):lkTap(b))}
 function koMap(g){S.tok++;S.adv=0;back(koFree);prog('');const c=KD().g[g]||0;
  V.innerHTML=`<h2 class="ptitle">${KG[g].e} ${KG[g].n}</h2>${g==='dress'?dPick():''}<div class="hgst${g==='mal'?' hgst6':''}">${KG[g].st.map((_,i)=>`<button data-i="${i}" class="${i<c?'done':i===c?'open':'lock'}" ${i>c?'disabled':''} style="--c:${KG[g].c};--c2:${KG[g].c2}"><b>${i+1}</b><i>${i<c?'⭐':i>c?'🔒':''}</i></button>`).join('')}</div>`;
  V.querySelectorAll('.hgst button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;play(g,i,qGen(g,i),()=>stageDone(g,i))})}
@@ -4384,7 +4402,7 @@ function advRun(){const A=KD().adv,s=A.plan[A.step];if(!s)return advDone();const
 function advDone(){const K=KD(),A=K.adv,d=today(),first=A.paid!==d;S.adv=0;if(first){A.paid=d;A.hist=[...(A.hist||[]),d].slice(-30)}save();prog('');
  V.innerHTML='<div class="hgdone"><i class="hgstamp">💮</i><p>오늘의 모험 끝!</p></div>';koFx($('.hgstamp'),20);
  koEnd(koHome,first)}// ほうしゅう は 1にち 1かい（A.paid）
-$('#kobtn').addEventListener('click',()=>{A();const t=isT;openSay('안녕! 한글로 놀자!',()=>{if(t===isT&&!$('#home').hidden)koHome()})});window.koIsl=koHome;
+$('#kobtn').addEventListener('click',()=>{A();koHome();if(!$('#ko').hidden)openSay('안녕! 한글로 놀자!',()=>{})});window.koIsl=koHome;
 }
 
 renderGrid();view(HELLO?'hello':'home');
