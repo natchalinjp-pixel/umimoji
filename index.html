@@ -1964,7 +1964,7 @@ function ksOut(){if(!ksO){ksO={...KO0,...(got.ksO||{})};if(!DU.hair.includes(ksO
 // ドレス（にんぎょ せんよう du/dress/<いろ>）の とき: シャツ・スカートは かくす、かみ だけ（du/hairo）を うえに、しっぽの いろは すそ より した だけ（du/tailx）
 // 2026-12-15 なおし: ドレスの え（からだ＋ドレス）が ゆいいつ の からだ。にんぎょ（hairc）は かみ の あな（du/dress/hole.webp の mask）だけ＝'hm'。しっぽ いろ（xt）は ドレスの うえ、ドレスの え の しっぽ の かたち
 const ksL=()=>{const o=ksOut(),dr=['pink','teal','purple','white','red','blue','yellow','green'].includes(o.dress)&&o.dress;const hc=`du/hairc/${o.hairStyle}-${o.hairColor}.webp`;return [['hm',dr?hc:''],['h',dr?'':hc],['t',dr||o.tail==='blue'?'':`du/tail/${o.tail}.webp`],['s',dr?'':`du/shirt/${o.shirt}.webp`],['k',dr||o.skirt==='none'?'':`du/skirt/${o.skirt}.webp`],
- ['xdress',dr?`du/dress/${dr}.webp`:''],['xt',dr&&o.tail!=='blue'?`du/tailx/${o.tail}.webp`:''],...(nk=>{const ov=1;return [['xnecklace',ov?'':nk],['xho',dr||o.necklace?`du/hairo/${o.hairStyle}-${o.hairColor}.webp`:''],['xnk2',ov?nk:'']]})(o.necklace&&typeof MERC!=='undefined'&&MERC['necklace|'+o.necklace]||''),...['earrings','bracelet','hat','tiara'].map(k=>['x'+k,o[k]&&typeof MERC!=='undefined'&&MERC[k+'|'+o[k]]||''])]};
+ ['xdress',dr?`du/dress/${dr}.webp`:''],['xt',dr&&o.tail!=='blue'?`du/tailx/${o.tail}.webp`:''],...(nk=>{const ov=1;return [['xnecklace',ov?'':nk],['xho',dr||o.necklace?`du/hairo/${o.hairStyle}-${o.hairColor}.webp`:''],['xnk2',ov?nk:'']]})(o.necklace&&typeof MERC!=='undefined'&&MERC['necklace|'+o.necklace]||''),...['earrings','bracelet','hat','tiara'].map(k=>['x'+k,o[k]&&typeof MERC!=='undefined'&&MERC[merKey(k,o)]||''])]};
 const ksBase=()=>ksL().map(([l,u])=>`<img class="base" data-l="${l}" ${u?`src="${u}"`:'style="display:none"'} alt="">`).join('');
 const ldImg=u=>new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src=u});
 function ksCats(){const o=ksOut(),H=DU.hair,has=(s,c)=>H.includes(s+'-'+c);
@@ -1983,7 +1983,7 @@ function ksFx(y){const d=$('#ksZ');if(!d)return;for(let n=0;n<8;n++){const s=doc
 $('#ksTab').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;ksT=b.dataset.t;chime();ksShow();if(ksT==='acc'&&!ksMer().length)say('k:shop');ksPre()});
 $('#ksTray').addEventListener('click',async e=>{if(e.target.closest('#ksGo2')){$('#ksGo').click();return}
  const b=e.target.closest('[data-o]');if(!b)return;const c=ksCats()[ksT],o=ksOut();if(o[c.k]===b.dataset.o)return;
- o[c.k]=b.dataset.o;got.ksO={...o};save();const my=++ksTk;ksCat();const L=ksL();await Promise.all(L.filter(x=>x[1]).map(x=>ldImg(x[1])));if(my!==ksTk)return;
+ o[c.k]=b.dataset.o;got.ksO={...o};save();const my=++ksTk;ksCat();await merLay('hat',o.hat,o);const L=ksL();await Promise.all(L.filter(x=>x[1]).map(x=>ldImg(x[1])));if(my!==ksTk)return;
  // まえの え を だした まま まって、よみこめたら いれかえる
  for(const [l,u] of L)document.querySelectorAll(`.base[data-l="${l}"]`).forEach(im=>{if(u)im.src=u;im.style.display=u?'':'none'});
  chime();ksFx({hs:16,hc:16,sh:40,sk:52,tl:76}[ksT]);ksPre()});
@@ -2343,10 +2343,10 @@ const img=u=>new Promise(r=>{const i=new Image();i.onload=i.onerror=()=>r(i);i.s
 // にんぎょ: かみ（ぜんしん）→ しっぽ → シャツ → スカート → ごほうび アイテム（きせかえと おなじ ざひょう）
 //  ドレスの とき（2026-12-15）: シャツ・スカートは かくす → ドレス（du/dress、もとの かみ は すきとおし）→ かみ だけ（du/hairo）→ すそ より した の しっぽ（du/tailx）→ アクセ（MERC）
 const OV=()=>1;// ネックレスは いつも かみの うえ（かたがわ だけ きえない。2026-12-15）
-const lay=()=>{const d=o.dress,a=k=>o[k]&&MERC[k+'|'+o[k]]||'';return {Bg:d?P+'dress/bg.webp':'',Hm:d?P+`hairc/${o.hairStyle}-${o.hairColor}.webp`:'',H:d?'':P+`hair/${o.hairStyle}-${o.hairColor}.webp`,Tl:d||o.tail==='blue'?'':P+`tail/${o.tail}.webp`,Sh:!d&&o.shirt?P+`shirt/${o.shirt}.webp`:'',Sk:!d&&o.skirt?P+`skirt/${o.skirt}.webp`:'',
+const lay=()=>{const d=o.dress,a=k=>o[k]&&MERC[merKey(k,o)]||'';return {Bg:d?P+'dress/bg.webp':'',Hm:d?P+`hairc/${o.hairStyle}-${o.hairColor}.webp`:'',H:d?'':P+`hair/${o.hairStyle}-${o.hairColor}.webp`,Tl:d||o.tail==='blue'?'':P+`tail/${o.tail}.webp`,Sh:!d&&o.shirt?P+`shirt/${o.shirt}.webp`:'',Sk:!d&&o.skirt?P+`skirt/${o.skirt}.webp`:'',
  Dr:d?P+`dress/${d}.webp`:'',Tx:d&&o.tail!=='blue'?P+`tailx/${o.tail}.webp`:'',Nk:OV()?'':a('necklace'),Ho:d||o.necklace?P+`hairo/${o.hairStyle}-${o.hairColor}.webp`:'',Nk2:OV()?a('necklace'):'',Ea:a('earrings'),Br:a('bracelet'),Ha:a('hat'),Ti:a('tiara')}};
 const doll=()=>{if(PZM)return `<div class="duM pzM1" id="duM"><img id="duH" ${pzSrc(PZM,o)} alt=""></div>`;const L=lay();return `<div class="duM" id="duM">${Object.entries(L).map(([k,u])=>`<img id="du${k}" src="${u}" alt=""${u?'':' hidden'}>`).join('')}</div>`};
-async function paint(){if(PZM){const u=await pzDraw(PZM,o);const h=$('#duH');if(h){h.src=u;h.dataset.pzk=pzK(PZM,o)}return}await Promise.all(MERI.map(k=>merLay(k,o[k])));const L=lay();await Promise.all(Object.values(L).filter(Boolean).map(img));
+async function paint(){if(PZM){const u=await pzDraw(PZM,o);const h=$('#duH');if(h){h.src=u;h.dataset.pzk=pzK(PZM,o)}return}await Promise.all(MERI.map(k=>merLay(k,o[k],o)));const L=lay();await Promise.all(Object.values(L).filter(Boolean).map(img));
  for(const [k,u] of Object.entries(L)){const e=$('#du'+k);if(!e)continue;e.hidden=!u;if(u)e.src=u}}
 function fx(y){const m=$('#duM');if(!m)return;for(let i=0;i<9;i++){const s=document.createElement('span');s.className='fx';s.textContent=pick(['✨','⭐','💖','🫧']);s.style.left='50%';s.style.top=y+'%';m.append(s);
  const a=Math.random()*6.28,r=60+Math.random()*90;s.animate([{transform:'translate(0,0) scale(.4)',opacity:1},{transform:`translate(${Math.cos(a)*r}px,${Math.sin(a)*r}px) scale(1.2)`,opacity:0}],{duration:900+Math.random()*400,easing:'ease-out'}).onfinish=()=>s.remove()}}
@@ -2474,11 +2474,38 @@ const PZZ=['pants','shoes','top','dress','H','necklace','earrings','bracelet','h
 const PZX=['earrings','hat','bracelet','necklace','tiara'];// ほかの こ も きられる。ドレス・トップス・ズボン・くつ は その こ だけ（きている え が ある もの だけ。2026-12-15）
 const PZWB={pico:['dress'],sora:['dress'],momo:['pants','top']};// きている え（wb-）を 土台に する もの。まえの もの ほど さき
 const pzWB=(id,o)=>{for(const z of PZWB[id]||[]){const r=pzRes(id,z,o[z]);if(r&&r.pid===id&&PZL[id]?.it[z+'-'+r.c])return [z,r.c]}return null};
-const PZBAD=['sora-hat-white','sora-bracelet-white'];// しろい はいけいと わけられず きりぬけない（不足素材）
+const PZBAD=['sora-bracelet-white'];// しろい はいけいと わけられず きりぬけない（不足素材）
 const pzV=(id,k,v)=>!v||v==='none'?'none':v==='original'?'original':v.split('-').length>=3?v:`${id}-${k}-${v}`;
 function pzRes(id,k,v){v=pzV(id,k,v);if(v==='none')return null;if(v==='original')return {pid:id,c:'original'};const a=v.split('-');return {pid:a[0],c:a.slice(2).join('-')}}
 const pzFit=(x,ch,o)=>!PZBAD.includes(x.id)&&!(PZHIDE[ch]||[]).includes(x.cat)&&(pzX(ch,x)||pzJw(x.cat,x.id)||x.pid==='common'||x.pid===ch||PZX.includes(x.cat)&&!!PZL[x.pid]?.it[x.cat+'-'+x.c]);
 const pzOpts=(ch,k,o=pzLay(ch)?pzOut(ch):{})=>pzItems().filter(x=>x.cat===k&&pzFit(x,ch,o));
+// ---- ぼうし（2026-12-23）: どの がめん も ここ だけ で かく。いち＝プリンセス の きじゅんてん × かみがた の ずれ × ぼうし の きじゅんてん
+//  HATP[こ] = x あたま の まんなか・y つば の たかさ（はえぎわ）・w あたま の はば（キャンバス の はば/たかさ に たいする 0〜1）・r かたむき（°）。プリンセス を たしたら かならず たす（なければ ぼうし は でない）
+//  HATH[こ][かみがた] = [x の ずれ, y の ずれ, おおきさ ばい, かたむき の ずれ]
+//  q = つば の うえ の せん（え の 0〜1、ひだり→みぎ）。この せん より うえ の 髪 は ぼうし の なか に はいる ので かくす（おだんご・ツインテール の ねもと など）
+//  HATI[ぼうし] = え の なか の つば まえ ふち の まんなか x,y（0〜1）・k え の はば ÷ あたま の はば・r え の かたむき を もどす °。ソラ の 8いろ は ぜんぶ おなじ かたち（make_hat.py）
+const HATP={mermaid:{x:.500,y:.158,w:.285,r:0},pico:{x:.462,y:.153,w:.292,r:0},sora:{x:.458,y:.163,w:.292,r:0},momo:{x:.484,y:.178,w:.312,r:-10},midori:{x:.494,y:.150,w:.250,r:2},arabian:{x:.503,y:.153,w:.272,r:0}};
+const HATH={};
+const HATI={sora:{x:.51,y:.47,k:1.55,r:-13,q:[[-.8,.7],[-.4,.62],[-.2,.6],[-.08,.54],[.0,.47],[.19,.37],[.51,.42],[.86,.73],[.99,.86],[1.1,1.08],[1.35,1.6]]},
+ v3_hat_blue:{x:.5,y:.80,k:1.5,r:0,q:[[-.7,1.15],[-.4,0.95],[-.2,0.78],[-.08,0.63],[.02,.5],[.25,.5],[.5,.62],[.75,.5],[.98,.5],[1.1,.75],[1.35,1.2]]},v3_hat_garden:{x:.47,y:.86,k:1.55,r:0,q:[[-.7,1.27],[-.4,1.07],[-.2,0.90],[-.08,0.75],[.01,.62],[.5,.8],[.99,.58],[1.1,.85],[1.35,1.4]]},
+ v3_hat_heart:{x:.5,y:.70,k:1.7,r:-8,q:[[-.7,1.23],[-.4,1.03],[-.2,0.86],[-.08,0.71],[.03,.58],[.3,.5],[.5,.62],[.75,.8],[.98,.78],[1.1,1.05],[1.35,1.5]]},v3_hat_yellow:{x:.5,y:.71,k:1.42,r:0,q:[[-.7,1.51],[-.4,1.31],[-.2,1.14],[-.08,0.99],[.02,.86],[.2,.85],[.5,.77],[.8,.77],[.98,.84],[1.1,1.1],[1.35,1.5]]}};
+// にんぎょ の おみせ ぼうし（ゆび で うごかせる え）: さいしょ の ばしょ を きじゅんてん から だす。まえ の さいしょ の ばしょ の まま の もの だけ なおし、じぶん で うごかした もの は そのまま
+KS.forEach((k,i)=>{const I=HATI[k.f],P=HATP.mermaid;if(!I)return;const im=new Image();im.onload=()=>{const w=P.w*I.k,h=w*im.height/im.width*.8,n=v=>+(v*100).toFixed(1),d=[n(P.x+(.5-I.x)*w),n(P.y+(.5-I.y)*h),n(w)],o=k.d;k.d=d;
+ const v=(got.kd||[]).find(v=>v[0]===i&&v[1]===o[0]&&v[2]===o[1]&&v[3]===o[2]);if(v){v.splice(1,3,...d);save()}};im.src=k.i});
+async function pzHat(g,ch,hs,c,O){const P=HATP[ch],ks=HATI[c],I=ks||HATI.sora,a=P&&await pzI(ks?KS.find(k=>k.f===c).i:`pz/sora/hw-${c}.webp`);if(!a)return;
+ const [dx,dy,m,dr]=HATH[ch]?.[hs]||[0,0,1,0],W=g.canvas.width,H=g.canvas.height,w=P.w*W*I.k*m,h=w*a.height/a.width;
+ const at=t=>{t.translate((P.x+dx)*W,(P.y+dy)*H);t.rotate((P.r+dr+I.r)*Math.PI/180);t.translate(-I.x*w,-I.y*h)};
+ if(I.q)await pzTuck(g,ch,hs,t=>{at(t);t.beginPath();t.moveTo(I.q[0][0]*w,-2*h);for(const [x,y] of I.q)t.lineTo(x*w,y*h);t.lineTo(I.q.at(-1)[0]*w,-2*h);t.closePath()},O);
+ g.save();at(g);g.drawImage(a,0,0,w,h);g.restore()}
+const cvN=(w,h)=>{const c=document.createElement('canvas');c.width=Math.max(1,w);c.height=Math.max(1,h);return [c,c.getContext('2d')]};
+// ぼうし の なか に はいる 髪 を はいけい の いろ で うめる: 髪 を ぬいた え を はんぶん ずつ ちいさく して いき、あらい じゅん に もどして あな を うめる
+async function pzTuck(g,ch,hs,path,O){const W=g.canvas.width,H=g.canvas.height,mer=ch==='mermaid',j=(PZFG[ch]||[]).indexOf('hs-'+hs),im=await pzI(mer?`du/hairo/${O.hairStyle}-${O.hairColor}.webp`:`pz/${ch}/fg.webp`);if(!im||!mer&&j<0)return;
+ let src=g.canvas;if(mer){const [c,t]=cvN(W,H);const b=await pzI(`du/hair/${O.hairStyle}-${O.hairColor}.webp`);if(!b)return;t.drawImage(b,0,0,W,H);src=c}
+ const [M,mt]=cvN(W,H),d=W/65;for(const [x,y] of [[0,0],[1,0],[-1,0],[0,1],[0,-1],[.7,.7],[-.7,.7],[.7,-.7],[-.7,-.7]])mer?mt.drawImage(im,x*d,y*d,W,H):mt.drawImage(im,360*(j%6),450*(j/6|0),360,450,x*d,y*d,W,H);
+ const [B,bt]=cvN(W,H);bt.drawImage(src,0,0);bt.globalCompositeOperation='destination-out';bt.drawImage(M,0,0);
+ const L=[B];while(L.at(-1).width>6){const p=L.at(-1),[c,t]=cvN(p.width>>1,p.height>>1);t.drawImage(p,0,0,c.width,c.height);L.push(c)}
+ const [F,ft]=cvN(W,H);ft.imageSmoothingQuality='high';for(const c of L.reverse())ft.drawImage(c,0,0,W,H);for(let i=0;i<6;i++)ft.drawImage(F,0,0);// すきとおり を なくす
+ ft.globalCompositeOperation='destination-in';ft.drawImage(M,0,0);ft.save();path(ft);ft.fill();ft.restore();g.drawImage(F,0,0)}
 const pzAt={},pzDC={},pzDQ=[];
 // 共通アイテムを かく（g=その こ の キャンバス）。ネックレスは あごより うえを ふわっと けす＝くびの うしろに まわる
 async function pzCm(g,ch,cat,c,hs,pid){const P=PZ.cm?.[ch]?.[cat],a=P&&await pzI(pid==='arabian'?`pz/arabian/i-${cat}-${c}.webp`:`pz/common/${cat}-${c}.webp`);if(!a)return;const o=PZ.cm[ch].hs?.[hs]||[0,0,1];
@@ -2505,12 +2532,12 @@ async function pzDraw(id,o){const d=pzSimple(id)?null:PZL[id];if(!d)return pzLay
  for(const z of PZZ){if(wb&&z===wb[0]||tp&&z==='top')continue;if(z==='H'){const h=d.hair[hs],a=await pzI(`pz/${id}/hair.webp`);if(!a)continue;const c=document.createElement('canvas');c.width=h[4];c.height=h[5];
    c.getContext('2d').drawImage(a,h[2],h[3],h[4],h[5],0,0,h[4],h[5]);if(hc!==d.c0)pzRecolor(c,d.lut[hc]);g.drawImage(c,h[0],h[1]);continue}
   if(z==='dress'&&o.ksd!=null&&KS[o.ksd]){await pzKsDraw(g,id,o.ksd);continue}
-  const r=pzRes(id,z,o[z]);if(z==='dress'&&r?.pid==='arabian'){const a=await pzI(`pz/x/${id}/arabian-dress-${r.c}.webp`);if(a)g.drawImage(a,0,0,720,900);continue}if(r?.pid==='common'||r?.pid==='arabian'){await pzCm(g,id,z,r.c,hs,r.pid);continue}if(r&&z==='earrings'&&PZ.cm?.[id]?.ear){await pzEar(g,id,r);continue}const L=r&&(r.pid===id||PZX.includes(z))&&PZL[r.pid]?.it[z+'-'+r.c];if(!L)continue;const a=await pzI(`pz/${r.pid}/items.webp`);if(a)g.drawImage(a,L[2],L[3],L[4],L[5],L[0],L[1],L[4],L[5])}
+  const r=pzRes(id,z,o[z]);if(z==='dress'&&r?.pid==='arabian'){const a=await pzI(`pz/x/${id}/arabian-dress-${r.c}.webp`);if(a)g.drawImage(a,0,0,720,900);continue}if(r?.pid==='common'||r?.pid==='arabian'){await pzCm(g,id,z,r.c,hs,r.pid);continue}if(r&&z==='earrings'&&PZ.cm?.[id]?.ear){await pzEar(g,id,r);continue}if(z==='hat')continue;const L=r&&(r.pid===id||PZX.includes(z))&&PZL[r.pid]?.it[z+'-'+r.c];if(!L)continue;const a=await pzI(`pz/${r.pid}/items.webp`);if(a)g.drawImage(a,L[2],L[3],L[4],L[5],L[0],L[1],L[4],L[5])}
  const ks=(o.ks||[]).filter(i=>KS[i]&&!ksDr(i)),bk=ks.filter(i=>KST(KS[i].f)==='back');
  if(bk.length){const w=document.createElement('canvas');w.width=720;w.height=900;const t=w.getContext('2d');for(const i of bk)await pzKsDraw(t,id,i);t.globalCompositeOperation='destination-out';
   const m=await pzI(`pz/${id}/fg.webp`),L=PZFG[id]||[];if(m)for(const n of [`hs-${hs}`,...(wb?[`wb-${wb[0]}-${wb[1]}`]:[]),...(tp&&tp.pid===id?[`wb-top-${tp.c}`]:[])]){const j=L.indexOf(n);if(j>=0)t.drawImage(m,360*(j%6),450*(j/6|0),360,450,0,0,720,900)}
   if(o.ksd!=null&&KS[o.ksd])await pzKsDraw(t,id,o.ksd);g.drawImage(w,0,0)}// はね: からだ（きりぬき マスク fg-）と ドレス の ところ を けして うしろ に みせる
- for(const i of ks)if(KST(KS[i].f)!=='back')await pzKsDraw(g,id,i);
+ const ht=pzRes(id,'hat',o.hat);if(ht)await pzHat(g,id,hs,ht.c);for(const i of ks)if(KST(KS[i].f)!=='back')await pzKsDraw(g,id,i,hs);
  pzDQ.push(k);if(pzDQ.length>40)delete pzDC[pzDQ.shift()];return pzDC[k]=cv.toDataURL('image/jpeg',.88)}
 async function pzDrawA(id,o){const k=pzK(id,o);if(pzDC[k])return pzDC[k];const M=PZ.cm[id],[hs]=pzHS(id,o),cv=document.createElement('canvas');cv.width=720;cv.height=900;const g=cv.getContext('2d'),b=await pzI(pzABase(id,o));if(b)g.drawImage(b,0,0,720,900);
  const R=z=>pzRes(id,z,o[z]),full=async(t,u)=>{const a=await pzI(u);if(a)t.drawImage(a,0,0,720,900)},ws=['pants','shoes','top','dress'].map(z=>[z,R(z)]).filter(x=>x[1]);
@@ -2520,32 +2547,32 @@ async function pzDrawA(id,o){const k=pzK(id,o);if(pzDC[k])return pzDC[k];const M
  const f=PZAF.indexOf(hs);if(f>=0){const a=await pzI(`pz/${id}/hf.webp`);if(a)g.drawImage(a,720*f,0,720,900,0,0,720,900)}
  const nk=R('necklace');if(nk)nk.pid===id?await full(g,`pz/${id}/n-${nk.c}.webp`):await pzCm(g,id,'necklace',nk.c,hs);
  const er=R('earrings');if(er)await pzEar(g,id,er);
- for(const z of ['bracelet','hat']){const r=R(z),L=r&&PZL[r.pid]?.it[z+'-'+r.c],a=L&&await pzI(`pz/${r.pid}/items.webp`);if(!a)continue;
-  if(z==='hat'){const S=PZ.cm.sora.a,[x,y,q]=M.hat;g.drawImage(a,L[2],L[3],L[4],L[5],x+(L[0]-S.cx)*q,y+(L[1]-S.hl)*q,L[4]*q,L[5]*q)}else{const i=L[0]<360?0:2;g.drawImage(a,L[2],L[3],L[4],L[5],L[0]+M.br[i],L[1]+M.br[i+1],L[4],L[5])}}
+ const ht=R('hat');for(const z of ['bracelet']){const r=R(z),L=r&&PZL[r.pid]?.it[z+'-'+r.c],a=L&&await pzI(`pz/${r.pid}/items.webp`);if(!a)continue;
+  const i=L[0]<360?0:2;g.drawImage(a,L[2],L[3],L[4],L[5],L[0]+M.br[i],L[1]+M.br[i+1],L[4],L[5])}
  const t=R('tiara');if(t)t.pid===id?await full(g,`pz/${id}/t-${t.c}.webp`):await pzCm(g,id,'tiara',t.c,hs);
  const ks=(o.ks||[]).filter(i=>KS[i]&&!ksDr(i)),bk=ks.filter(i=>KST(KS[i].f)==='back');
  if(bk.length){const w=document.createElement('canvas');w.width=720;w.height=900;const t=w.getContext('2d');for(const i of bk)await pzKsDraw(t,id,i);t.globalCompositeOperation='destination-out';
   const m=await pzI(`pz/${id}/fg.webp`),j=(PZFG[id]||[]).indexOf('hs-'+hs);if(m&&j>=0)t.drawImage(m,360*(j%6),450*(j/6|0),360,450,0,0,720,900);for(const x of ws)await full(t,url(x));if(ksd)await pzKsDraw(t,id,o.ksd);g.drawImage(w,0,0)}
- for(const i of ks)if(KST(KS[i].f)!=='back')await pzKsDraw(g,id,i);
+ if(ht)await pzHat(g,id,hs,ht.c);for(const i of ks)if(KST(KS[i].f)!=='back')await pzKsDraw(g,id,i,hs);
  const wd=R('wand');if(wd){const a=await pzI(`pz/midori/i-wand-${wd.c}.webp`),[x,y,h]=M.wand;if(a){const w=h*a.width/a.height;g.drawImage(a,x-.74*w,y-.72*h,w,h);await full(g,`pz/${id}/hand.webp`)}}// つえ: みぎて（むかって ひだり）で もつ
  pzDQ.push(k);if(pzDQ.length>40)delete pzDC[pzDQ.shift()];return pzDC[k]=cv.toDataURL('image/jpeg',.88)}
 // ミドリ（simple、2026-12-18）: かみの かえ なし。つえ なし＝ベース／つえ あり＝つえを もった すがた → ドレス レイヤー → アクセ（きじゅんてん PZ.cm.midori）
-//  ぼうし・ブレスレット（ソラの え の ばしょ）・はね・ドレス型 KS は からだに あわない ので ださない（PZHIDE・pzKsOk）
+//  ブレスレット（ソラの え の ばしょ）・はね・ドレス型 KS は からだに あわない ので ださない（PZHIDE・pzKsOk）
 async function pzDrawS(id,o){const k=pzK(id,o);if(pzDC[k])return pzDC[k];const cv=document.createElement('canvas');cv.width=720;cv.height=900;const g=cv.getContext('2d');
  const w=pzRes(id,'wand',o.wand),b=await pzI(w?`pz/${id}/wand-${w.c}.webp`:`pz/${id}/base.webp`);if(b)g.drawImage(b,0,0,720,900);
  for(const z of PZZ){if(z==='H')continue;const r=pzRes(id,z,o[z]);if(!r||(PZHIDE[id]||[]).includes(z))continue;
   if(z==='dress'&&r.pid==='arabian'){const a=await pzI(`pz/x/${id}/arabian-dress-${r.c}${w?'-w':''}.webp`);if(a)g.drawImage(a,0,0,720,900);continue}
-  if(r.pid==='common'||r.pid==='arabian'){await pzCm(g,id,z,r.c,'',r.pid);continue}if(z==='earrings'){await pzEar(g,id,r);continue}
+  if(r.pid==='common'||r.pid==='arabian'){await pzCm(g,id,z,r.c,'',r.pid);continue}if(z==='earrings'){await pzEar(g,id,r);continue}if(z==='hat'){await pzHat(g,id,'',r.c);continue}
   if(r.pid===id){const a=await pzI(`pz/${id}/${z}-${r.c}.webp`);if(a)g.drawImage(a,0,0,720,900)}}
  for(const i of (o.ks||[]).filter(i=>KS[i]&&pzKsOk(id,i)))await pzKsDraw(g,id,i);
  pzDQ.push(k);if(pzDQ.length>40)delete pzDC[pzDQ.shift()];return pzDC[k]=cv.toDataURL('image/jpeg',.88)}
-const PZHIDE={midori:['hat','bracelet']};
+const PZHIDE={midori:['bracelet']};
 const pzKsOk=(id,i)=>!(pzSimple(id)&&(ksDr(i)||KST(KS[i].f)==='back'));
 // おみせ の アクセ（KS）を きじゅんてん（PZ.cm[こ].a: top あたま の てっぺん・hl はえぎわ・eL/eR みみたぶ・neck くび・headW・shW）に あわせて かく。2026-12-15
 //  head=ティアラ（バンド を はえぎわ）／hat=ぼうし（つば を はえぎわ の すこし した）／ribbon=あたま の みぎうえ／mask=め／ear=みみたぶ（1こ の え は はんてん）／back=はね（つけね＝せなか の まんなか）／dress=くび から した
-async function pzKsDraw(g,ch,i){const a=PZ.cm?.[ch]?.a,im=a&&await pzI(KS[i].i);if(!im)return;const t=KST(KS[i].f),r=im.height/im.width,hw=a.headW,sw=a.shW,cx=a.cx??(a.eL[0]+a.eR[0])/2,d=(x,y,w)=>g.drawImage(im,x-w/2,y,w,w*r);
+async function pzKsDraw(g,ch,i,hs=''){const a=PZ.cm?.[ch]?.a,im=a&&await pzI(KS[i].i);if(!im)return;const t=KST(KS[i].f),r=im.height/im.width,hw=a.headW,sw=a.shW,cx=a.cx??(a.eL[0]+a.eR[0])/2,d=(x,y,w)=>g.drawImage(im,x-w/2,y,w,w*r);
  if(t==='head'){const w=hw,h=w*r;return d(cx,a.hl+.25*h-h,w)}
- if(t==='hat'){const w=(a.hatK||1.45)*hw;return d(cx,a.hl+.12*hw+(a.hatY||0)-w*r,w)}
+ if(t==='hat')return pzHat(g,ch,hs,KS[i].f);
  if(t==='ribbon'){const w=.62*hw;return d(cx+.3*hw,a.top+.12*hw-w*r/2,w)}
  if(t==='mask'){const w=.92*hw;return d(cx,(a.eL[1]+a.eR[1])/2-.2*hw-w*r/2,w)}
  if(t==='back'){const w=2.3*sw;return d(a.neck[0],a.neck[1]+.55*sw-w*r/2,w)}
@@ -2558,9 +2585,11 @@ const pzSrc=(id,o)=>`src="${pzImg(id,o)}" data-pzk="${pzCan(id)?pzK(id,o):''}"`;
 // にんぎょに きせる: ピコちゃんたちの え の ばしょ → にんぎょの え（896x1120）の ばしょ。[もとの x,y, にんぎょの x,y, おおきさ, ドレスを きる たかさ]
 const MERT={earrings:[334,202,446,256,1.4],hat:[334,202,446,256,1.4],bracelet:[340,495,445,585,1.15],},MERC={};// にんぎょの ドレスは せんよう そざい まち（陸の ドレスを ちぢめない。2026-12-15）
 const merFit=x=>(x.pid==='common'||pzJw(x.cat,x.id))&&!!PZ.cm?.mermaid?.[x.cat]||!PZBAD.includes(x.id)&&!!MERT[x.cat]&&!!PZL[x.pid]?.it[x.cat+'-'+x.c];
-async function merLay(k,v){if(!v||v==='none')return '';const key=k+'|'+v;if(MERC[key]!=null)return MERC[key];const r=pzRes('mermaid',k,v);
+const merKey=(k,o)=>k+'|'+o[k]+(k==='hat'&&o.hat&&o.hat!=='none'?`|${o.hairStyle}-${o.hairColor}`:'');
+async function merLay(k,v,O=ksOut()){if(!v||v==='none')return '';const key=merKey(k,{...O,[k]:v});if(MERC[key]!=null)return MERC[key];const r=pzRes('mermaid',k,v);
  if(r?.pid==='common'||r?.pid==='arabian'){const cv=document.createElement('canvas');cv.width=896;cv.height=1120;await pzCm(cv.getContext('2d'),'mermaid',k,r.c,(typeof ksOut==='function'?ksOut().hairStyle:''),r.pid);return MERC[key]=cv.toDataURL('image/png')}const L=r&&PZL[r.pid]?.it[k+'-'+r.c];
  if(L&&k==='earrings'&&PZ.cm?.mermaid?.ear){const cv=document.createElement('canvas');cv.width=896;cv.height=1120;await pzEar(cv.getContext('2d'),'mermaid',r);return MERC[key]=cv.toDataURL('image/png')}
+ if(L&&k==='hat'){const cv=document.createElement('canvas');cv.width=896;cv.height=1120;await pzHat(cv.getContext('2d'),'mermaid',O.hairStyle,r.c,O);return MERC[key]=cv.toDataURL('image/png')}
  if(!L||!MERT[k])return MERC[key]='';const a=await pzI(`pz/${r.pid}/items.webp`);if(!a)return '';const [sx,sy,dx,dy,s,cut]=MERT[k],h=cut?Math.max(1,Math.min(L[5],cut-L[1])):L[5];
  const cv=document.createElement('canvas');cv.width=896;cv.height=1120;const g=cv.getContext('2d'),X=dx+(L[0]-sx)*s,Y=dy+(L[1]-sy)*s;g.drawImage(a,L[2],L[3],L[4],h,X,Y,L[4]*s,h*s);
  if(cut&&h<L[5]){const e=Y+h*s,f=Math.min(70,h*s),gr=g.createLinearGradient(0,e-f,0,e);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(1,'rgba(0,0,0,1)');g.globalCompositeOperation='destination-out';g.fillStyle=gr;g.fillRect(0,e-f,896,f+2)}
@@ -2639,7 +2668,7 @@ $('#pzBack')?.addEventListener('click',()=>{renderGrid();view('home')});
 {const hold=el=>{let t;el.classList.add('pzHold');const off=()=>{clearTimeout(t);el.classList.remove('hold')},on=e=>{e.preventDefault();off();el.classList.add('hold');t=setTimeout(()=>{off();chime();pzParent()},3000)};
  el.addEventListener('touchstart',on,{passive:false});el.addEventListener('touchend',off);el.addEventListener('touchcancel',off);el.onpointerdown=e=>{if(e.pointerType!=='touch')on(e)};el.onpointerup=e=>{if(e.pointerType!=='touch')off()}};
  const c=$('#pzCorner');if(c){hold(c);const h=c.parentNode.querySelector('.ptitle');if(h)hold(h)}}
-const APP_VER='2026.12.23-2';// こうしん する たび に かえる（おや よう せってい に でる）
+const APP_VER='2026.12.23-3';// こうしん する たび に かえる（おや よう せってい に でる）
 function pzParent(){const cats=Object.keys(PZ.price),st=(k,v)=>`<span class="pzSt"><button data-a="${k}" data-d="-1">−</button><b>${v}</b><button data-a="${k}" data-d="1">＋</button></span>`;
  pzModal(`<h3>おや よう せってい</h3><div class="pzPar">
  <p>プリンセス <button data-a="all">ぜんいん よぶ</button><button data-a="none">さいしょに もどす</button></p>
