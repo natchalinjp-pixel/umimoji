@@ -998,6 +998,13 @@ body:has(#hs:not([hidden])) #wlt span{display:none}
 .hggc:not(.hglk).hgtp .pic{animation:hghint 1.4s ease-in-out infinite}
 @media(orientation:portrait){.hgdr{grid-template-columns:1fr}.hgdr .duM{height:min(46vh,600px)}.hgdch{--s:min(calc((88vw - (var(--n) - 1) * 16px) / var(--n)),20vh,210px)}}
 @media(max-width:760px){.hgst{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}}
+/* 말놀이 2026-12-22 */
+.hgst6{grid-template-columns:repeat(6,minmax(0,130px));gap:20px}.hgst6 b{font-size:42px}
+.hgmal{display:block;width:100%;height:100%;border-radius:32px;font-style:normal;pointer-events:none}
+.hgmq .hgbub{margin:0;border-radius:34px;padding:10px 30px;max-width:min(76vw,860px);font-size:clamp(26px,3.6vw,38px);line-height:1.3;word-break:keep-all;text-wrap:balance}.hgmq .hgre{flex:none}
+.hgmA{padding:22px 40px 14px;max-width:88vw}.hgmA .hgmal{width:var(--s);height:var(--s);background:#fff;box-shadow:0 0 0 4px var(--line)}.hgmA b{font-weight:400;font-size:clamp(48px,8vw,84px);line-height:1.2;text-align:center;word-break:keep-all}.hgmA span{font-size:clamp(28px,4vw,42px);text-align:center;word-break:keep-all;text-wrap:balance}
+@media(orientation:portrait){.hgmc[style*="--n:4"]{--n:2!important;--s:min(42vw,30vh,340px)}}
+@media(max-width:760px){.hgst6{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}.hgst6 b{font-size:28px}}
 /* 2026-12-21 がくしゅう タイマー */
 .tmw{margin:4px 210px 4px 0;padding:8px 16px 6px;border-radius:22px;background:var(--tile);box-shadow:0 4px 0 var(--line)}
 .tmr{display:flex;align-items:center;gap:12px}.tmr>svg{flex:none;width:30px;height:30px}
@@ -2544,7 +2551,7 @@ $('#pzBack')?.addEventListener('click',()=>{renderGrid();view('home')});
 {const hold=el=>{let t;el.classList.add('pzHold');const off=()=>{clearTimeout(t);el.classList.remove('hold')},on=e=>{e.preventDefault();off();el.classList.add('hold');t=setTimeout(()=>{off();chime();pzParent()},3000)};
  el.addEventListener('touchstart',on,{passive:false});el.addEventListener('touchend',off);el.addEventListener('touchcancel',off);el.onpointerdown=e=>{if(e.pointerType!=='touch')on(e)};el.onpointerup=e=>{if(e.pointerType!=='touch')off()}};
  const c=$('#pzCorner');if(c){hold(c);const h=c.parentNode.querySelector('.ptitle');if(h)hold(h)}}
-const APP_VER='2026.12.22-11';// こうしん する たび に かえる（おや よう せってい に でる）
+const APP_VER='2026.12.22-12';// こうしん する たび に かえる（おや よう せってい に でる）
 function pzParent(){const cats=Object.keys(PZ.price),st=(k,v)=>`<span class="pzSt"><button data-a="${k}" data-d="-1">−</button><b>${v}</b><button data-a="${k}" data-d="1">＋</button></span>`;
  pzModal(`<h3>おや よう せってい</h3><div class="pzPar">
  <p>プリンセス <button data-a="all">ぜんいん よぶ</button><button data-a="none">さいしょに もどす</button></p>
@@ -3843,12 +3850,12 @@ const mix=(a,r=Math.random)=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=r()
 let KV=null,kvL=0,kHeard=false,ksT=0;
 const kvPick=()=>{try{const vs=speechSynthesis.getVoices();if(vs.length)kvL=1;const sc=v=>(/yuna|sora|유나|google/i.test(v.name)?4:0)-(/eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley/i.test(v.name)?4:0)+v.localService;KV=vs.filter(v=>/^ko/i.test(v.lang)).sort((a,b)=>sc(b)-sc(a))[0]||null}catch(e){}};
 try{kvPick();speechSynthesis.addEventListener('voiceschanged',kvPick)}catch(e){}
-let KJ=null;const kj=()=>KJ??=fetch('ko/voice.json?v='+APP_VER).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>{KJ=null;return{}});setTimeout(kj,2500);// さき に よんで おく
+let KJ=null;const kj=()=>KJ??=fetch('ko/voice.json?v='+APP_VER).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>{KJ=null;return{}});let MJ=null;const mj=()=>MJ??=fetch('ko/mal.json?v='+APP_VER).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>{MJ=null;return{}});/* 말놀이 の こえ は べつ ファイル */setTimeout(kj,2500);// さき に よんで おく
 async function kSay(t,ob){const my=++ksT,k='ko:'+t;try{speechSynthesis.cancel()}catch(e){}
- const j=await Promise.race([kj(),W(4000).then(()=>({}))]);if(my!==ksT)return;
+ let j=await Promise.race([kj(),W(4000).then(()=>({}))]);if(my!==ksT)return;if(!j[t]){j=await Promise.race([mj(),W(4000).then(()=>({}))]);if(my!==ksT)return}
  try{if(!j[t])throw 0;if(!VB[k]){VB[k]=await A().decodeAudioData(Uint8Array.from(atob(j[t]),c=>c.charCodeAt(0)).buffer);VOX[k]=1}}catch(e){console.warn('ko voice なし:',t);return kTts(t,ob,my)}
  if(my!==ksT)return;const d=await say(k);if(my!==ksT)return;if(A().state==='running')kHeard=true;
- if(ob)(j._t[t]||[]).forEach((s,i)=>setTimeout(()=>my===ksT&&ob(t.split(' ').slice(0,i).join(' ').length+(i?1:0)),s*1000));
+ if(ob)(j._t?.[t]||[]).forEach((s,i)=>setTimeout(()=>my===ksT&&ob(t.split(' ').slice(0,i).join(' ').length+(i?1:0)),s*1000));
  await W((d||.5)*1000)}
 function kTts(t,ob,my){return new Promise(res=>{let to=0,end=0;const fin=()=>{if(end)return;end=1;clearTimeout(to);res()};
  try{const s=speechSynthesis;s.cancel();if(!KV)kvPick();if(kvL&&!KV)return void setTimeout(fin,350);
@@ -3890,10 +3897,224 @@ const SNS=[{ids:['사','바','토','우'],n:2},{ids:['파','노','초','눈'],n:
 // MS（글자 마법）: m=v（しいん が おいてある → ぼいん を えらぶ）／c（ぼいん が おいてある → しいん を えらぶ）／cv（v と c を こうご）／b（りょうほう おく）。n=ひとつ の しゅるい の ブロック かず
 const MS=[{ids:['아','어','오','우'],m:'v',n:3},{ids:['사','바','파','마'],m:'c',n:3},{ids:['고','토','노','초'],m:'c',n:3},{ids:['우','유','리','기'],m:'c',n:3},{ids:['어','버','머','그'],m:'c',n:3},
  {ids:['사','바','파','고','토','노','초','우','리','아','코'],m:'b',n:2},{ids:['사','바','파','마','고','토','노','초','우','유','리','기'],m:'cv',n:3},{m:'b',n:2,weak:1}];
-const KG={listen:{n:'듣고 골라요',e:'👂',c:'#ff8fc2',c2:'#d9649a',st:ST},card:{n:'그림 카드 찾기',e:KCI,c:'#7fa8ff',c2:'#5a84e0',st:ST},
+//MAL 말놀이（2026-12-22、指示書セッション2）。え は ぜんぶ 200×200 の SVG。E=えもじ、K=ひと・どうぶつ（ポーズ・かお・もちもの）
+// もんだい: [id, といかけ, こたえ（おおきく でる ことば）, せつめい, [せいかい の え, まちがい…]]。1ばんめ が せいかい。まちがい は「きめて」だけ が ちがう え。4つめ は せんたくし 4つ の ステージ よう
+const mE=(e,x=100,y=100,s=120,f)=>`<text transform="translate(${x} ${y})${f?' scale(-1 1)':''}" font-size="${s}" text-anchor="middle" dy=".35em">${e}</text>`;
+const mR=(x,y,w,h,f,r=0,o='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" ${o}/>`,mC=(x,y,r,f,o='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${o}/>`,mL=(d,c,w=6,f='none')=>`<path d="${d}" stroke="${c}" stroke-width="${w}" fill="${f}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const mB={day:mR(0,0,200,200,'#d9f2ff')+mR(0,152,200,48,'#b9e6a2'),room:mR(0,0,200,200,'#fff3e2')+mR(0,152,200,48,'#eccda6'),night:mR(0,0,200,200,'#34427c')+mR(0,152,200,48,'#4d6b62'),snow:mR(0,0,200,200,'#cfe6f7')+mR(0,152,200,48,'#ffffff'),rain:mR(0,0,200,200,'#b9c8d6')+mR(0,152,200,48,'#93b58a')};
+const mFur={'🐰':'#f3e9ee','🐱':'#ffc95c','🐶':'#e0ab74','🐻':'#b77d4d','🐷':'#ffb6c6','🐭':'#cdcdd6'};
+// かお（あたま の まんなか = 0,-42）
+const mEy=(r=3.2,dy=0)=>mC(-9,-43+dy,r,'#43302b')+mC(9,-43+dy,r,'#43302b'),mM=(d,c='#8a3b3b',f)=>mL(d,c,2.6,f),mCl='M-13,-43q4,4 8,0M5,-43q4,4 8,0';
+const mFace={
+ happy:()=>mM('M-13,-42q4,-6 8,0M5,-42q4,-6 8,0','#43302b')+mM('M-9,-35q9,13 18,0z','#8a3b3b','#e8606a')+mC(-16,-35,4,'#ffb0b0')+mC(16,-35,4,'#ffb0b0'),
+ calm:()=>mEy()+mM('M-6,-32q6,5 12,0')+mC(-16,-35,4,'#ffc4bd')+mC(16,-35,4,'#ffc4bd'),
+ sad:()=>mEy()+mM('M-15,-50l8,-4M15,-50l-8,-4','#43302b')+mM('M-7,-28q7,-8 14,0')+mL('M-11,-37v9M11,-37v7','#59b7f0',5),
+ down:()=>mEy()+mM('M-15,-50l8,-4M15,-50l-8,-4','#43302b')+mM('M-7,-28q7,-8 14,0'),
+ angry:()=>mC(0,-42,22,'#ff8a70','opacity=".55"')+mEy(3.2,1)+mL('M-17,-54l12,6M17,-54l-12,6','#43302b',4)+mL('M-8,-28h4l4,-3 4,3h4','#8a3b3b',3)+mE('💢',27,-66,18),
+ scared:()=>mC(0,-42,22,'#a9c4e8','opacity=".6"')+mL('M-13,-46l7,3 -7,3M13,-46l-7,3 7,3','#43302b',2.8)+mL('M-9,-29l3,-4 3,4 3,-4 3,4 3,-4 3,4','#8a3b3b',2.6)+mL('M-19,-52v5M19,-52v5','#59b7f0',4)+mL('M-33,-52q-4,5 0,10M33,-52q4,5 0,10','#7c8fb3',2.5),
+ shy:()=>mM(mCl.replace(/43/g,'44'),'#43302b')+mC(-13,-35,7,'#ff7d8c','opacity=".75"')+mC(13,-35,7,'#ff7d8c','opacity=".75"')+mM('M-4,-31q4,3 8,0'),
+ surprised:()=>mC(-9,-45,6,'#fff','stroke="#43302b" stroke-width="2"')+mC(9,-45,6,'#fff','stroke="#43302b" stroke-width="2"')+mC(-9,-45,2.4,'#43302b')+mC(9,-45,2.4,'#43302b')+`<ellipse cx="0" cy="-29" rx="5" ry="7" fill="#8a3b3b"/>`+mL('M-16,-57q5,-4 9,-1M16,-57q-5,-4 -9,-1','#43302b',2.6),
+ sleep:()=>mM(mCl,'#43302b')+mM('M-4,-31q4,3 8,0'),
+ sleepy:()=>mM(mCl,'#43302b')+`<ellipse cx="0" cy="-29" rx="7" ry="8" fill="#8a3b3b"/>`+mL('M17,-40v3','#59b7f0',4),
+ sick:()=>mC(-12,-35,7,'#ff8d80','opacity=".8"')+mC(12,-35,7,'#ff8d80','opacity=".8"')+mM('M-14,-46l7,3M14,-46l-7,3','#43302b')+mM('M-7,-29q3,-4 7,0t7,0')+mL('M4,-29l20,-9','#e8eef5',5)+mL('M6,-30l8,-3.6','#f0506a',2.5)+mR(-17,-62,34,11,'#9fd6ff',4),
+ hot:()=>mC(0,-42,22,'#ff9d80','opacity=".5"')+mM('M-13,-44l7,2M13,-44l-7,2','#43302b')+`<ellipse cx="0" cy="-30" rx="6" ry="6" fill="#8a3b3b"/>`+mL('M-20,-54v5M20,-52v5M-23,-38v5M22,-36v5','#59b7f0',5),
+ shout:()=>mL('M-15,-49l9,3M15,-49l-9,3','#43302b',3)+`<ellipse cx="0" cy="-31" rx="9" ry="10" fill="#8a3b3b"/>`+mL('M30,-40l12,-6M32,-30h13M30,-20l12,6','#ff8a3d',4)};
+const mLg={stand:'M-8,16V44M8,16V44',run:'M-5,16L-20,28L-36,24M5,16L22,26L20,46',walk:'M-5,16L-14,44M5,16L15,44',sit:'M-7,16H20V42M5,18H28V42',knee:'M-8,16L-14,34H4M8,16L6,34H24'};
+// K: x,y=こし の いち、s=おおきさ、e=どうぶつ の あたま、f=かお、l・r=て の いち、g=あし、c=ふく、h=かみ（girl・boy・mom・old）、hat=ぼうし の いろ、rot
+const K=(x,y,o={})=>{const{s=1,e,f='calm',l=[-24,8],r=[24,8],g='stand',c='#ff8fc2',h='girl',hat,rot=0,fl}=o,sk=e?mFur[e]||'#ddd':'#ffdcbc',hr={girl:'#6b4431',boy:'#3d2f2a',mom:'#7a4a2e',old:'#d7d7dd'}[h];
+ return`<g transform="translate(${x} ${y}) rotate(${rot}) scale(${fl?-s:s} ${s})">`
+ +(e||h==='boy'||h==='old'?'':h==='mom'?`<path d="M-27,-44a27,27 0 0 1 54,0v26h-54z" fill="${hr}"/>`:mC(-26,-36,10,hr)+mC(26,-36,10,hr)+mC(-23,-46,4,'#ff6fae')+mC(23,-46,4,'#ff6fae'))
+ +(g?mL(mLg[g],!e&&h==='boy'?'#5b7fc4':sk,10):'')
+ +(e||h==='boy'?mR(-15,-22,30,42,c,11):`<path d="M-11,-22H11L20,20Q0,26 -20,20z" fill="${c}"/>`)
+ +mL(`M-12,-13L${l}M12,-13L${r}`,sk,8.5)
+ +(e?mE(e,0,-43,56):mC(0,-42,23,sk)+`<path d="M-24,-42A24,25 0 0 1 24,-42Q16,-56 ${h==='boy'?'4,-55':'0,-58'}Q-14,-56 -24,-42z" fill="${hr}"/>`+(h==='old'?mC(0,-68,9,hr):'')+mFace[f]())
+ +(hat?`<path d="M-21,-56a21,19 0 0 1 42,0z" fill="${hat}"/>`+mL('M-21,-56H33',hat,6):'')+'</g>'};
+const mBoy={h:'boy',c:'#6bb6ff'},mGr={h:'boy',c:'#6fce8f'};
+// どうぐ
+const mWin=(k,x=128,y=16)=>{const n=k==='moon';return mR(x,y,58,58,'#fff',6)+mR(x+4,y+4,50,50,n?'#26336b':k==='set'?'#ff9d5c':'#a8e1ff',3)+(n?mE('🌙',x+29,y+28,30)+mC(x+12,y+14,1.8,'#fff')+mC(x+46,y+42,1.8,'#fff'):k==='set'?mC(x+29,y+38,13,'#ffe07a')+mR(x+4,y+40,50,14,'#8a5a86',2):mE('☀️',x+29,y+(k==='rise'?38:20),32)+(k==='rise'?mR(x+4,y+42,50,12,'#8fd07a'):''))};
+const mBed=(b='#a9c8ff')=>mR(20,96,12,72,'#a9764a',4)+mR(168,118,12,50,'#a9764a',4)+mR(26,128,148,28,'#fff',6)+mR(32,112,40,20,'#fff',9,'stroke="#d9e2f2" stroke-width="2"');
+const mSleep=w=>(w==='moon'?mR(0,0,200,200,'#59639c')+mR(0,152,200,48,'#454d7e'):mB.room)+mWin(w)+mBed()+K(108,122,{f:'sleep',rot:-90,g:'',l:[-6,8],r:[6,8]})+`<path d="M76,112h92q6,0 6,8v32H76z" fill="#8fb4ff"/>`+mE('💤',34,78,30);
+const mBox=(x,y,c='#e3b271')=>mR(x-36,y-46,72,46,c,4),mIn=(x,y,c)=>mR(x-36,y-46,72,46,'#f8e3c2',3)+c+mL(`M${x-36},${y-46}v46h72v-46`,'#b27f42',6),mZ=c=>mB.room+`<g transform="translate(-35 -60.2) scale(1.35)">${c}</g>`;
+const mCup=(x,y,c='#5b9dff',s=1)=>`<g transform="translate(${x} ${y}) scale(${s})">`+mL('M13,-24q15,0 11,11 -3,7 -12,5',c,5)+`<path d="M-15,-32h30l-4,32h-22z" fill="${c}"/><ellipse cx="0" cy="-32" rx="15" ry="4" fill="#fff" opacity=".7"/></g>`;
+const mChair=(x,y,c='#d9995c')=>mL(`M${x-26},${y}v-84M${x+26},${y}v-44`,c,8)+mR(x-32,y-50,64,10,c,4)+mR(x-30,y-88,8,42,c,3),mTable=(y=138,c='#c98d56')=>mR(18,y,164,12,c,5)+mR(32,y+10,9,44,c)+mR(159,y+10,9,44,c);
+const mBall=(x,y,c='#ff5a5a',r=17)=>mC(x,y,r,c)+mL(`M${x-r*.7},${y-r*.2}q${r*.7},${r*.6} ${r*1.4},0`,'#fff',3),mHouse=(x=100,y=160,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})">${mR(-42,-56,84,56,'#fff0d2')}<path d="M-54,-54L0,-98L54,-54z" fill="#ff8a7a"/>${mR(-12,-34,24,34,'#b5794a',3)}</g>`,mTree=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})">${mR(-9,-46,18,46,'#a9764a',3)}${mC(0,-78,38,'#6cc070')}${mC(-26,-60,24,'#6cc070')}${mC(26,-60,24,'#6cc070')}</g>`;
+const mSoil=(x,y,s=1)=>[[-22,0,8],[4,-14,7],[20,8,9],[-4,14,6],[-30,-18,5]].map(([a,b,r])=>mC(x+a*s,y+b*s,r*s,'#7a5230')).join('');
+const mPen=(x,y,w,c)=>mR(x,y-7,w,14,c,2)+`<path d="M${x+w},${y-7}l16,7l-16,7z" fill="#ffe0b5"/>`+`<path d="M${x+w+10},${y-2.6}l6,2.6l-6,2.6z" fill="#444"/>`+mR(x-6,y-7,9,14,'#ff9db5',3);
+const mTow=(x,n,c,w=40)=>Array.from({length:n},(_,i)=>mR(x-w/2,160-(i+1)*20,w,18,c,4,'stroke="#fff" stroke-width="1.5"')).join('');
+const mShirt=(x,y,c,o='')=>`<path transform="translate(${x} ${y})" d="M-22,-52L-60,-28L-44,-2L-34,-10V54H34V-10L44,-2L60,-28L22,-52Q0,-34 -22,-52z" fill="${c}" stroke="#0002" stroke-width="2"/>`+o,mStm=(x,y)=>mL(`M${x-14},${y}q-8,-10 0,-20t0,-20M${x},${y}q-8,-10 0,-20t0,-20M${x+14},${y}q-8,-10 0,-20t0,-20`,'#ff8a7a',4.5);
+const mSet=a=>{const P=a.length>3?[[56,56],[144,56],[56,144],[144,144]]:[[100,54],[54,142],[146,142]];return a.map((e,i)=>mE(e,...P[i],68)).join('')};
+const mBig=(e,s,o='')=>mB.day+mTree(38,156,.95)+mE(e,128,158-s*.45,s)+o;
+const mVs=(a,b,n,m)=>mE(a,34,58,50)+mPen(66,58,n,'#ffb53d')+mE(b,34,142,50)+mPen(66,142,m,'#6bb6ff')+mL('M10,100H190','#eee',3);
+const mFew=(a,n,b,m,e='🍓')=>{const row=(k,y)=>Array.from({length:k},(_,i)=>mE(e,80+(i%4)*32,y+(k>4?(i>3?18:-14):0),28)).join('');return mE(a,34,52,52)+row(n,52)+mE(b,34,146,52)+row(m,146)+mL('M10,100H190','#eee',3)};
+const mSee=(a,b,t,sa=56,sb=56)=>{const h=t*22;return mB.day+`<path d="M100,122L84,160H116z" fill="#ff9d5c"/>`+mL(`M22,${122+h}L178,${122-h}`,'#c98d56',9)+mE(a,38,118+h*.8-sa*.5,sa)+mE(b,162,118-h*.8-sb*.5,sb)};
+const mRace=(a,b)=>mB.day+mR(0,120,200,80,'#f1c79a')+mL('M0,160H200','#fff',3)+mL('M164,40V196','#555',4)+mR(164,40,32,24,'#fff')+mR(164,40,11,12,'#333')+mR(186,40,10,12,'#333')+mR(175,52,11,12,'#333')+mE('🐢',a,138,46,1)+mE('🐇',b,180,46,1);
+const mKF=(f,o='')=>mR(0,0,200,200,{angry:'#ffe3dc',sad:'#e1ecfa',scared:'#e4e2f3'}[f]||'#fff6e4')+K(100,152,{s:1.75,f,g:'',...(f==='shy'?{l:[-12,-30],r:[12,-30]}:f==='scared'?{l:[-24,-28],r:[24,-28]}:f==='surprised'?{l:[-30,-26],r:[30,-26]}:f==='angry'?{l:[-20,8],r:[20,8]}:f==='happy'?{l:[-34,-30],r:[34,-30]}:f==='sleepy'?{r:[12,-24]}:{})})+o;
+const mRain=()=>mE('☁️',60,40,64)+mE('☁️',138,36,72)+mL([20,50,80,110,140,170].map((x,i)=>`M${x+8},${72+i%2*14}l-6,18M${x+16},${112+i%2*12}l-6,18`).join(''),'#4d9be0',5),mSnow=()=>mE('☁️',60,38,62)+mE('☁️',138,34,70)+[[26,80],[66,96],[104,78],[146,98],[178,78],[44,130],[88,134],[126,128],[168,136]].map(([x,y])=>mE('❄️',x,y,20)).join('');
+const mWind=()=>mB.day+mL('M150,160Q152,110 128,78','#a9764a',9)+`<path d="M160,84Q120,28 34,64Q66,70 58,90Q90,84 100,104Q132,110 160,84z" fill="#6cc070"/>`+mL('M14,36h70q16,0 14,-13t-14,-6M8,124h74q16,0 14,13t-14,6M18,104h30','#7fb4d8',5)+mE('🍃',40,160,26)+mE('🍃',96,172,22);
+const mSun=()=>mB.day+mE('☀️',100,72,96)+mE('🌷',40,164,34)+mE('🌷',160,164,34);
+const mTV=(on,x=128,y=96)=>mR(x-46,y-34,92,64,'#444',6)+mR(x-40,y-28,80,52,on?'#8fdcff':'#1c1c22',3)+(on?mE('🐬',x,y-2,40):'')+mR(x-30,y+30,60,8,'#777',3);
+const mSink=mR(116,112,70,12,'#dfe9f2',5)+mR(134,122,34,56,'#dfe9f2',4)+mL('M151,112V92H134V98','#8a9bb0',6)+mL('M134,102V112','#59b7f0',5),mBub=(x,y)=>mC(x,y,8,'#fff','stroke="#8fd0f5" stroke-width="2"')+mC(x+13,y-7,6,'#fff','stroke="#8fd0f5" stroke-width="2"')+mC(x+10,y+9,5,'#fff','stroke="#8fd0f5" stroke-width="2"');
+const mEat=(a,e)=>mB.room+K(90,142,{s:1.25,e:a,r:[24,-22]})+mE(e,126,106,44),mHold=(a,hat,e)=>mB.day+K(92,140,{s:1.3,e:a,hat,c:'#c9b8f7',r:[28,-2]})+mE(e,140,134,46);
+const mBik=(a,push)=>mB.day+(push?K(42,140,{s:.95,e:a,l:[30,-6],r:[32,-4],g:'walk'})+mE('🚲',128,136,92,1):K(98,96,{s:.95,e:a,l:[-26,2],r:[-28,4],g:'knee',fl:0})+mE('🚲',100,142,104));
+const mBrush=a=>mB.room+mR(130,24,50,62,'#cfeaf7',8,'stroke="#fff" stroke-width="5"')+K(84,142,{s:1.25,e:a,r:[24,-26]})+mE('🪥',110,98,42)+mBub(80,112),mWash=a=>mB.room+K(70,142,{s:1.2,e:a,l:[42,-20],r:[50,-20]})+mSink+mBub(128,106);
+const mRead=(a,d)=>mB.room+(d?mTable(136)+K(100,126,{s:1.25,e:a,g:'',l:[-14,2],r:[20,0]})+mR(66,130,70,8,'#fff',2)+mR(18,136,164,12,'#c98d56',5)+mE('🖍️',134,112,36)+mR(18,22,46,40,'#fff',3,'stroke="#ddd" stroke-width="2"')+mE('🌈',41,42,28):K(100,140,{s:1.3,e:a,l:[-16,-2],r:[16,-2]})+mE('📖',100,138,58));
+const mThrow=(a,k)=>mB.day+(k?K(76,140,{s:1.2,e:a,g:'run'})+mBall(154,146)+mL('M126,140l-10,-3M126,152h-11','#8aa',4):K(76,140,{s:1.2,e:a,r:[30,-46],l:[-24,-4]})+mBall(150,46)+mL('M128,62l-9,8M136,72l-7,9','#8aa',4));
+const mSitK=k=>mB.room+(k===0?mChair(92,176)+K(92,118,{s:1.1,g:'sit'}):k===1?mChair(140,176)+K(60,130,{s:1.1}):k===2?mChair(100,176)+K(100,80,{s:1.0,l:[-30,-20],r:[30,-20]}):mBed()+K(108,122,{f:'calm',rot:-90,g:'',l:[-24,0],r:[24,0]})+`<path d="M92,112h76q6,0 6,8v32H92z" fill="#8fb4ff"/>`);
+const mBal=a=>mB.day+a.map((c,i)=>{const x=a.length===2?70+i*60:46+i*36+(a.length===3?18:0),y=56+i%2*18;return mL(`M${x},${y+24}Q${x+6},${y+60} 100,168`,'#999',2)+`<ellipse cx="${x}" cy="${y}" rx="19" ry="24" fill="${c}"/>`}).join('');
+const mDay=(w,k)=>k==='sleep'?mSleep(w):mB.room+(w==='moon'?mR(0,0,200,152,'#d3cbe8'):w==='set'?mR(0,0,200,152,'#ffe0c2'):'')+mWin(w)+(k==='wake'?mBed()+K(98,124,{f:'happy',g:'',l:[-34,-42],r:[34,-42]})+`<path d="M62,124h106q6,0 6,8v20H62z" fill="#8fb4ff"/>`:k==='eat'?K(76,128,{s:1.15,f:'happy',g:'',r:[22,-6]})+mTable()+mE('🍚',76,126,34)+mE('🥄',106,116,28)+mE('🥗',138,124,34):K(66,142,{s:1.1,f:'happy',g:'knee'})+mTow(136,3,'#ffb53d',30).replace(/<rect/g,'<rect transform="translate(0 16)"')+mTow(168,1,'#6bb6ff',28).replace('<rect','<rect transform="translate(0 16)"'));
+const mSky=k=>k==='set'?mR(0,0,200,200,'#ff9f68')+mR(0,0,200,60,'#c78bc9')+mC(100,150,38,'#ffe27a')+mR(0,152,200,48,'#6d5a80')+mHouse(46,172,.6):k==='moon'?mB.night+mE('🌙',100,70,80)+[[30,40],[168,36],[44,110],[160,112]].map(a=>mE('⭐',...a,18)).join('')+mHouse(46,172,.6):k==='noon'?mB.day+mE('☀️',100,46,76)+mHouse(46,172,.6):mB.rain+mRain()+mHouse(46,172,.6);
+const mQue=k=>mB.day+mE('🛝',46,96,88)+(k===0?K(104,146,{s:.72,...mBoy})+K(138,146,{s:.72,...mGr})+K(174,146,{s:.72,f:'happy'}):k===1?K(96,146,{s:.72,f:'happy',g:'run',fl:1})+K(138,146,{s:.72,...mBoy,f:'angry'})+K(174,146,{s:.72,...mGr,f:'angry'}):K(156,140,{s:.8,f:'angry',l:[-34,-14],r:[-30,-8]})+K(104,150,{s:.72,...mBoy,f:'sad',rot:-28})+mL('M126,96l-10,-6M124,108h-12','#ff8a3d',4));
+const mBus=k=>mR(0,0,200,200,'#e9f4fb')+mR(14,20,172,56,'#bfe4fa',10,'stroke="#fff" stroke-width="6"')+mR(0,166,200,34,'#a9b8c6')+mR(108,132,72,14,'#5b86d9',5)+mR(168,84,14,62,'#5b86d9',5)+mR(116,146,8,24,'#777')+mR(164,146,8,24,'#777')+(k===0?K(140,118,{s:.95,h:'old',c:'#b89ad9',f:'happy',g:'sit',fl:1})+K(56,132,{s:.95,f:'happy',r:[32,-8]}):K(50,130,{s:1,h:'old',c:'#b89ad9',f:'down'})+(k===1?K(140,118,{s:.95,g:'sit',fl:1}):K(140,124,{s:.85,rot:80,f:'sleep'})));
+const mTidy=k=>mB.room+(k===0?mR(100,130,72,46,'#f8e3c2',3)+mR(112,140,18,18,'#ff7a7a',3)+mR(134,138,18,18,'#ffd23d',3)+mR(122,158,18,16,'#6bb6ff',3)+mR(144,158,18,16,'#6fce8f',3)+mL('M100,130v46h72v-46','#b27f42',6)+K(64,138,{s:1.1,f:'happy',r:[44,-6]})+mR(104,118,18,18,'#c58bff',3):(k===1?K(100,120,{s:1.05,f:'happy',g:'run',l:[-30,-30],r:[30,-30]}):K(104,120,{s:1,f:'sleep',rot:-90,g:'stand',l:[-10,10],r:[10,10]})+'')+[[24,178,'#ff7a7a'],[60,170,'#ffd23d'],[96,182,'#6bb6ff'],[132,172,'#6fce8f'],[168,180,'#c58bff'],[150,152,'#ff9d5c']].map(([x,y,c])=>mR(x-9,y-9,18,18,c,3,`transform="rotate(${x%40} ${x} ${y})"`)).join(''));
+const mGl=(x,y,t)=>`<g transform="translate(${x} ${y}) rotate(${t})"><path d="M-16,-46h32l-5,46h-22z" fill="#cfeefc" opacity=".9" stroke="#8cc7e6" stroke-width="3"/>${t?'':'<path d="M-13,-30h26l-3.500,28h-19z" fill="#59b7f0"/>'}</g>`;
+const mPeng=`<ellipse cx="100" cy="104" rx="48" ry="66" fill="#35405e"/><ellipse cx="100" cy="118" rx="33" ry="48" fill="#fff"/>`+mC(84,72,17,'#fff')+mC(116,72,17,'#fff')+mC(86,72,5,'#222')+mC(114,72,5,'#222')+`<path d="M90,82h20l-10,13z" fill="#ffa53d"/>`+mL('M56,96Q36,118 42,142M144,96Q164,118 158,142','#35405e',15)+mL('M78,170h16M106,170h16','#ffa53d',11);
+const MQ=[
+[// 1 쓰임새
+ ['usan','비가 올 때 쓰는 것은 무엇일까요?','우산','비가 올 때 쓰는 거예요.',['☂️','🕶️','🪑','🛏️'].map(e=>mE(e))],
+ ['chitsol','이를 닦을 때 쓰는 것은 무엇일까요?','칫솔','이를 닦을 때 쓰는 거예요.',['🪥','🥄','✏️','🔑'].map(e=>mE(e))],
+ ['gawi','종이를 자를 때 쓰는 것은 무엇일까요?','가위','종이를 자를 때 쓰는 거예요.',['✂️','✏️','🥄','🖌️'].map(e=>mE(e))],
+ ['chimdae','누워서 잠을 자는 곳은 어디일까요?','침대','누워서 잠을 자는 곳이에요.',['🛏️','🪑','🛝','🚪'].map(e=>mE(e))],
+ ['sutgarak','국을 떠먹을 때 쓰는 것은 무엇일까요?','숟가락','국을 떠먹을 때 쓰는 거예요.',['🥄','🥢','🪥','✂️'].map(e=>mE(e))],
+ ['binu','손을 씻을 때 거품을 내는 것은 무엇일까요?','비누','손을 씻을 때 거품을 내요.',['🧼','🪥','🪣','🧤'].map(e=>mE(e))]],
+[// 2 쓰임새 つづき
+ ['sigye','몇 시인지 알고 싶을 때 보는 것은 무엇일까요?','시계','몇 시인지 알려 줘요.',['⏰','🔑','📖','🕯️'].map(e=>mE(e))],
+ ['geoul','내 얼굴을 비춰 볼 때 쓰는 것은 무엇일까요?','거울','내 얼굴을 비춰 볼 수 있어요.',['🪞','⏰','📖','🚪'].map(e=>mE(e))],
+ ['sonjeondeung','어두운 길을 밝게 비출 때 쓰는 것은 무엇일까요?','손전등','어두운 길을 밝게 비춰요.',['🔦','🔨','🔑','🪞'].map(e=>mE(e))],
+ ['yeolsoe','잠긴 문을 열 때 쓰는 것은 무엇일까요?','열쇠','잠긴 문을 열 때 쓰는 거예요.',['🔑','🔦','🥄','🧹'].map(e=>mE(e))],
+ ['mangchi','못을 탕탕 박을 때 쓰는 것은 무엇일까요?','망치','못을 박을 때 쓰는 거예요.',['🔨','✂️','🧹','🪜'].map(e=>mE(e))],
+ ['sadari','높은 곳에 올라갈 때 쓰는 것은 무엇일까요?','사다리','높은 곳에 올라갈 때 쓰는 거예요.',['🪜','🧹','🔨','🪣'].map(e=>mE(e))],
+ ['bitjaru','바닥에 떨어진 먼지를 쓸 때 쓰는 것은 무엇일까요?','빗자루','먼지를 쓸 때 쓰는 거예요.',['🧹','🥄','🪜','☂️'].map(e=>mE(e))]],
+[// 3 아닌 것
+ ['n_eat','먹을 수 없는 것은 무엇일까요?','신발','신발은 먹을 수 없어요.',['👟','🍎','🍞','🧀'].map(e=>mE(e))],
+ ['n_fly','하늘을 날 수 없는 것은 무엇일까요?','코끼리','코끼리는 하늘을 날 수 없어요.',['🐘','🦋','✈️','🐝'].map(e=>mE(e))],
+ ['n_wheel','바퀴가 없는 것은 무엇일까요?','배','배는 바퀴가 없어요.',['⛵','🚗','🚲','🚌'].map(e=>mE(e))],
+ ['n_leg','다리가 없는 동물은 누구일까요?','뱀','뱀은 다리가 없어요.',['🐍','🐄','🐎','🐘'].map(e=>mE(e))],
+ ['n_sea','바다에 살지 않는 동물은 누구일까요?','사자','사자는 바다에 살지 않아요.',['🦁','🐙','🐳','🦀'].map(e=>mE(e))],
+ ['n_cold','차갑지 않은 것은 무엇일까요?','국','국은 뜨거워요.',[mB.room+mE('🍲',100,120,110)+mStm(100,72),mE('🍦'),mE('🧊'),mE('⛄')]]],
+[// 4 반대말: まちがい は みんな おなじ きわ（大きい まま）で、かざり だけ ちがう
+ ['o_big','크다의 반대말은 무엇일까요?','작다','크다의 반대말은 작다예요.',[mBig('🐘',44),mBig('🐘',118),mBig('🐘',118,mE('🎀',84,70,30)),mBig('🐘',118,mSoil(136,112))]],
+ ['o_small','작다의 반대말은 무엇일까요?','크다','작다의 반대말은 크다예요.',[mBig('🐻',118),mBig('🐻',42),mBig('🐻',42,mE('🎈',164,112,34)),mBig('🐻',42,mE('🌼',92,148,24))]],
+ ['o_high','높다의 반대말은 무엇일까요?','낮다','높다의 반대말은 낮다예요.',[mB.day+mTree(38,156,.95)+mTow(130,1,'#ffb53d',52),mB.day+mTree(38,156,.95)+mTow(130,7,'#ffb53d',52),mB.day+mTree(38,156,.95)+mTow(130,6,'#ffb53d',52)+mE('🚩',134,24,34),mB.day+mTree(38,156,.95)+mTow(130,7,'#6bb6ff',52)]],
+ ['o_hot','뜨겁다의 반대말은 무엇일까요?','차갑다','뜨겁다의 반대말은 차갑다예요.',[mB.room+mTable()+mCup(100,138,'#8fd8f5',1.7)+mE('🧊',88,82,30)+mE('🧊',112,78,30)+mE('❄️',40,70,30)+mE('❄️',164,64,30),mB.room+mTable()+mCup(100,138,'#ff9d5c',1.7)+mStm(100,76),mB.room+mTable()+mE('🍲',100,102,86)+mStm(100,58),mB.room+mTable()+mE('🔥',100,150,40)+mE('🍳',100,100,76)+mStm(90,72)]],
+ ['o_clean','깨끗하다의 반대말은 무엇일까요?','더럽다','깨끗하다의 반대말은 더럽다예요.',[mShirt(100,102,'#fff3b8',mSoil(96,110,1.2)+mSoil(120,82,.7)),mShirt(100,102,'#fff3b8',mE('✨',154,54,34)),mShirt(100,102,'#fff3b8',mE('🌼',100,104,40)+mE('✨',154,54,34)),mShirt(100,102,'#fff3b8',mE('⭐',100,104,40)+mE('✨',154,54,34))]],
+ ['o_bright','밝다의 반대말은 무엇일까요?','어둡다','밝다의 반대말은 어둡다예요.',[mR(0,0,200,200,'#23284a')+mR(0,152,200,48,'#1a1e3a')+`<g opacity=".28">${mChair(70,170)}${mE('🧸',140,150,50)}</g>`,mR(0,0,200,200,'#fffbe0')+mR(0,152,200,48,'#f3d9a8')+mE('💡',100,40,56)+mChair(70,170)+mE('🧸',140,150,50),mR(0,0,200,200,'#fffbe0')+mR(0,152,200,48,'#f3d9a8')+mWin('noon',70,16)+mChair(70,170)+mE('🧸',140,150,50),mSun()]],
+ ['o_open','열다의 반대말은 무엇일까요?','닫다','열다의 반대말은 닫다예요.',[mB.room+mR(58,26,84,134,'#8a5a34',4)+mR(64,32,72,128,'#c98d56',3)+mC(124,98,5,'#ffd23d'),mB.room+mR(58,26,84,134,'#8a5a34',4)+mR(64,32,72,128,'#a8e1ff')+mR(64,120,72,40,'#b9e6a2')+`<path d="M64,32L26,50V176L64,160z" fill="#c98d56"/>`+mC(34,112,5,'#ffd23d'),mB.room+mR(58,26,84,134,'#8a5a34',4)+mR(64,32,72,128,'#34427c')+mE('🌙',104,74,34)+`<path d="M64,32L26,50V176L64,160z" fill="#c98d56"/>`+mC(34,112,5,'#ffd23d'),mB.room+mR(58,26,84,134,'#8a5a34',4)+mR(64,32,72,128,'#a8e1ff')+mE('🐶',100,132,50)+`<path d="M64,32L26,50V176L64,160z" fill="#c98d56"/>`+mC(34,112,5,'#ffd23d')]]],
+[// 5 비교
+ ['c_long','토끼 연필이 고양이 연필보다 더 길어요. 어느 그림일까요?','길다','토끼 연필이 더 길어요.',[mVs('🐰','🐱',100,40),mVs('🐰','🐱',40,100),mVs('🐰','🐱',70,70),mVs('🐰','🐷',100,40)]],
+ ['c_short','강아지 연필이 곰 연필보다 더 짧아요. 어느 그림일까요?','짧다','강아지 연필이 더 짧아요.',[mVs('🐶','🐻',36,100),mVs('🐶','🐻',100,36),mVs('🐶','🐻',70,70),mVs('🐶','🐰',36,100)]],
+ ['c_many','곰 딸기가 토끼 딸기보다 더 많아요. 어느 그림일까요?','많다','곰 딸기가 더 많아요.',[mFew('🐻',8,'🐰',2),mFew('🐻',2,'🐰',8),mFew('🐻',4,'🐰',4),mFew('🐷',8,'🐰',2)]],
+ ['c_few','강아지 과자가 고양이 과자보다 더 적어요. 어느 그림일까요?','적다','강아지 과자가 더 적어요.',[mFew('🐶',2,'🐱',7,'🍪'),mFew('🐶',7,'🐱',2,'🍪'),mFew('🐶',4,'🐱',4,'🍪'),mFew('🐶',2,'🐻',7,'🍪')]],
+ ['c_fast','달리기에서 거북이가 토끼보다 더 빨랐어요. 어느 그림일까요?','빠르다','거북이가 토끼보다 더 빨랐어요.',[mRace(176,60),mRace(50,176),mRace(96,96)]],
+ ['c_slow','달리기에서 거북이가 토끼보다 더 느렸어요. 어느 그림일까요?','느리다','거북이가 토끼보다 더 느렸어요.',[mRace(40,176),mRace(176,50),mRace(100,100)]],
+ ['c_heavy','시소를 탔어요. 돼지가 토끼보다 더 무거워요. 어느 그림일까요?','무겁다','돼지가 토끼보다 더 무거워요.',[mSee('🐷','🐰',1),mSee('🐷','🐰',-1),mSee('🐷','🐰',0),mSee('🐱','🐰',1)]],
+ ['c_light','시소를 탔어요. 강아지가 고양이보다 더 가벼워요. 어느 그림일까요?','가볍다','강아지가 고양이보다 더 가벼워요.',[mSee('🐶','🐱',-1),mSee('🐶','🐱',1),mSee('🐶','🐱',0),mSee('🐶','🐻',-1)]]],
+[// 6 위치
+ ['p_in','컵이 상자 안에 있어요. 어느 그림일까요?','안','컵이 상자 안에 있어요.',[mZ(mIn(100,172,mCup(100,168))),mZ(mBox(100,172)+mCup(100,126)),mZ(mBox(76,172)+mCup(148,172)),mZ(mR(40,112,120,10,'#c98d56',4)+mR(46,118,8,56,'#c98d56')+mR(146,118,8,56,'#c98d56')+mBox(100,112)+mCup(100,172))]],
+ ['p_on','고양이가 상자 위에 있어요. 어느 그림일까요?','위','고양이가 상자 위에 있어요.',[mB.room+mBox(100,176)+mE('🐈',100,100,66),mB.room+mIn(100,176,mE('🐈',100,151,46)),mB.room+mBox(60,176)+mE('🐈',144,148,66),mB.room+mTable(92)+mBox(100,92)+mE('🐈',100,148,62)]],
+ ['p_under','공이 의자 아래에 있어요. 어느 그림일까요?','아래','공이 의자 아래에 있어요.',[mB.room+mChair(100,176)+mBall(100,158),mB.room+mChair(100,176)+mBall(102,108),mB.room+mChair(70,176)+mBall(150,158),mB.room+mChair(130,176)+mBall(50,158)]],
+ ['p_side','곰 인형이 침대 옆에 있어요. 어느 그림일까요?','옆','곰 인형이 침대 옆에 있어요.',[mB.room+mE('🛏️',72,124,116)+mE('🧸',164,146,56),mB.room+mE('🛏️',100,130,130)+mE('🧸',104,92,50),mB.room+mTable(104)+mE('🧸',100,78,50)]],
+ ['p_between','곰이 토끼와 고양이 사이에 있어요. 어느 그림일까요?','사이','곰이 토끼와 고양이 사이에 있어요.',[...['🐰🐻🐱','🐻🐰🐱','🐰🐱🐻','🐱🐰🐻'].map(a=>mB.day+[...a].map((e,i)=>K(38+i*62,146,{s:.8,e,c:['#ffb3d1','#b9d7ff','#ffe08a'][i]})).join(''))]],
+ ['p_out','강아지가 집 밖에 있어요. 어느 그림일까요?','밖','강아지가 집 밖에 있어요.',[mB.day+mHouse(70,166,1.15)+mE('🐕',160,150,52),mB.day+mHouse(100,166,1.5)+mR(52,92,96,74,'#ffe9b0',4,'stroke="#c98d56" stroke-width="5"')+mE('🐕',100,130,54),mB.day+mHouse(78,166,1.3)+mR(38,98,80,66,'#ffe9b0',4,'stroke="#c98d56" stroke-width="5"')+mE('🐕',78,132,48)+mE('🐈',166,150,48)]]],
+[// 7 방향
+ ['d_behind','강아지가 집 뒤에 있어요. 어느 그림일까요?','뒤','강아지가 집 뒤에 있어요.',[mB.day+mE('🐕',58,136,84)+mHouse(116,164,1.35),mB.day+mHouse(100,152,1.35)+mE('🐕',100,160,62),mB.day+mHouse(56,160,.95)+mE('🐕',150,146,62),mB.day+mE('🐈',58,136,84)+mHouse(116,164,1.35)]],
+ ['d_front','자동차가 집 앞에 있어요. 어느 그림일까요?','앞','자동차가 집 앞에 있어요.',[mB.day+mHouse(100,156,1.35)+mE('🚗',100,162,66),mB.day+mE('🚗',150,136,76)+mHouse(84,164,1.35),mB.day+mHouse(56,160,.95)+mE('🚗',152,148,62)]],
+ ['d_left','별은 왼쪽에 있고 달은 오른쪽에 있어요. 어느 그림일까요?','왼쪽','별이 왼쪽에 있어요.',[[ '⭐',56,100,'🌙',146,100],['🌙',56,100,'⭐',146,100],['⭐',100,54,'🌙',100,146],['⭐',56,100,'☁️',146,100]].map(a=>mR(0,0,200,200,'#34427c')+mE(a[0],a[1],a[2],66)+mE(a[3],a[4],a[5],66))],
+ ['d_right','사과가 바나나 오른쪽에 있어요. 어느 그림일까요?','오른쪽','사과가 바나나 오른쪽에 있어요.',[['🍌',54,100,'🍎',146,100],['🍎',54,100,'🍌',146,100],['🍎',100,54,'🍌',100,146],['🍌',100,54,'🍎',100,146]].map(a=>mE(a[0],a[1],a[2],76)+mE(a[3],a[4],a[5],76))],
+ ['d_near','토끼가 당근 가까이에 있어요. 어느 그림일까요?','가까이','토끼가 당근 가까이에 있어요.',[mB.day+mE('🐇',118,142,56,1)+mE('🥕',168,150,42),mB.day+mE('🐇',30,142,56,1)+mE('🥕',172,150,42),mB.day+mE('🐇',30,142,56,1)+mE('🐈',118,142,56,1)+mE('🥕',168,150,42)]],
+ ['d_far','공이 아이한테서 멀리 있어요. 어느 그림일까요?','멀리','공이 아이한테서 멀리 있어요.',[mB.day+K(40,130,{s:1})+mBall(178,162),mB.day+K(40,130,{s:1})+mBall(82,162),mB.day+K(60,130,{s:1,l:[-16,-2],r:[16,-2]})+mBall(60,132)]]],
+[// 8 분류（v=1: ぜんぶ の カード を ならべる）
+ ['g_animal','동물만 모아 놓은 것은 어느 것일까요?','동물','모두 동물이에요.',['🐶🐰🐷🐮','🐶🐰🍎🐷','🚗🐮🐰🐶','🍎🍌🍇🍓'].map(a=>mSet([...a]))],
+ ['g_fruit','과일만 모아 놓은 것은 어느 것일까요?','과일','모두 과일이에요.',[['🍎','🍌','🍇','🍓'],['🍎','🧦','🍇','🍌'],['🥕','🌽','🥔','🧅'],['🍓','🍌','🐱','🍎']].map(mSet)],
+ ['g_ride','탈것만 모아 놓은 것은 어느 것일까요?','탈것','모두 탈것이에요.',[['🚗','🚌','🚲','✈️'],['🚗','🚌','🥄','🚲'],['🪑','🛏️','🚪','🪞'],['✈️','🐷','🚗','🚌']].map(mSet)],
+ ['g_wear','몸에 입고 신는 것만 모아 놓은 것은 어느 것일까요?','옷','모두 몸에 입고 신는 거예요.',[['👕','👖','🧦','👟'],['👕','👖','🍞','🧦'],['🥄','🥢','🍽️','🥛'],['👟','👗','⏰','👕']].map(mSet)],
+ ['x_food','하나만 다른 것은 무엇일까요?','당근','당근만 동물이 아니에요.',['🥕','🐶','🐱','🐰'].map(e=>mE(e)),1],
+ ['x_animal','하나만 다른 것은 무엇일까요?','돼지','돼지만 탈것이 아니에요.',['🐷','🚗','🚌','🚲'].map(e=>mE(e)),1]],
+[// 9 문장: だれが・なにを・どうする の 1つ だけ ちがう
+ ['s_apple','토끼가 사과를 먹고 있어요. 어느 그림일까요?','','토끼가 사과를 먹고 있어요.',[mEat('🐰','🍎'),mEat('🐰','🥛'),mEat('🐱','🍎'),mEat('🐰','🍌')]],
+ ['s_ball','곰이 공을 던지고 있어요. 어느 그림일까요?','','곰이 공을 던지고 있어요.',[mThrow('🐻'),mThrow('🐻',1),mThrow('🐶'),mThrow('🐶',1)]],
+ ['s_book','고양이가 책을 읽고 있어요. 어느 그림일까요?','','고양이가 책을 읽고 있어요.',[mRead('🐱'),mRead('🐱',1),mRead('🐶'),mRead('🐶',1)]],
+ ['s_bike','강아지가 자전거를 밀고 있어요. 어느 그림일까요?','','강아지가 자전거를 밀고 있어요.',[mBik('🐶',1),mBik('🐶'),mBik('🐰',1),mBik('🐰')]],
+ ['s_teeth','돼지가 이를 닦고 있어요. 어느 그림일까요?','','돼지가 이를 닦고 있어요.',[mBrush('🐷'),mWash('🐷'),mBrush('🐻'),mWash('🐻')]],
+ ['s_sit','아이가 의자에 앉아 있어요. 어느 그림일까요?','','아이가 의자에 앉아 있어요.',[0,1,2,3].map(mSitK)]],
+[// 10 문장（いち・いろ・かず）
+ ['t_cup','파란 컵이 상자 안에 있어요. 어느 그림일까요?','','파란 컵이 상자 안에 있어요.',[mZ(mIn(100,172,mCup(100,168))),mZ(mIn(100,172,mCup(100,168,'#ff5a5a'))),mZ(mBox(100,172)+mCup(100,126)),mZ(mBox(100,172)+mCup(100,126,'#ff5a5a'))]],
+ ['t_ball','빨간 공이 의자 아래에 있어요. 어느 그림일까요?','','빨간 공이 의자 아래에 있어요.',[mB.room+mChair(100,176)+mBall(100,158),mB.room+mChair(100,176)+mBall(102,108),mB.room+mChair(100,176)+mBall(100,158,'#5b9dff'),mB.room+mChair(100,176)+mBall(102,108,'#5b9dff')]],
+ ['t_hat','노란 모자를 쓴 곰이 사과를 들고 있어요. 어느 그림일까요?','','노란 모자를 쓴 곰이 사과를 들고 있어요.',[mHold('🐻','#ffd23d','🍎'),mHold('🐻','#5b9dff','🍎'),mHold('🐻','#ffd23d','🍌'),mHold('🐻','#5b9dff','🍌')]],
+ ['t_star','큰 별이 작은 달 위에 있어요. 어느 그림일까요?','','큰 별이 작은 달 위에 있어요.',[['⭐',90,'🌙',38],['⭐',38,'🌙',90],['🌙',38,'⭐',90],['🌙',90,'⭐',38]].map(a=>mR(0,0,200,200,'#34427c')+mE(a[0],100,a[1]>50?62:40,a[1])+mE(a[2],100,a[3]>50?140:158,a[3]))],
+ ['t_balloon','분홍 풍선 두 개와 초록 풍선 한 개가 있어요. 어느 그림일까요?','','분홍 풍선 두 개와 초록 풍선 한 개가 있어요.',[['p','p','g'],['p','g','g'],['p','p','g','g'],['p','g']].map(a=>mBal(a.map(c=>c==='p'?'#ff7eb9':'#45c07a')))]],
+[// 11 순서
+ ['r_towel','손을 깨끗이 씻은 다음에는 무엇을 할까요?','수건으로 닦아요','손을 씻은 다음에는 수건으로 닦아요.',[mB.room+mL('M98,56H186','#a9764a',7)+`<path d="M112,54h56v88q-7,-6 -14,0t-14,0 -14,0 -14,0z" fill="#ffd76a" stroke="#f0b93a" stroke-width="3"/>`+mL('M114,126h52M114,72h52','#fff',5)+K(70,140,{s:1.2,f:'happy',l:[42,-12],r:[52,-20]}),mB.day+K(78,140,{s:1.15,f:'happy',g:'knee',r:[34,16]})+mSoil(140,164,1.5)+mSoil(84,136,.6)+`<path d="M112,186q30,-44 66,0z" fill="#7a5230"/>`,mSleep('moon'),mB.room+K(76,140,{s:1.2,r:[30,-4],f:'happy'})+mE('🖍️',130,126,40)+mL('M128,60q14,-22 28,0t28,0','#ff7eb9',6)]],
+ ['r_shoes','양말을 신은 다음에는 무엇을 신을까요?','신발','양말을 신은 다음에 신발을 신어요.',['👟','🧤','🧢','🧣'].map(e=>mE(e))],
+ ['r_sprout','씨앗을 심고 물을 주면 그다음에는 무엇이 나올까요?','새싹','씨앗에서 새싹이 나와요.',[mB.day+mE('🌱',100,126,90),mB.day+mE('🐣',100,126,86),mB.day+mE('🍄',100,126,86),mB.day+mE('🐚',100,130,80)]],
+ ['r_hen','병아리가 다 자라면 무엇이 될까요?','닭','병아리가 자라면 닭이 돼요.',['🐓','🦆','🐢','🐇'].map(e=>mE(e))],
+ ['r_teeth','밥을 다 먹고 잠자기 전에는 무엇을 할까요?','이를 닦아요','잠자기 전에는 이를 닦아요.',[mB.room+mWin('moon',10,14)+K(100,142,{s:1.25,f:'calm',r:[24,-26]})+mE('🪥',130,98,42)+mBub(96,112),mB.room+mWin('moon',10,14)+K(100,142,{s:1.25,f:'happy',r:[24,-20]})+mE('🍭',138,98,50),mB.room+mWin('moon',10,14)+K(104,136,{s:1.2,f:'happy',g:'run',l:[-30,-30],r:[34,-30]})+mBall(166,80)]],
+ ['r_tidy','블록 놀이가 다 끝난 다음에는 무엇을 할까요?','정리해요','놀이가 끝나면 상자에 정리해요.',[mTidy(0),mTidy(1),mTidy(2)]]],
+[// 12 시간
+ ['m_wake','아침 해가 떠서 잠에서 일어났어요. 어느 그림일까요?','아침','아침에 잠에서 일어나요.',[mDay('rise','wake'),mDay('moon','sleep'),mDay('rise','sleep'),mDay('set','play')]],
+ ['m_lunch','해가 높이 떴어요. 점심을 먹고 있어요. 어느 그림일까요?','점심','점심에 밥을 먹어요.',[mDay('noon','eat'),mDay('moon','eat'),mDay('noon','play'),mDay('noon','sleep')]],
+ ['m_eve','해가 지고 하늘이 빨갛게 물든 저녁이에요. 어느 그림일까요?','저녁','저녁에는 해가 져요.',[mSky('set'),mSky('noon'),mSky('moon'),mSky('rain')]],
+ ['m_night','달이 뜬 밤이에요. 쿨쿨 자고 있어요. 어느 그림일까요?','밤','밤에는 쿨쿨 자요.',[mDay('moon','sleep'),mDay('noon','sleep'),mDay('moon','eat'),mDay('moon','play')]],
+ ['m_yest','어제는 비가 왔어요. 오늘은 해가 났어요. 어제 날씨는 어땠을까요?','어제','어제는 비가 왔어요.',[mB.rain+mRain(),mSun(),mB.snow+mSnow(),mWind()]],
+ ['m_today','어제는 비가 왔어요. 오늘은 눈이 와요. 오늘 날씨는 어떨까요?','오늘','오늘은 눈이 와요.',[mB.snow+mSnow(),mB.rain+mRain(),mSun(),mWind()]],
+ ['m_tomo','오늘은 해가 났어요. 내일은 바람이 많이 불 거예요. 내일 날씨는 어떨까요?','내일','내일은 바람이 많이 불 거예요.',[mWind(),mSun(),mB.rain+mRain(),mB.snow+mSnow()]]],
+[// 13 감정
+ ['f_happy','생일 선물을 받아서 정말 기뻐요. 기쁜 얼굴은 어느 것일까요?','기쁘다','선물을 받아서 기뻐요.',['happy','sad','angry','scared'].map(f=>mKF(f))],
+ ['f_sad','풍선이 하늘로 날아가 버려서 슬퍼요. 슬픈 얼굴은 어느 것일까요?','슬프다','풍선이 날아가서 슬퍼요.',['sad','happy','angry','sleepy'].map(f=>mKF(f))],
+ ['f_angry','동생이 내 그림을 찢어서 화가 났어요. 화난 얼굴은 어느 것일까요?','화나다','그림이 찢어져서 화가 났어요.',['angry','sad','happy','shy'].map(f=>mKF(f))],
+ ['f_scared','천둥이 우르르 쾅쾅 쳐서 무서워요. 무서워하는 얼굴은 어느 것일까요?','무섭다','천둥이 쳐서 무서워요.',['scared','angry','happy','sleepy'].map(f=>mKF(f))],
+ ['f_shy','사람들 앞에서 노래하려니 부끄러워요. 부끄러워하는 얼굴은 어느 것일까요?','부끄럽다','사람들 앞에 서니 부끄러워요.',['shy','angry','sad','surprised'].map(f=>mKF(f))],
+ ['f_surprised','상자에서 인형이 갑자기 튀어나와서 깜짝 놀랐어요. 놀란 얼굴은 어느 것일까요?','놀라다','갑자기 튀어나와서 깜짝 놀랐어요.',['surprised','happy','sleepy','angry'].map(f=>mKF(f))],
+ ['f_sleepy','밤이 늦어서 하품이 나요. 졸린 얼굴은 어느 것일까요?','졸리다','하품이 나고 졸려요.',['sleepy','happy','angry','sad'].map(f=>mKF(f))],
+ ['f_sick','감기에 걸려서 열이 나요. 아픈 아이는 누구일까요?','아프다','감기에 걸려서 아파요.',['sick','happy','angry','sleepy'].map(f=>mKF(f))]],
+[// 14 이럴 땐 어떻게?（ぶんこう の おんなのこ＝ピンク の ふく が じぶん）
+ ['h_help','친구가 넘어졌어요. 어떻게 하면 좋을까요?','도와줘요','넘어진 친구를 도와줘요.',[mB.day+K(134,146,{s:.95,...mBoy,g:'sit',f:'sad',l:[-34,-12]})+K(62,132,{s:1.05,f:'calm',r:[36,-2]}),mB.day+K(134,146,{s:.95,...mBoy,g:'sit',f:'sad'})+K(56,132,{s:1.05,f:'happy',r:[34,-18],l:[-8,4]})+mE('🎵',26,34,24)+mE('🎵',96,30,22),mB.day+K(150,146,{s:.95,...mBoy,g:'sit',f:'sad'})+K(48,132,{s:1.05,f:'calm',g:'walk',rot:-6,fl:1})+mL('M92,120h14M92,134h20M92,148h14','#8aa',4)]],
+ ['h_line','미끄럼틀을 타려고 친구들이 줄을 섰어요. 나도 타고 싶으면 어떻게 하면 좋을까요?','차례를 지켜요','줄 뒤에 서서 차례를 기다려요.',[mQue(0),mQue(1),mQue(2)]],
+ ['h_share','과자가 하나 남았는데 친구도 먹고 싶대요. 어떻게 하면 좋을까요?','나누어 먹어요','과자를 반씩 나누어 먹어요.',[mB.room+K(56,138,{s:1.05,f:'happy',r:[26,-8]})+K(144,138,{s:1.05,...mBoy,f:'happy',l:[-26,-8]})+`<clipPath id="mhL"><rect x="60" y="100" width="22" height="60"/></clipPath><clipPath id="mhR"><rect x="118" y="100" width="22" height="60"/></clipPath><g clip-path="url(#mhL)">${mE('🍪',82,128,44)}</g><g clip-path="url(#mhR)">${mE('🍪',118,128,44)}</g>`,mB.room+K(56,138,{s:1.05,f:'happy',r:[22,-24]})+mE('🍪',84,112,40)+K(146,138,{s:1.05,...mBoy,f:'sad'}),mB.room+K(56,138,{s:1.05,f:'angry',r:[24,8]})+mE('🍪',100,178,40)+mL('M92,140v14M106,136v16','#8aa',4)+K(146,138,{s:1.05,...mBoy,f:'sad'})]],
+ ['h_promise','만화를 하나만 보고 끄기로 약속했어요. 다 봤으면 어떻게 하면 좋을까요?','약속을 지켜요','약속한 대로 텔레비전을 꺼요.',[mB.room+mTV(0)+K(46,140,{s:1.05,f:'happy',r:[34,-14]})+mR(76,114,9,22,'#333',3),mB.room+mTV(1)+K(46,146,{s:1.05,f:'happy',g:'knee'}),mB.room+mTV(1)+K(46,140,{s:1.05,f:'sad',l:[-30,-34],r:[30,-34]})]],
+ ['h_seat','버스에 할머니가 서 계세요. 어떻게 하면 좋을까요?','양보해요','할머니께 자리를 양보해요.',[mBus(0),mBus(1),mBus(2)]],
+ ['h_wait','엄마가 전화를 하고 있어요. 하고 싶은 말이 있으면 어떻게 하면 좋을까요?','기다려요','엄마의 전화가 끝날 때까지 기다려요.',[0,1,2].map(k=>mB.room+K(52,134,{s:1.15,h:'mom',c:'#8fd3b6',f:k?'down':'calm',r:[24,-34]})+mE('📱',82,92,26)+(k===0?mChair(146,178)+K(146,120,{s:.85,g:'sit',f:'calm',l:[4,6],r:[10,6]}):k===1?K(146,142,{s:.95,f:'shout',l:[-26,-28],r:[26,-28],fl:1}):K(136,142,{s:.95,f:'angry',l:[-40,-34],r:[-36,-28]})))]],
+[// 15 두 가지 단서
+ ['w_apple','빨갛고 동그란 과일은 무엇일까요?','사과','사과는 빨갛고 동그래요.',['🍎','🍌','🍊','🍐'].map(e=>mE(e))],
+ ['w_banana','노랗고 길쭉한 과일은 무엇일까요?','바나나','바나나는 노랗고 길쭉해요.',['🍌','🍋','🍎','🍇'].map(e=>mE(e))],
+ ['w_bee','줄무늬가 있고 꿀을 모으는 곤충은 무엇일까요?','벌','벌은 줄무늬가 있고 꿀을 모아요.',['🐝','🐜','🦋','🐞'].map(e=>mE(e))],
+ ['w_giraffe','목이 길고 키가 아주 큰 동물은 누구일까요?','기린','기린은 목이 길고 키가 커요.',['🦒','🐘','🐖','🐎'].map(e=>mE(e))],
+ ['w_penguin','날개가 있지만 날지 못하고 헤엄을 잘 치는 동물은 누구일까요?','펭귄','펭귄은 날지 못하지만 헤엄을 잘 쳐요.',[mPeng,...['🐝','🐟','🦋'].map(e=>mE(e))]],
+ ['w_elephant','코가 길고 귀가 큰 동물은 누구일까요?','코끼리','코끼리는 코가 길고 귀가 커요.',['🐘','🐇','🦒','🐖'].map(e=>mE(e))],
+ ['w_ice','차갑고 달콤한 음식은 무엇일까요?','아이스크림','아이스크림은 차갑고 달콤해요.',['🍦','🍬','🍲','🌶️'].map(e=>mE(e))]],
+[// 16 이유
+ ['y_rain','우산을 썼어요. 왜 그럴까요?','비가 와서','비가 와서 우산을 썼어요.',[mB.rain+mRain(),mKF('sleepy'),mSun(),mR(0,0,200,200,'#fff6e4')+K(72,152,{s:1.4,f:'down',g:'',l:[-4,8],r:[4,8]})+`<ellipse cx="148" cy="52" rx="44" ry="36" fill="#fff" stroke="#d9d0c0" stroke-width="3"/>`+mC(112,86,7,'#fff','stroke="#d9d0c0" stroke-width="3"')+mE('🍚',148,52,48)]],
+ ['y_hot','시원한 물을 벌컥벌컥 마셨어요. 왜 그럴까요?','더워서','더워서 시원한 물을 마셨어요.',[mB.day+mE('☀️',150,42,72)+K(84,140,{s:1.3,f:'hot'}),mB.snow+mSnow()+K(100,146,{s:1,f:'scared',c:'#8f9fe0',l:[8,-4],r:[-8,-2]}),mSleep('moon'),mB.day+K(100,140,{s:1.3,f:'happy'})+mE('🌂',150,140,50)]],
+ ['y_cold','두꺼운 옷을 입고 장갑을 꼈어요. 왜 그럴까요?','추워서','눈이 오고 추워서 두꺼운 옷을 입었어요.',[mB.snow+mSnow(),mB.day+mE('☀️',100,60,96)+mE('🌻',50,156,44)+mE('🍉',150,164,42),mB.day+mE('🌈',100,90,130)+mE('🌷',40,164,34)]],
+ ['y_spill','바닥에 물이 쏟아졌어요. 왜 그럴까요?','컵이 넘어져서','컵이 넘어져서 물이 쏟아졌어요.',[mB.room+mTable(110)+mGl(112,102,82)+mL('M158,104q22,2 22,24v36','#59b7f0',9)+`<ellipse cx="164" cy="180" rx="32" ry="9" fill="#59b7f0"/>`,mB.room+mTable(110)+mGl(100,110,0),mB.room+mTable(110)+K(100,98,{s:.95,f:'happy',g:'',l:[-8,-12],r:[8,-12]})+mGl(100,98,0)+mR(18,110,164,12,'#c98d56',5)]],
+ ['y_sick','병원에 가서 약을 받았어요. 왜 그럴까요?','아파서','열이 나고 아파서 병원에 갔어요.',['sick','happy','sleepy','angry'].map(f=>mKF(f))],
+ ['y_pop','풍선이 펑 터졌어요. 왜 그럴까요?','뾰족한 것에 닿아서','뾰족한 가시에 닿아서 풍선이 터졌어요.',[mB.day+mE('🌵',72,126,92)+mL('M122,96Q130,130 124,166','#999',3)+`<ellipse cx="122" cy="72" rx="28" ry="33" fill="#ff7eb9"/>`,mB.day+K(76,140,{s:1.1,f:'happy',r:[28,-12]})+mL('M108,126Q126,100 132,82','#999',3)+`<ellipse cx="136" cy="52" rx="26" ry="31" fill="#ff7eb9"/>`,mR(0,0,200,200,'#bfe6ff')+mE('☁️',46,140,70)+mE('☁️',156,60,60)+mL('M100,112Q108,140 98,170','#999',3)+`<ellipse cx="100" cy="80" rx="28" ry="33" fill="#ff7eb9"/>`]]]];
+MQ.forEach((g,i)=>g.forEach(q=>q.i=i));const MB=Object.fromEntries(MQ.flat().map(q=>['y:'+q[0],q]));
+const MSV=s=>`<svg class="hgmal" viewBox="0 0 200 200" aria-hidden="true">${s}</svg>`;
+// ステージ 17（よわい もの ゆうせん）・18（ぜんぶ の かたち）は 1〜16 から ちがう ステージ の もんだい を 4つ
+const MSG=Array.from({length:18},(_,i)=>i>15?{n:4,mx:1,weak:i===16?1:0}:{n:i<9?3:4});
+// 4もん: こたえ の ことば は かさならない。よわい もの を さき に（17・ぼうけん・おなじ ステージ の やりなおし）
+function pickM(si,r=Math.random,mixW){const st=MSG[si],wk=KD().weak,P=st.mx?MQ.flat().filter(q=>q[4].length>3):MQ[si],out=[],k=q=>'y:'+q[0];
+ const add=(a,m)=>{for(const q of a)if(out.length<m&&!out.some(o=>o===q||o[2]&&o[2]===q[2]||st.mx&&o.i===q.i))out.push(q)};
+ add(mix((mixW&&!st.mx?MQ.flat():P).filter(q=>wk[k(q)]),r),st.weak?4:2);add(mix(P,r),4);return mix(out,r).map(k)}
+const MNX=3;// まちがえた もんだい は 2もん あけて（3つ あと）もういちど
+function kMal(q){const m=MB[q.id],st=S.st,O=m[4],n=m[5]?O.length:Math.min(st.n,O.length),ids=[0,...mix(O.map((_,i)=>i).slice(1)).slice(0,n-1)];
+ let o=mix(ids);if(o.indexOf(0)===S.lp)o=mix(o);S.lp=o.indexOf(0);
+ V.innerHTML=`<div class="hgq hgmq"><p class="hgbub">${m[1]}</p><button class="hgre" id="kRe" aria-label="다시 듣기">🔊</button></div><div class="hgch hgmc" style="--n:${n}">${o.map(i=>`<button class="hgop" data-i="${i}">${MSV(O[i])}</button>`).join('')}</div><div class="hgans" id="kAns" hidden></div>`;
+ $('#kRe').onclick=()=>{S.wait=null;ask()};V.querySelector('.hgch').onclick=e=>{const b=e.target.closest('.hgop');if(b)mPick(b,q,m)};auto(ask)}
+// まちがい: ゆれる だけ。2かい で ヒント（もういちど の もんだい は 1かい で）。もういちど でも まちがえたら weak。あと が たりない とき（3・4もんめ）は すぐ weak → 17・ぼうけん・やりなおし で でる
+function mPick(b,q,m){if(S.lock)return;const K=KD(),id=q.id,ok=V.querySelector('.hgop[data-i="0"]');S.wait=null;
+ if(b!==ok){shake(b);K.miss[id]=(K.miss[id]||0)+1;if(!q.m++){if(!q.re&&S.i+MNX<=S.q.length)S.q.splice(S.i+MNX,0,{id,re:1});else K.weak[id]=(K.weak[id]||0)+1}save();if(q.m>1||q.re)ok.classList.add('hint');return}
+ S.lock=1;mRight(ok,q,m)}
+async function mRight(b,q,m){const t=S.tok,K=KD();chime();b.classList.remove('hint');b.classList.add('ok');if(!q.m&&K.weak[q.id]){if(--K.weak[q.id]<=0)delete K.weak[q.id];save()}
+ const A=$('#kAns');A.innerHTML=`<div class="hgcard hgmA pop">${MSV(m[4][0])}${m[2]?`<b>${m[2]}!</b>`:''}<span>${m[3]}</span><p class="hgpr"></p></div>`;
+ await W(500);if(t!==S.tok)return;A.hidden=false;await Promise.all([kSay((m[2]?m[2]+'! ':'')+m[3]),W(2200)]);if(t!==S.tok)return;await W(350);if(t!==S.tok)return;
+ const p=PR[kPr++%PR.length];A.querySelector('.hgpr').textContent=p;await Promise.all([kSay(p),W(700)]);if(t!==S.tok)return;await W(450);if(t!==S.tok)return;
+ if(++S.i<S.q.length)return show();S.done()}
+//MALEND
+const KG={mal:{n:'말놀이',e:'💬',c:'#ff8f8f',c2:'#d96666',st:MSG},listen:{n:'듣고 골라요',e:'👂',c:'#ff8fc2',c2:'#d9649a',st:ST},card:{n:'그림 카드 찾기',e:KCI,c:'#7fa8ff',c2:'#5a84e0',st:ST},
  same:{n:'같은 글자 찾기',e:'🔍',c:'#ffb347',c2:'#e08a1e',st:SS},piece:{n:'조각 맞추기',e:'🧩',c:'#35c49a',c2:'#1f9c78',st:PS},dress:{n:'프린세스 옷 입히기',e:'👗',c:'#c58bff',c2:'#9a62d6',st:DS},
  sound:{n:'소리 놀이',e:'🔔',c:'#ff9a76',c2:'#e0704a',st:SNS},magic:{n:'글자 마법',e:'🪄',c:'#6fc3ff',c2:'#3d9ae0',st:MS}};
-const FREE=['listen','card','same','piece','dress','sound','magic'],ADV2=['card','same','piece','dress','sound','magic'];
+const FREE=['mal','listen','card','same','piece','dress','sound','magic'],ADV2=['mal','card','same','piece','dress','sound','magic'];
 // 소리 놀이 は 듣고 골라요 ステージ5、글자 마법 は 조각 맞추기 ステージ4 を クリア したら（それまで は じゆうあそび・ぼうけん に ださない）
 const LK={sound:['listen',5,'듣고 골라요 5단계까지 해 봐!','듣고 골라요 오 단계까지 해 봐!'],magic:['piece',4,'조각 맞추기 4단계까지 해 봐!','조각 맞추기 사 단계까지 해 봐!']};// [さき に やる ゲーム, ステージ, もじ, よみ]
 const gOpen=g=>!LK[g]||(KD().g[LK[g][0]]||0)>=LK[g][1]||KD().g[g]>0;
@@ -3907,7 +4128,7 @@ const pool=st=>KW.filter(x=>(!st.t||st.t.includes(x.t))&&(!st.ids||st.ids.includ
 function pickQ(st,r=Math.random,mixW){const wk=KD().weak;let a=mix(pool(st),r);const front=f=>{const w=f(a);a=[...w,...a.filter(x=>!w.includes(x))]};
  if(st.weak||mixW)front(a=>a.filter(x=>wk[x.id]).slice(0,st.weak?4:2));if(st.must)front(a=>a.filter(x=>st.must.includes(x.id)));if(st.n3)front(a=>a.filter(x=>x.s.length===3).slice(0,st.n3));
  return mix(a.slice(0,4),r).map(x=>x.id)}
-const qGen=(g,si,r,mixW)=>g==='dress'?dReqs(DS[si],r||Math.random):g==='sound'?pickK(SNS[si].ids||Object.keys(SND),'s:',SNS[si],r,mixW):g==='magic'?pickK(MS[si].ids||Object.keys(MW),'m:',MS[si],r,mixW):pickQ(KG[g].st[si],r,mixW);
+const qGen=(g,si,r,mixW)=>g==='mal'?pickM(si,r,mixW):g==='dress'?dReqs(DS[si],r||Math.random):g==='sound'?pickK(SNS[si].ids||Object.keys(SND),'s:',SNS[si],r,mixW):g==='magic'?pickK(MS[si].ids||Object.keys(MW),'m:',MS[si],r,mixW):pickQ(KG[g].st[si],r,mixW);
 function opts(x){const st=S.st;if(S.g==='same'){const P=KW.filter(y=>y!==x);let c=st.sim?mix(P.filter(y=>cho(y.f)===cho(x.f))).slice(0,1):[];for(const y of mix(P))if(c.length<st.n-1&&!c.includes(y))c.push(y);let o=mix([x,...c]);if(o.indexOf(x)===S.lp)o=mix(o);S.lp=o.indexOf(x);return o}
  const P=pool(st).filter(y=>y!==x&&y.f!==x.f),n=st.n-1;let c=[];
  if(S.si<4)c=mix(P.filter(y=>y.t===x.t));// はじめ: おなじ テーマ
@@ -3931,14 +4152,14 @@ const TPM=Object.fromEntries(TP.split('|').map(a=>{const[c,say,p]=a.split('=');r
 // グループ: k=ほぞん の キー、n=なまえ（s=よみ）、t=カード の もじ、L=もじ。w は たんご ごと
 const TG=[['l','선 놀이','','ㅡㅣ','ㅡㅣ'],['v','모음','','ㅏㅗ','ㅏㅓㅗㅜㅡㅣㅑㅕㅛㅠ'],['c1','자음 1','자음 일','ㄱㄴ','ㄱㄴㅁㅅㅇ'],['c2','자음 2','자음 이','ㄷㄹ','ㄷㄹㅂㅈ'],['c3','자음 3','자음 삼','ㅊㅋ','ㅊㅋㅌㅍㅎ'],['s','소리 글자','','가나','아어오우이가나다마바사자'],['w','내 이름과 아는 말','','','']]
  .map(([k,n,s,t,L],i)=>({k,n,s:s||n,t,c:['#ffb347','#ff8fc2','#7fa8ff','#35c49a','#c58bff','#6fc3ff','#ff9a76'][i],c2:['#e08a1e','#d9649a','#5a84e0','#1f9c78','#9a62d6','#3d9ae0','#e0704a'][i],
-  L:L?[...L].map(c=>({...TPM[c],id:k+':'+c})):TWD.flatMap(([w,p])=>[...new Set(w)].map(c=>({c,w,p,say:c+', '+w,id:`w:${w}.${c}`})))}));
+  L:L?[...L].map(c=>({...TPM[c],id:k+':'+c})):TWD.flatMap(([w,p])=>[...w].map((c,i)=>({c,w,p,say:c+', '+w,id:`w:${w}.${c}${w.indexOf(c)<i?i:''}`})))}));
 const TGB=Object.fromEntries(TG.map(g=>[g.k,g])),TW=TGB.w,TALL=[TW,...TG.slice(0,6)].flatMap(g=>g.L),RIA=TW.L.slice(0,2);
 const tOn=x=>KD().tr.d[x.id],tFull=g=>g.L.every(tOn),tStar=on=>on?'<em>⭐</em>':'';
 // グループ を ぜんぶ おえたら 1かい だけ コイン（いちらん を ひらいた とき も みる＝とちゅう で 뒤로 を おして も なくならない）
 const tDue=k=>!KD().tr.p[k]&&tFull(TGB[k]);
 function tPay(k,next){if(!tDue(k))return next();KD().tr.p[k]=1;save();koEnd(next,true)}
 function trHome(){S.tok++;S.adv=0;S.wait=null;back(koFree);prog('');
- V.innerHTML=`<h2 class="ptitle">✏️ 글자 따라 쓰기</h2><div class="games hgmenu hgfree">${card('ria','<img class="trR" src="ko/ria.webp" alt="">','리아','#ff7eb9','#d9549a',RIA.every(tOn)?'<em class="hgok">⭐</em>':'')+TG.map(g=>card(g.k,g.t?`<span class="trT">${g.t}</span>`:'💗',g.n,g.c,g.c2,tFull(g)?'<em class="hgok">⭐</em>':'')).join('')}</div>`;
+ V.innerHTML=`<h2 class="ptitle">✏️ 글자 따라 쓰기</h2><div class="games hgmenu hgfree">${card('ria','<img class="trR" src="ko/ria.webp" alt="">','리아','#ff7eb9','#d9549a',RIA.every(tOn)?'<em class="hgok">⭐</em>':'')+TG.map(g=>card(g.k,g.t?`<span class="trT">${g.t}</span>`:'💗',g.n,g.c,g.c2,tFull(g)||KD().tr.p[g.k]?'<em class="hgok">⭐</em>':'')).join('')}</div>`;
  V.querySelectorAll('.hggc').forEach(b=>b.onclick=()=>{const k=b.dataset.k;k==='ria'?openSay('리아',()=>trace(RIA,0,trHome,trHome)):openSay(TGB[k].s,()=>trList(k))})}
 function trList(k){S.tok++;S.wait=null;back(trHome);prog('');const g=TGB[k],b=x=>`<button class="trL${tOn(x)?' on':''}" data-id="${x.id}">${x.c}${tStar(tOn(x))}</button>`;
  V.innerHTML=`<h2 class="ptitle">${g.n}</h2><div class="trG">${k==='w'?TWD.map(([w,p])=>`<div class="trW"><span>${tPic(p)}</span>${g.L.filter(x=>x.w===w).map(b).join('')}</div>`).join(''):g.L.map(b).join('')}</div>`;
@@ -3994,20 +4215,20 @@ const tNext=r=>(TALL.find(x=>!tOn(x))||TALL[r()*TALL.length|0]).id;
 function koHome(){S.tok++;S.wait=null;S.adv=0;kStop();goIsl('');islSave('ko');view('ko');back(()=>{renderGrid();view('home')});prog('');const A=KD().adv,dn=A.paid===today();
  V.innerHTML=isNav('ko')+`<h2 class="ptitle">한글로 놀자</h2><div class="games hgmenu">${card('adv','🗺️','오늘의 모험','#ffb347','#e08a1e',dn?'<em class="hgok">⭐</em>':'')+card('free','🧸','자유놀이','#a98bff','#7f62d6')+card('lib','📚','도서관','#22bfcc','#139aa5')}</div>`;
  V.querySelectorAll('.hggc').forEach(b=>b.onclick=()=>{const k=b.dataset.k;openSay(b.querySelector('b').textContent,{adv:koAdv,free:koFree,lib:koLib}[k])})}
-function koFree(){S.tok++;back(koHome);prog('');
+function koFree(){S.tok++;mj();back(koHome);prog('');
  V.innerHTML=`<h2 class="ptitle">자유놀이</h2><div class="games hgmenu hgfree">${card('write','✏️','글자 따라 쓰기','#ff7eb9','#d9549a')+FREE.map(g=>gOpen(g)?card(g,KG[g].e,KG[g].n,KG[g].c,KG[g].c2):lkCard(g)).join('')}</div>`;
  V.querySelectorAll('.hggc').forEach(b=>b.onclick=()=>b.dataset.k==='write'?openSay('글자 따라 쓰기',trHome):gOpen(b.dataset.k)?openSay(KG[b.dataset.k].n,()=>koMap(b.dataset.k)):kOpen||lkTap(b))}
 function koMap(g){S.tok++;S.adv=0;back(koFree);prog('');const c=KD().g[g]||0;
- V.innerHTML=`<h2 class="ptitle">${KG[g].e} ${KG[g].n}</h2>${g==='dress'?dPick():''}<div class="hgst">${KG[g].st.map((_,i)=>`<button data-i="${i}" class="${i<c?'done':i===c?'open':'lock'}" ${i>c?'disabled':''} style="--c:${KG[g].c};--c2:${KG[g].c2}"><b>${i+1}</b><i>${i<c?'⭐':i>c?'🔒':''}</i></button>`).join('')}</div>`;
+ V.innerHTML=`<h2 class="ptitle">${KG[g].e} ${KG[g].n}</h2>${g==='dress'?dPick():''}<div class="hgst${g==='mal'?' hgst6':''}">${KG[g].st.map((_,i)=>`<button data-i="${i}" class="${i<c?'done':i===c?'open':'lock'}" ${i>c?'disabled':''} style="--c:${KG[g].c};--c2:${KG[g].c2}"><b>${i+1}</b><i>${i<c?'⭐':i>c?'🔒':''}</i></button>`).join('')}</div>`;
  V.querySelectorAll('.hgst button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;play(g,i,qGen(g,i),()=>stageDone(g,i))})}
 // 1もん: g=listen（きいて え を えらぶ）／card（え を みて たんご を えらぶ）
 function play(g,si,ids,done){S.g=g;S.si=si;S.st=KG[g].st[si];S.q=ids.map(id=>id&&typeof id==='object'?{...id}:{id});S.i=0;S.won=0;S.done=done;S.lp=-1;if(g==='dress')S.dw=S.adv?null:S.dwF;show()}// ぼうけん の きせかえ は なにも きて いない すがた から（じゆうあそび の すがた S.dwF は そのまま のこす）
-const ask=()=>{const q=S.q&&S.q[S.i];if(!q)return;if(S.g==='dress')return dAsk();if(S.g==='magic')return kSay(q.id.slice(2)+' 글자를 만들어 봐!');
+const ask=()=>{const q=S.q&&S.q[S.i];if(!q)return;if(S.g==='mal')return kSay(MB[q.id][1]);if(S.g==='dress')return dAsk();if(S.g==='magic')return kSay(q.id.slice(2)+' 글자를 만들어 봐!');
 if(S.g==='sound'){const m=KX[SND[q.id.slice(2)][0]];return kSay(m.w+(jong(m.w)?'과':'와')+' 처음 소리가 같은 그림을 찾아봐!')}const x=KX[q.id];
 return kSay({listen:obj(x.w)+' 골라 봐!',card:'이건 뭐야? 알맞은 글자를 골라 봐!',same:'똑같은 글자를 찾아봐!',piece:obj(x.w)+' 만들어 봐!'}[S.g])};
 function show(){const t=++S.tok,q=S.q[S.i];q.m=q.h=0;S.lock=0;S.wait=null;
  prog((S.adv?advBar():'')+`<span class="hgdots">${S.q.map((_,i)=>`<i class="${i<S.i?'on':i===S.i?'now':''}"></i>`).join('')}</span>`);
- if(S.g==='dress')return kDress(q);if(S.g==='magic')return kMagic(q);if(S.g==='sound')return kSound(q);const x=KX[q.id];if(S.g==='piece')return kPiece(q,x);const o=opts(x),n=o.length,sw=y=>S.st.f?`<b class="hgwd"><span>${y.f}</span></b>`:wd(y);
+ if(S.g==='mal')return kMal(q);if(S.g==='dress')return kDress(q);if(S.g==='magic')return kMagic(q);if(S.g==='sound')return kSound(q);const x=KX[q.id];if(S.g==='piece')return kPiece(q,x);const o=opts(x),n=o.length,sw=y=>S.st.f?`<b class="hgwd"><span>${y.f}</span></b>`:wd(y);
   V.innerHTML=(S.g==='same'?`<p class="hgbub">똑같은 글자를 찾아봐!</p><div class="hgq"><div class="hgw hgsm" style="--n:${n}"><div class="hgop">${sw(x)}</div></div><button class="hgre" id="kRe" aria-label="다시 듣기">🔊</button></div><div class="hgch hgw" style="--n:${n}">${o.map(y=>`<div class="hgop" role="button" data-id="${y.id}">${sw(y)}</div>`).join('')}</div>`
   :S.g==='listen'?`<p class="hgbub">잘 듣고 골라 봐!</p><div class="hgq"><button class="hgre" id="kRe" aria-label="다시 듣기">🔊</button></div><div class="hgch" style="--n:${n}">${o.map(y=>`<button class="hgop" data-id="${y.id}">${pic(y)}</button>`).join('')}</div>`
   :`<div class="hgq"><div class="hgpic">${pic(x)}</div><button class="hgre" id="kRe" aria-label="다시 듣기">🔊</button></div><p class="hgbub">이건 뭐야?</p><div class="hgch hgw" style="--n:${n}">${o.map(y=>`<div class="hgop" role="button" data-id="${y.id}">${wd(y)}<button class="hgspk" data-s="${y.id}" aria-label="${y.w}">🔈</button></div>`).join('')}</div>`)+'<div class="hgans" id="kAns" hidden></div>';
@@ -4147,7 +4368,7 @@ function advPlan(){const d=today(),K=KD(),A=K.adv;if(A.d===d&&A.plan){if(A.step>
  const hist=A.hist||[],wk=Object.keys(K.weak),ww=wk.filter(k=>KW.includes(KX[k])),bk={k:'book',p:r()*(BK.length-2)|0};let plan;
  if(streak(hist)%5===0&&streak(hist)>0){// 5にち つづけた つぎ: あたらしい もの は ださず、よわい たんご ＋ すきな こ の きせかえ
   const L=mk('listen');L.q=mix([...new Set([...mix(ww,r).slice(0,4),...L.q])].slice(0,4),r);plan=[bk,L,mk('dress')]}
- else{const a2=ADV2.filter(gOpen),wg=a2.filter(g=>wk.some(k=>k.startsWith(g==='sound'?'s:':g==='magic'?'m:':'@')));
+ else{const a2=ADV2.filter(gOpen),wg=a2.filter(g=>wk.some(k=>k.startsWith(g==='mal'?'y:':g==='sound'?'s:':g==='magic'?'m:':'@')));
   plan=[bk,mk('listen'),mk(!ww.length&&wg.length?wg[r()*wg.length|0]:a2[r()*a2.length|0])];
   // よわい たんご が ある ひ は かならず 1もん（どこ にも なければ 듣고 골라요 の 1もん と いれかえ）。おなじ たんご は いれすぎない
   if(ww.length&&!plan.some(p=>p.q&&p.k!=='dress'&&p.q.some(id=>ww.includes(id)))){const L=plan[1],w=ww[r()*ww.length|0];L.q[r()*L.q.length|0]=w}
@@ -4155,9 +4376,9 @@ function advPlan(){const d=today(),K=KD(),A=K.adv;if(A.d===d&&A.plan){if(A.step>
  K.adv={d,step:0,plan,paid:A.paid,hist};save();return K.adv}
 // きょう より まえ に つづけて ぼうけん を おえた ひ の かず
 function streak(h){let n=0;const t=new Date();for(;;){t.setDate(t.getDate()-1);if(!h.includes(t.toLocaleDateString('ja')))return n;n++}}
-const AI={book:'📖',listen:'👂',card:KCI,same:'🔍',piece:'🧩',dress:'👗',sound:'🔔',magic:'🪄',write:'✏️'};
+const AI={mal:'💬',book:'📖',listen:'👂',card:KCI,same:'🔍',piece:'🧩',dress:'👗',sound:'🔔',magic:'🪄',write:'✏️'};
 const advBar=()=>{const A=KD().adv;return`<span class="hgab">${A.plan.map((s,i)=>`<i class="${i<A.step?'on':i===A.step?'now':''}">${i<A.step?'⭐':AI[s.k]||'🎮'}</i>`).join('')}</span>`};
-function koAdv(){S.tok++;S.adv=1;back(koHome);advPlan();advRun()}
+function koAdv(){S.tok++;mj();S.adv=1;back(koHome);advPlan();advRun()}
 function advRun(){const A=KD().adv,s=A.plan[A.step];if(!s)return advDone();const nx=()=>{A.step++;save();advRun()};
  if(s.k==='book')return koBook(s.p,s.p+3,nx,1);if(s.k==='write')return trace([TALL.find(x=>x.id===s.id)||RIA[0]],0,nx);play(s.k,s.si,s.q,nx)}
 function advDone(){const K=KD(),A=K.adv,d=today(),first=A.paid!==d;S.adv=0;if(first){A.paid=d;A.hist=[...(A.hist||[]),d].slice(-30)}save();prog('');
