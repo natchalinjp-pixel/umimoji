@@ -1,13 +1,15 @@
 {
-  "name": "うみの もじれんしゅう",
-  "short_name": "うみのもじ",
+  "name": "りあと ことばのうみ",
+  "short_name": "ことばのうみ",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#ffd6e8",
+  "orientation": "any",
+  "background_color": "#bdeef4",
+  "theme_color": "#bfeef4",
   "icons": [
     {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
-    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"}
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
   ]
 }
