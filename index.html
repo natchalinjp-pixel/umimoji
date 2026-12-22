@@ -920,6 +920,8 @@ body:has(#hs:not([hidden])) #wlt span{display:none}
 .hgre{width:96px;height:96px;font-size:46px;background:var(--pink);box-shadow:0 5px 0 #d9549a;border-radius:50%;padding:0}
 .hgch{--s:min(calc((92vw - (var(--n) - 1) * 24px) / var(--n)),38vh,290px);display:grid;grid-template-columns:repeat(var(--n),var(--s));gap:24px;justify-content:center}
 .hgop{position:relative;width:var(--s);aspect-ratio:1;border-radius:32px;background:#fff;box-shadow:0 6px 0 var(--line);display:grid;place-items:center;cursor:pointer;padding:0;color:var(--ink)}
+.hgsvg{display:block;width:calc(var(--s) * .68);height:auto}.hgsnd .hgsvg{width:calc(var(--s) * .55)}
+.hgsea{position:absolute;inset:0;width:100%;height:100%}.hgsea~*{position:relative}
 .hgemo{font-style:normal;font-size:calc(var(--s) * .58);line-height:1}
 .hgcol{display:block;width:62%;aspect-ratio:1;border-radius:50%;background:var(--k);box-shadow:inset 0 -10px 0 #0002,0 0 0 8px #fff,0 0 0 11px #0001}
 .hgop.no{animation:shake .4s}.hgop.ok{box-shadow:0 0 0 8px var(--gold),0 6px 0 var(--line)}
@@ -957,6 +959,10 @@ body:has(#hs:not([hidden])) #wlt span{display:none}
 .hgdr{align-items:start}.hgreq{border-radius:32px;padding:10px 26px;margin:0;font-size:clamp(28px,3.6vw,40px);white-space:nowrap}.hgreq p{margin:0;opacity:.4}.hgreq p.now{opacity:1}
 .hgdch{--s:min(calc((44vw - (var(--n) - 1) * 16px) / var(--n)),22vh,190px);gap:16px;margin-top:20px}.hgdch img{width:82%;height:82%;object-fit:contain}
 .hgpk{margin:0 auto 14px}
+.hglk .hgbig{opacity:.35;filter:grayscale(.5)}.hgkey{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-size:52px}.hglk>b{opacity:.6}
+.gc>.hgcn{display:flex;align-items:center;gap:2px;font-size:22px;line-height:1.2}.hgcn i{font-style:normal;font-size:26px;margin-right:4px}.hgcn u{text-decoration:none;color:#cfc6e6}.hgcn u.on{color:#ffb800}
+.gc>span.hgct:last-child{font-size:20px;word-break:keep-all;text-wrap:balance;font-weight:400;color:var(--ink);line-height:1.25;transition:transform .25s}.hglk.hgtp .hgct{transform:scale(1.15)}
+.hggc:not(.hglk).hgtp .pic{animation:hghint 1.4s ease-in-out infinite}
 @media(orientation:portrait){.hgdr{grid-template-columns:1fr}.hgdr .duM{height:min(46vh,600px)}.hgdch{--s:min(calc((88vw - (var(--n) - 1) * 16px) / var(--n)),20vh,210px)}}
 @media(max-width:760px){.hgst{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}}
 /* 2026-12-21 がくしゅう タイマー */
@@ -1367,6 +1373,7 @@ body:has(#hs:not([hidden])) #wlt span{display:none}
 <script>
 {
 const $=s=>document.querySelector(s);
+const isKo=()=>!$('#ko').hidden;// 韓国語 メニュー（よむ のは window.koSay＝ko-KR）
 const isEn=()=>!$('#en').hidden||!$('#du').hidden||!$('#hs').hidden;
 const DU={"hair":["braid-aqua","braid-black","braid-blonde","braid-brown","braid-pink","braid-purple","bun-aqua","bun-black","bun-blonde","bun-brown","bun-pink","bun-purple","straight-aqua","straight-black","straight-blonde","straight-brown","straight-pink","straight-purple","twintails-aqua","twintails-black","twintails-blonde","twintails-brown","twintails-pink","twintails-purple","wavy-aqua","wavy-black","wavy-blonde","wavy-brown","wavy-pink","wavy-purple"],"cl":["black","blue","brown","gray","green","light-blue","light-green","orange","pink","purple","red","yellow"],"tail":["blue","purple","green","red","yellow","orange","pink","white"],"txt":{"q-hc-aqua":"Blue hair, please!","q-hc-black":"Black hair, please!","q-hc-blonde":"Blonde hair, please!","q-hc-brown":"Brown hair, please!","q-hc-pink":"Pink hair, please!","q-hc-purple":"Purple hair, please!","q-hs-braid":"A braid, please!","q-hs-bun":"A bun, please!","q-hs-straight":"Straight hair, please!","q-hs-twintails":"Twintails, please!","q-hs-wavy":"Wavy hair, please!","q-hx-braid-aqua":"A blue braid, please!","q-hx-braid-black":"A black braid, please!","q-hx-braid-blonde":"A blonde braid, please!","q-hx-braid-brown":"A brown braid, please!","q-hx-braid-pink":"A pink braid, please!","q-hx-braid-purple":"A purple braid, please!","q-hx-bun-aqua":"A blue bun, please!","q-hx-bun-black":"A black bun, please!","q-hx-bun-blonde":"A blonde bun, please!","q-hx-bun-brown":"A brown bun, please!","q-hx-bun-pink":"A pink bun, please!","q-hx-bun-purple":"A purple bun, please!","q-hx-straight-aqua":"Blue straight hair, please!","q-hx-straight-black":"Black straight hair, please!","q-hx-straight-blonde":"Blonde straight hair, please!","q-hx-straight-brown":"Brown straight hair, please!","q-hx-straight-pink":"Pink straight hair, please!","q-hx-straight-purple":"Purple straight hair, please!","q-hx-twintails-aqua":"Blue twintails, please!","q-hx-twintails-black":"Black twintails, please!","q-hx-twintails-blonde":"Blonde twintails, please!","q-hx-twintails-brown":"Brown twintails, please!","q-hx-twintails-pink":"Pink twintails, please!","q-hx-twintails-purple":"Purple twintails, please!","q-hx-wavy-aqua":"Blue wavy hair, please!","q-hx-wavy-black":"Black wavy hair, please!","q-hx-wavy-blonde":"Blonde wavy hair, please!","q-hx-wavy-brown":"Brown wavy hair, please!","q-hx-wavy-pink":"Pink wavy hair, please!","q-hx-wavy-purple":"Purple wavy hair, please!","q-sh-black":"Black shirt, please!","q-sh-blue":"Blue shirt, please!","q-sh-brown":"Brown shirt, please!","q-sh-gray":"Gray shirt, please!","q-sh-green":"Green shirt, please!","q-sh-light-blue":"Light blue shirt, please!","q-sh-light-green":"Light green shirt, please!","q-sh-orange":"Orange shirt, please!","q-sh-pink":"Pink shirt, please!","q-sh-purple":"Purple shirt, please!","q-sh-red":"Red shirt, please!","q-sh-yellow":"Yellow shirt, please!","q-sk-black":"Black skirt, please!","q-sk-blue":"Blue skirt, please!","q-sk-brown":"Brown skirt, please!","q-sk-gray":"Gray skirt, please!","q-sk-green":"Green skirt, please!","q-sk-light-blue":"Light blue skirt, please!","q-sk-light-green":"Light green skirt, please!","q-sk-orange":"Orange skirt, please!","q-sk-pink":"Pink skirt, please!","q-sk-purple":"Purple skirt, please!","q-sk-red":"Red skirt, please!","q-sk-yellow":"Yellow skirt, please!","q-tl-blue":"Blue tail, please!","q-tl-purple":"Purple tail, please!","q-tl-green":"Green tail, please!","q-tl-red":"Red tail, please!","q-tl-yellow":"Yellow tail, please!","q-tl-orange":"Orange tail, please!","q-tl-pink":"Pink tail, please!","q-tl-white":"White tail, please!"}}; //DUDATA
 const PZ={"base":100,"price":{"tiara":5,"necklace":3,"top":5,"pants":5,"shoes":3,"dress":8,"hat":5,"bracelet":3,"earrings":3,"wand":5},"cj":{"pink":"ピンク","purple":"むらさき","blue":"あお","red":"あか","green":"みどり","yellow":"きいろ","orange":"オレンジ","white":"しろ","black":"くろ","brown":"ちゃいろ","blonde":"きんいろ","aqua":"みずいろ","silver":"ぎんいろ","teal":"ティール","original":"オリジナル","own":"オリジナル"},"kj":{"tiara":"ティアラ","necklace":"ネックレス","dress":"ドレス","earrings":"イヤリング","shoes":"くつ","hat":"ぼうし","bracelet":"ブレスレット","top":"トップス","pants":"ズボン","wand":"つえ"},"sj":{"wavy":"ウェーブ","straight":"ストレート","twintails":"ツインテール","braid":"みつあみ","bun":"おだんご","ponytail":"ポニーテール","bob":"ショートボブ","twinbuns":"おだんごツイン"},"txt":{"hc-aqua":"Light blue hair, please!","hc-black":"Black hair, please!","hc-blonde":"Blonde hair, please!","hc-blue":"Blue hair, please!","hc-brown":"Brown hair, please!","hc-green":"Green hair, please!","hc-orange":"Orange hair, please!","hc-pink":"Pink hair, please!","hc-purple":"Purple hair, please!","hc-red":"Red hair, please!","hc-silver":"Silver hair, please!","hc-white":"White hair, please!","hs-bob":"A short bob, please!","hs-braid":"Braids, please!","hs-bun":"A bun, please!","hs-ponytail":"A ponytail, please!","hs-straight":"Straight hair, please!","hs-twintails":"Twin tails, please!","hs-wavy":"Wavy hair, please!","dress-blue":"Blue dress, please!","dress-green":"Green dress, please!","dress-pink":"Pink dress, please!","dress-purple":"Purple dress, please!","dress-red":"Red dress, please!","dress-teal":"Teal dress, please!","dress-white":"White dress, please!","dress-yellow":"Yellow dress, please!","earrings-black":"Black earrings, please!","earrings-blue":"Blue earrings, please!","earrings-green":"Green earrings, please!","earrings-orange":"Orange earrings, please!","earrings-pink":"Pink earrings, please!","earrings-purple":"Purple earrings, please!","earrings-red":"Red earrings, please!","earrings-yellow":"Yellow earrings, please!","shoes-black":"Black shoes, please!","shoes-blue":"Blue shoes, please!","shoes-green":"Green shoes, please!","shoes-orange":"Orange shoes, please!","shoes-pink":"Pink shoes, please!","shoes-purple":"Purple shoes, please!","shoes-red":"Red shoes, please!","shoes-yellow":"Yellow shoes, please!","hat-blue":"Blue hat, please!","hat-green":"Green hat, please!","hat-orange":"Orange hat, please!","hat-pink":"Pink hat, please!","hat-purple":"Purple hat, please!","hat-red":"Red hat, please!","hat-white":"White hat, please!","hat-yellow":"Yellow hat, please!","bracelet-blue":"Blue bracelet, please!","bracelet-green":"Green bracelet, please!","bracelet-orange":"Orange bracelet, please!","bracelet-pink":"Pink bracelet, please!","bracelet-purple":"Purple bracelet, please!","bracelet-red":"Red bracelet, please!","bracelet-white":"White bracelet, please!","bracelet-yellow":"Yellow bracelet, please!","hs-twinbuns":"Twin buns, please!","top-blue":"Blue shirt, please!","top-green":"Green shirt, please!","top-orange":"Orange shirt, please!","top-pink":"Pink shirt, please!","top-purple":"Purple shirt, please!","top-red":"Red shirt, please!","top-white":"White shirt, please!","top-yellow":"Yellow shirt, please!","pants-black":"Black pants, please!","pants-blue":"Blue pants, please!","pants-green":"Green pants, please!","pants-orange":"Orange pants, please!","pants-pink":"Pink pants, please!","pants-purple":"Purple pants, please!","pants-red":"Red pants, please!","pants-yellow":"Yellow pants, please!","shoes-white":"White shoes, please!","dress-own":"Her own dress, please!","wand-pink":"Pink wand, please!","wand-purple":"Purple wand, please!","wand-blue":"Blue wand, please!","wand-red":"Red wand, please!","wand-green":"Green wand, please!","wand-yellow":"Yellow wand, please!","wand-orange":"Orange wand, please!","wand-white":"White wand, please!","tiara-pink":"Pink tiara, please!","tiara-teal":"Teal tiara, please!","tiara-purple":"Purple tiara, please!","tiara-white":"White tiara, please!","tiara-red":"Red tiara, please!","tiara-blue":"Blue tiara, please!","tiara-yellow":"Yellow tiara, please!","tiara-green":"Green tiara, please!","necklace-pink":"Pink necklace, please!","necklace-teal":"Teal necklace, please!","necklace-purple":"Purple necklace, please!","necklace-white":"White necklace, please!","necklace-red":"Red necklace, please!","necklace-blue":"Blue necklace, please!","necklace-yellow":"Yellow necklace, please!","necklace-green":"Green necklace, please!"},"sim":[["blue","aqua"],["silver","white"],["blonde","orange"],["teal","green","blue"],["red","orange"],["red","pink"],["yellow","orange"]],"common":{"tiara":["pink","teal","purple","white","red","blue","yellow","green"],"necklace":["pink","teal","purple","white","red","blue","yellow","green"]},"cm":{"mermaid":{"tiara":[440,180,216],"necklace":[447,305,138,360],"ear":[[349,297],[524,293],32],"a":{"eL":[349,297],"eR":[524,293],"neck":[447,368],"cx":440,"top":92,"hl":140,"headW":200,"shW":200,"box":487}},"pico":{"tiara":[338,172,173],"necklace":[334,236,114,280],"ear":[[274,248],[401,248],28],"a":{"eL":[274,248],"eR":[401,248],"neck":[334,288],"top":95,"hl":140,"headW":160,"shW":165,"box":430,"cx":338}},"sora":{"tiara":[323,168,151],"necklace":[322,254,103,294],"ear":[[258,246],[388,246],25],"a":{"eL":[258,246],"eR":[388,246],"neck":[322,302],"top":75,"hl":140,"headW":140,"shW":150,"box":380,"cx":323}},"midori":{"tiara":[352,145,162],"necklace":[352,224,96,260],"ear":[[289,199],[416,199],26],"a":{"eL":[289,199],"eR":[416,199],"neck":[352,268],"top":72,"hl":115,"headW":150,"shW":140,"box":400,"cx":352}},"momo":{"tiara":[352,196,194],"necklace":[357,279,110,322],"ear":[[268,280],[436,245],28],"a":{"eL":[268,280],"eR":[436,245],"neck":[357,330],"top":105,"hl":160,"headW":180,"shW":160,"box":430,"cx":352}}},"er":{"earrings-black":[[0,27],[141,27]],"earrings-blue":[[0,19],[141,18]],"earrings-green":[[0,19]],"earrings-orange":[[0,25],[137,24]],"earrings-pink":[[0,19],[142,18]],"earrings-purple":[[0,22],[141,22]],"earrings-red":[[0,18],[141,19]],"earrings-yellow":[[0,22]]},"p":[{"id":"mermaid","ja":"にんぎょひめ","start":1},{"id":"pico","ja":"ピコちゃん","hc0":"green","hs0":"wavy","ws":{"earrings":"es","shoes":"es"},"w":{"dress":["blue","green","pink","purple","red","teal","white","yellow"],"earrings":["black","blue","green","orange","pink","purple","red","yellow"],"shoes":["black","blue","green","orange","pink","purple","red","yellow"]},"hc":["aqua","black","blonde","blue","brown","green","orange","pink","purple","red","silver","white"],"hs":["bob","braid","bun","ponytail","straight","twintails","wavy"],"orig":"dress"},{"id":"sora","ja":"ソラちゃん","hc0":"aqua","hs0":"straight","ws":{"hat":"hb","bracelet":"hb"},"w":{"dress":["blue","green","pink","purple","red","teal","white","yellow"],"hat":["blue","green","orange","pink","purple","red","white","yellow"],"bracelet":["blue","green","orange","pink","purple","red","white","yellow"]},"hc":["aqua","black","blonde","blue","brown","green","orange","pink","purple","red","silver","white"],"hs":["bob","braid","bun","ponytail","straight","twintails","wavy"],"orig":"dress"},{"id":"momo","ja":"モモちゃん","hc0":"pink","hs0":"twinbuns","ws":{},"w":{"top":["blue","green","orange","pink","purple","red","white","yellow"],"pants":["black","blue","green","orange","pink","purple","red","yellow"],"shoes":["black","blue","green","orange","pink","purple","red","white","yellow"]},"hc":["aqua","black","blonde","blue","brown","green","orange","pink","purple","red","silver","white"],"hs":["bob","braid","bun","ponytail","straight","twinbuns","twintails","wavy"]},{"id":"midori","ja":"ミドリ","simple":1,"hc0":null,"hs0":null,"ws":{},"hc":[],"hs":[],"w":{"dress":["own"],"wand":["pink","purple","blue","red","green","yellow","orange","white"]}}]}; //PZDATA
@@ -1444,9 +1451,9 @@ async function vSound(p,e){stopVS();const my=vq,c=A();
 function playVid(p){const v=VID[p%VID.length],z=$('#pzoP .pz');if(!v||!z||$('#pzo').hidden)return;
  z.insertAdjacentHTML('beforeend','<video class="pzv" muted playsinline autoplay></video>');const e=z.querySelector('.pzv');e.src=v;e.onplaying=()=>vSound(p%VID.length,e);e.onclick=()=>{e.currentTime=0;e.play()}}
 // ゲーム PER かい クリアで ピース1こ → 10こ そろうと パズル（ボーナス ステージ）に ちょうせん
-function showPiece(){const pic=got.pd,k=got.pc,en=isEn();$('#pzoB').textContent=en?'Yay!':'やったね！';
- $('#pzoT').textContent=en?(k===10?'All the pieces!':`Puzzle piece! ${k} / 10`):k===10?'ピースが ぜんぶ そろった！':`パズルの ピースを ゲットした！ ${k} / 10`;
- $('#pzoP').innerHTML=pzHTML(pic,k,k-1);$('#pzo').hidden=false;chime();if(k===10){fanfare();setTimeout(()=>say(en?'e:pall':'p:go'),1200)}else setTimeout(()=>say(en?'e:piece':`ピースを ゲット！ ${k}こめ`),400)}
+function showPiece(){const pic=got.pd,k=got.pc,en=isEn(),ko=isKo();$('#pzoB').textContent=ko?'잘했어!':en?'Yay!':'やったね！';
+ $('#pzoT').textContent=ko?(k===10?'퍼즐 조각을 다 모았어!':`새 퍼즐 조각을 받았어! ${k} / 10`):en?(k===10?'All the pieces!':`Puzzle piece! ${k} / 10`):k===10?'ピースが ぜんぶ そろった！':`パズルの ピースを ゲットした！ ${k} / 10`;
+ $('#pzoP').innerHTML=pzHTML(pic,k,k-1);$('#pzo').hidden=false;chime();if(k===10){fanfare();setTimeout(()=>ko?koSay('퍼즐 조각을 다 모았어!'):say(en?'e:pall':'p:go'),1200)}else setTimeout(()=>ko?koSay('새 퍼즐 조각을 받았어!'):say(en?'e:piece':`ピースを ゲット！ ${k}こめ`),400)}
 
 // おんなのこの こえ: 日本語の女性ボイスを えらんで、ピッチを高めに
 let VO;const pickV=()=>{const vs=speechSynthesis.getVoices().filter(v=>/^ja/i.test(v.lang));
@@ -1637,7 +1644,7 @@ $('#hform').addEventListener('submit',e=>{e.preventDefault();const n=$('#nm').va
  if(ms.length&&ms.every(m=>m==='_'||VOX['m:'+m]))sayParts([...ms.map(m=>m==='_'?m:'m:'+m),sk]);else say('わたしと いっしょに もじを たのしく れんしゅう しよう！')});
 $('#hgo').addEventListener('click',()=>view('home'));
 $('#hfix').addEventListener('click',()=>{$('#hform').hidden=false;$('#hnext').hidden=true;$('#bub').textContent='おなまえを おしえてね'});
-$('#pzoB').addEventListener('click',e=>{$('#pzo').hidden=true;stopVS();say(isEn()?'e:yay':'やったね！');const d=e.target.dataset;if(d.pz){delete d.pz;renderPuzzle();view('puzzle')}else if(popQ.length)setTimeout(popQ.shift(),300)});
+$('#pzoB').addEventListener('click',e=>{$('#pzo').hidden=true;stopVS();isKo()?koSay('잘했어!'):say(isEn()?'e:yay':'やったね！');const d=e.target.dataset;if(d.pz){delete d.pz;renderPuzzle();view('puzzle')}else if(popQ.length)setTimeout(popQ.shift(),300)});
 $('#erase').addEventListener('click',()=>{if(done)return;stopDemo();strokes=[];k=KM?kmNext(-1):0;paint()});
 $('#demo').addEventListener('click',()=>{if(KM){kmHint=true;demo(k,k+1)}else demo(0,ref.length)});
 $('#next').addEventListener('click',()=>{if(qi+1<queue.length){qi++;show()}else if(cal)calDone();else if(stgI>=0)stgEnd();else if($('#prog').dataset.l)gameEnd(()=>{renderGrid();view('home')});else{say('おしまい。よく がんばったね');learned();renderGrid();view('home')}});
@@ -1935,7 +1942,7 @@ function gameEnd(back,up,free){fanfare();learned();const pg=gameClear(free);cons
   $('#bigS').innerHTML='<use href="#crown" fill="#ffc23d" stroke="#ffc23d"/>';$('#yayT').textContent=en?(up?'Level up!':'You did it!'):(up?'レベル アップ！':'ぜんぶ できた！');$('#yay').hidden=false;
  setTimeout(()=>{$('#yay').hidden=true;back();if(pg)pop(showPiece)},4200)}
 // おさいふ
-$('#wlt').addEventListener('click',()=>{$('#woN').innerHTML=CI+got.coin+' まい';$('#woP').innerHTML=CI.repeat(Math.min(got.coin,200));$('#wo').hidden=false;chime();say('w:hi')});
+$('#wlt').addEventListener('click',()=>{const ko=isKo();$('#wo h3').textContent=ko?'지갑':'おさいふ';$('#woB').textContent=ko?'닫기':'とじる';$('#woN').innerHTML=CI+got.coin+(ko?'개':' まい');$('#woP').innerHTML=CI.repeat(Math.min(got.coin,200));$('#wo').hidden=false;chime();ko?koSay('내 지갑이야!'):say('w:hi')});
 $('#woB').addEventListener('click',()=>$('#wo').hidden=true);
 // パズル ボーナス: ピースを ゆびで うごかして はめる
 let pgd=null,pgLeft=0;
@@ -2396,7 +2403,7 @@ $('#pzBack')?.addEventListener('click',()=>{renderGrid();view('home')});
 {const hold=el=>{let t;el.classList.add('pzHold');const off=()=>{clearTimeout(t);el.classList.remove('hold')},on=e=>{e.preventDefault();off();el.classList.add('hold');t=setTimeout(()=>{off();chime();pzParent()},3000)};
  el.addEventListener('touchstart',on,{passive:false});el.addEventListener('touchend',off);el.addEventListener('touchcancel',off);el.onpointerdown=e=>{if(e.pointerType!=='touch')on(e)};el.onpointerup=e=>{if(e.pointerType!=='touch')off()}};
  const c=$('#pzCorner');if(c){hold(c);const h=c.parentNode.querySelector('.ptitle');if(h)hold(h)}}
-const APP_VER='2026.12.22-2';// こうしん する たび に かえる（おや よう せってい に でる）
+const APP_VER='2026.12.22-3';// こうしん する たび に かえる（おや よう せってい に でる）
 function pzParent(){const cats=Object.keys(PZ.price),st=(k,v)=>`<span class="pzSt"><button data-a="${k}" data-d="-1">−</button><b>${v}</b><button data-a="${k}" data-d="1">＋</button></span>`;
  pzModal(`<h3>おや よう せってい</h3><div class="pzPar">
  <p>プリンセス <button data-a="all">ぜんいん よぶ</button><button data-a="none">さいしょに もどす</button></p>
@@ -3649,9 +3656,13 @@ function kTts(t,ob,my){return new Promise(res=>{let to=0,end=0;const fin=()=>{if
  try{const s=speechSynthesis;s.cancel();if(!KV)kvPick();if(kvL&&!KV)return void setTimeout(fin,350);
   const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=.85;if(KV)u.voice=KV;u.onstart=()=>{kHeard=true};u.onend=u.onerror=fin;if(ob)u.onboundary=e=>my===ksT&&ob(e.charIndex);
   s.speak(u);to=setTimeout(fin,1200+t.length*320)}catch(e){fin()}})}
+window.koSay=t=>kSay(t);// ブロック の そと（ピース・おさいふ・タイマー）から
 const kStop=()=>{ksT++;vt++;try{speechSynthesis.cancel()}catch(e){}try{vsrc&&vsrc.stop()}catch(e){}};
 // ---- え・たんご
-const pic=x=>x.p==='c'?`<i class="hgcol" style="--k:${KC[x.w]}"></i>`:`<i class="hgemo">${x.p}</i>`;
+// 바다＝うみ べ（まる）、파도＝くるん と した なみ
+const SEA='<svg class="hgsvg" viewBox="0 0 120 120" aria-hidden="true"><defs><clipPath id="hgsc"><circle cx="60" cy="60" r="56"/></clipPath></defs><g clip-path="url(#hgsc)"><path fill="#d5f3fb" d="M0 0h120v120H0z"/><circle cx="84" cy="32" r="13" fill="#ffd76a"/><path fill="#6fd0e6" d="M0 52h120v68H0z"/><path fill="#46b6d8" d="M0 68q10-8 20 0t20 0 20 0 20 0 20 0 20 0v52H0z"/><path fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" d="M12 82q8-6 16 0t16 0M64 80q8-6 16 0t16 0M34 62q6-5 12 0t12 0"/><path fill="#fff" d="M0 97q12-9 24 0t24 0 24 0 24 0 24 0v23H0z"/><path fill="#ffe3b0" d="M0 103q12-9 24 0t24 0 24 0 24 0 24 0v17H0z"/></g></svg>';
+const WAV='<svg class="hgsvg" viewBox="0 0 120 120" aria-hidden="true"><path fill="#4dbbe0" d="M4 104C8 58 34 20 70 20c26 0 42 18 42 36 0 14-10 23-22 23-10 0-17-7-17-15 0-7 5-12 11-12-22-6-38 12-30 32 6 14 26 20 62 20z"/><path fill="none" stroke="#a9e4f5" stroke-width="5" stroke-linecap="round" d="M20 92c4-28 18-48 36-54M36 94c0-16 5-28 13-35"/><g fill="#fff" stroke="#cdeef8" stroke-width="2"><circle cx="62" cy="20" r="8"/><circle cx="76" cy="18" r="9"/><circle cx="91" cy="23" r="9"/><circle cx="104" cy="33" r="9"/><circle cx="111" cy="47" r="8"/><circle cx="109" cy="61" r="7"/><circle cx="101" cy="72" r="7"/></g><path fill="#7fd3ea" d="M2 100q10-9 20 0t20 0 20 0 20 0 20 0 16-2v12q0 4-4 4H8q-6 0-6-6z"/></svg>';
+const pic=x=>x.id==='bada'?SEA:x.id==='pado'?WAV:x.p==='c'?`<i class="hgcol" style="--k:${KC[x.w]}"></i>`:`<i class="hgemo">${x.p}</i>`;
 const wd=x=>`<b class="hgwd">${x.s.map(s=>`<span>${s}</span>`).join('')}</b>`;
 const V=$('#koV'),S={tok:0,wait:null};let kPr=0;const PR=['잘했어!','멋져!','대단해!'];
 const kPz=()=>{try{return pzCard(pzCur())}catch(e){return KSB}};// えらんでいる／よんだ プリンセス だけ
@@ -3686,7 +3697,11 @@ const KG={listen:{n:'듣고 골라요',e:'👂',c:'#ff8fc2',c2:'#d9649a',st:ST},
  sound:{n:'소리 놀이',e:'🔔',c:'#ff9a76',c2:'#e0704a',st:SNS},magic:{n:'글자 마법',e:'🪄',c:'#6fc3ff',c2:'#3d9ae0',st:MS}};
 const FREE=['listen','card','same','piece','dress','sound','magic'],ADV2=['card','same','piece','dress','sound','magic'];
 // 소리 놀이 は 듣고 골라요 ステージ5、글자 마법 は 조각 맞추기 ステージ4 を クリア したら（それまで は じゆうあそび・ぼうけん に ださない）
-const gOpen=g=>g==='sound'?(KD().g.listen||0)>=5:g==='magic'?(KD().g.piece||0)>=4:true;
+const LK={sound:['listen',5,'듣고 골라요 5단계까지 해 봐!','듣고 골라요 오 단계까지 해 봐!'],magic:['piece',4,'조각 맞추기 4단계까지 해 봐!','조각 맞추기 사 단계까지 해 봐!']};// [さき に やる ゲーム, ステージ, もじ, よみ]
+const gOpen=g=>!LK[g]||(KD().g[LK[g][0]]||0)>=LK[g][1]||KD().g[g]>0;
+// かいほう まえ: かぎ＋じょうけん＋さき に やる ゲーム の アイコン と ほし。タップ → じょうけん が おおきく なって よむ、その ゲーム の カード が ひかる
+const lkCard=g=>{const[k,n,t]=LK[g],c=Math.min(n,KD().g[k]||0);return`<button class="gc hggc hglk" data-k="${g}" style="--c:${KG[g].c};--c2:${KG[g].c2}"><span class="pic"><i class="hgbig">${KG[g].e}</i><em class="hgkey">🔒</em></span><b>${KG[g].n}</b><span class="hgcn"><i>${KG[k].e}</i>${'<u class="on">★</u>'.repeat(c)}${'<u>★</u>'.repeat(n-c)}</span><span class="hgct">${t}</span></button>`};
+function lkTap(b){const g=b.dataset.k,T=V.querySelector(`.hggc[data-k="${LK[g][0]}"]`);for(const e of[b,T]){e.classList.remove('hgtp');void e.offsetWidth;e.classList.add('hgtp');setTimeout(()=>e.classList.remove('hgtp'),3000)}kSay(LK[g][3])}
 // おと・おんせつ の もんだい: ちがう もの 4つ。pre='s:'／'m:' を つけて weak・miss に ほぞん
 function pickK(keys,pre,st,r=Math.random,mixW){const wk=KD().weak;let a=mix(keys,r);if(st.weak||mixW){const w=mix(Object.keys(wk).filter(k=>k.startsWith(pre)).map(k=>k.slice(2)),r).slice(0,st.weak?4:2);/* よわい おと は ほか の ステージ で まちがえた もの も */a=[...w,...a.filter(k=>!w.includes(k))]}return mix(a.slice(0,4),r).map(k=>pre+k)}
 const pool=st=>KW.filter(x=>(!st.t||st.t.includes(x.t))&&(!st.ids||st.ids.includes(x.id))&&(!st.len||x.s.length===st.len)&&(!st.multi||x.s.length>1));
@@ -3705,17 +3720,17 @@ function koHome(){S.tok++;S.wait=null;S.adv=0;kStop();view('ko');back(()=>{rende
  V.innerHTML=`<h2 class="ptitle">한글로 놀자</h2><div class="games hgmenu">${card('adv','🗺️','오늘의 모험','#ffb347','#e08a1e',dn?'<em class="hgok">⭐</em>':'')+card('free','🧸','자유놀이','#a98bff','#7f62d6')+card('lib','📚','도서관','#22bfcc','#139aa5')}</div>`;
  V.querySelectorAll('.hggc').forEach(b=>b.onclick=()=>{const k=b.dataset.k;openSay(b.querySelector('b').textContent,{adv:koAdv,free:koFree,lib:koLib}[k])})}
 function koFree(){S.tok++;back(koHome);prog('');
- V.innerHTML=`<h2 class="ptitle">자유놀이</h2><div class="games hgmenu hgfree">${FREE.filter(gOpen).map(g=>card(g,KG[g].e,KG[g].n,KG[g].c,KG[g].c2)).join('')}</div>`;
- V.querySelectorAll('.hggc').forEach(b=>b.onclick=()=>openSay(KG[b.dataset.k].n,()=>koMap(b.dataset.k)))}
+ V.innerHTML=`<h2 class="ptitle">자유놀이</h2><div class="games hgmenu hgfree">${FREE.map(g=>gOpen(g)?card(g,KG[g].e,KG[g].n,KG[g].c,KG[g].c2):lkCard(g)).join('')}</div>`;
+ V.querySelectorAll('.hggc').forEach(b=>b.onclick=()=>gOpen(b.dataset.k)?openSay(KG[b.dataset.k].n,()=>koMap(b.dataset.k)):kOpen||lkTap(b))}
 function koMap(g){S.tok++;S.adv=0;back(koFree);prog('');const c=KD().g[g]||0;
  V.innerHTML=`<h2 class="ptitle">${KG[g].e} ${KG[g].n}</h2>${g==='dress'?dPick():''}<div class="hgst">${KG[g].st.map((_,i)=>`<button data-i="${i}" class="${i<c?'done':i===c?'open':'lock'}" ${i>c?'disabled':''} style="--c:${KG[g].c};--c2:${KG[g].c2}"><b>${i+1}</b><i>${i<c?'⭐':i>c?'🔒':''}</i></button>`).join('')}</div>`;
  V.querySelectorAll('.hgst button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;play(g,i,qGen(g,i),()=>stageDone(g,i))})}
 // 1もん: g=listen（きいて え を えらぶ）／card（え を みて たんご を えらぶ）
-function play(g,si,ids,done){S.g=g;S.si=si;S.st=KG[g].st[si];S.q=ids.map(id=>id&&typeof id==='object'?{...id}:{id,re:0});S.i=0;S.won=0;S.done=done;S.lp=-1;show()}
+function play(g,si,ids,done){S.g=g;S.si=si;S.st=KG[g].st[si];S.q=ids.map(id=>id&&typeof id==='object'?{...id}:{id});S.i=0;S.won=0;S.done=done;S.lp=-1;if(g==='dress')S.dw=S.adv?null:S.dwF;show()}// ぼうけん の きせかえ は なにも きて いない すがた から（じゆうあそび の すがた S.dwF は そのまま のこす）
 const ask=()=>{const q=S.q&&S.q[S.i];if(!q)return;if(S.g==='dress')return dAsk();if(S.g==='magic')return kSay(q.id.slice(2)+' 글자를 만들어 봐!');
 if(S.g==='sound'){const m=KX[SND[q.id.slice(2)][0]];return kSay(m.w+(jong(m.w)?'과':'와')+' 처음 소리가 같은 그림을 찾아봐!')}const x=KX[q.id];
 return kSay({listen:obj(x.w)+' 골라 봐!',card:'이건 뭐야? 알맞은 글자를 골라 봐!',same:'똑같은 글자를 찾아봐!',piece:obj(x.w)+' 만들어 봐!'}[S.g])};
-function show(){const t=++S.tok,q=S.q[S.i];q.m=0;S.lock=0;S.wait=null;
+function show(){const t=++S.tok,q=S.q[S.i];q.m=q.h=0;S.lock=0;S.wait=null;
  prog((S.adv?advBar():'')+`<span class="hgdots">${S.q.map((_,i)=>`<i class="${i<S.i?'on':i===S.i?'now':''}"></i>`).join('')}</span>`);
  if(S.g==='dress')return kDress(q);if(S.g==='magic')return kMagic(q);if(S.g==='sound')return kSound(q);const x=KX[q.id];if(S.g==='piece')return kPiece(q,x);const o=opts(x),n=o.length,sw=y=>S.st.f?`<b class="hgwd"><span>${y.f}</span></b>`:wd(y);
   V.innerHTML=(S.g==='same'?`<p class="hgbub">똑같은 글자를 찾아봐!</p><div class="hgq"><div class="hgw hgsm" style="--n:${n}"><div class="hgop">${sw(x)}</div></div><button class="hgre" id="kRe" aria-label="다시 듣기">🔊</button></div><div class="hgch hgw" style="--n:${n}">${o.map(y=>`<div class="hgop" role="button" data-id="${y.id}">${sw(y)}</div>`).join('')}</div>`
@@ -3726,22 +3741,20 @@ function show(){const t=++S.tok,q=S.q[S.i];q.m=0;S.lock=0;S.wait=null;
  auto(ask)}
 function shake(b){b.classList.remove('no');void b.offsetWidth;b.classList.add('no')}
 // まちがい: ゆれる だけ（ブザー・×・げんてん なし）。2かい → こたえ の カード が ひかりつづける ヒント、こども が じぶん で タップ して すすむ（じどう で せいかい に しない）
-// 1もん は いつも 4もん。はじめて の まちがい は 2もん あけた ところ が まだ あれば その もんだい と いれかえて もういちど、なければ weak（あと の ステージ・ぼうけん で でる）
-// もういちど の もんだい で まちがえたら すぐ ヒント ＋ weak
+// おなじ ステージ の なか で もういちど は ださない（2026-12-22）。まちがえた もの は weak に いれて、あと の ステージ・ぼうけん で でる
 function pick(b){if(S.lock)return;const q=S.q[S.i],K=KD(),ok=V.querySelector(`.hgop[data-id="${qx(q).id}"]`);S.wait=null;
   if(b===ok){S.lock=1;return right(ok)}
   shake(b);if(miss(q))ok.classList.add('hint')}
 // まちがい を きろく。true＝ヒント を だす とき
-function miss(q){const K=KD();q.m++;K.miss[q.id]=(K.miss[q.id]||0)+1;if(q.m===1&&(q.re||!requeue(q.id)))K.weak[q.id]=(K.weak[q.id]||0)+1;save();return q.m>=2||q.re}
-function requeue(id){const at=S.i+3;if(at>=S.q.length)return false;S.q[at]={id,re:1};return true}
+function miss(q){const K=KD();q.m++;K.miss[q.id]=(K.miss[q.id]||0)+1;if(q.m===1)K.weak[q.id]=(K.weak[q.id]||0)+1;save();return q.m>=2}
 // せいかい: え と たんご を いっしょ に、おんせつ を ひだり から ひからせて よむ → ほめる → つぎ
 async function reveal(el,x,t){const sp=[...el.querySelectorAll('.hgwd span')];
  if(sp.length>1)for(let i=0;i<sp.length;i++){sp.forEach((s,j)=>s.classList.toggle('on',j===i));await Promise.all([kSay(x.s[i]),W(480)]);if(t!==S.tok)return;await W(120)}
  sp.forEach(s=>s.classList.add('on'));await Promise.all([kSay(x.w+'!'),W(800)]);if(t!==S.tok)return;await W(250);sp.forEach(s=>s.classList.remove('on'))}
 async function right(b,x0){const t=S.tok,q=S.q[S.i],x=x0||qx(q),K=KD();chime();b.classList.remove('hint');b.classList.add('ok');
  if(!q.m&&K.weak[q.id]){if(--K.weak[q.id]<=0)delete K.weak[q.id];save()}
- const A=$('#kAns');A.innerHTML=`<div class="hgcard pop">${x.p?pic(x):''}${wd(x)}<p class="hgpr"></p></div>`;A.hidden=false;
- await W(450);if(t!==S.tok)return;await reveal(A,x,t);if(t!==S.tok)return;
+ const A=$('#kAns');A.innerHTML=`<div class="hgcard pop">${x.p?pic(x):''}${wd(x)}<p class="hgpr"></p></div>`;A.hidden=false;const t0=Date.now();
+ await W(450);if(t!==S.tok)return;await reveal(A,x,t);if(t!==S.tok)return;await W(Math.max(0,(S.g==='magic'?2400:1800)-(Date.now()-t0)));if(t!==S.tok)return;// よみ が はやく おわって も え と もじ を みられる
  const p=PR[kPr++%PR.length];A.querySelector('.hgpr').textContent=p;await Promise.all([kSay(p),W(700)]);if(t!==S.tok)return;await W(450);if(t!==S.tok)return;
  if(++S.i<S.q.length)return show();S.done()}
 // ---- 조각 맞추기: おんせつ ブロック を ならべて たんご に する。ドラッグ でも「ブロック → おきば」の タップ でも おける
@@ -3793,14 +3806,16 @@ V.addEventListener('click',e=>{const b=e.target.closest('[data-kdu]');if(!b)retu
 function dReqs(st,r){const all=dItems(),pk=a=>a[r()*a.length|0],seen=new Set(),out=[],nc=new Set(all.map(x=>x.cat)).size;
  for(let i=0;i<st.c&&all.length;i++){let m=st.m==='mix'?pk(['i','d','ci']):st.m==='pair'?(i%2?'i':pk(['d','ci'])):st.m;if(m==='i'&&nc<2)m='ci';if(m==='d'&&!all.some(x=>x.cat==='dress'))m='ci';
   const prev=st.m==='pair'&&i%2?out[i-1].cat:null,key=x=>m==='i'?'i'+x.cat:x.cat+x.c,f=x=>(m!=='d'||x.cat==='dress')&&x.cat!==prev;
-  let c=all.filter(x=>f(x)&&!seen.has(key(x)));if(!c.length)c=all.filter(f);if(!c.length)c=all;
+  let c=all.filter(x=>f(x)&&!seen.has(key(x)));if(!c.length&&m==='i'){m='ci';c=all.filter(x=>f(x)&&!seen.has(key(x)))}if(!c.length)c=all.filter(x=>!seen.has(key(x)));if(!c.length)c=all.filter(f);if(!c.length)c=all;
   const x=m==='i'?pk(c.filter(y=>y.cat===pk([...new Set(c.map(y=>y.cat))]))):pk(c);seen.add(key(x));out.push({cat:x.cat,c:m==='i'?null:x.c})}
  return out}
 async function dAsk(){const q=S.q[S.i],t=S.tok;if(S.st.m==='pair'&&!(S.i%2)&&S.q[S.i+1]){await kSay(dTx(q));if(t!==S.tok)return;await W(350);if(t===S.tok)return kSay(dTx(S.q[S.i+1]))}return kSay(dTx(q))}
 function kDress(q){const all=dItems(),st=S.st,me=x=>x.cat===q.cat&&(!q.c||x.c===q.c),id=PZM||'mermaid';$('#duV').innerHTML='';
- if(!S.dw||S.dw.id!==id)S.dw={id,o:DUK.o0(),wear:{}};DUK.o(S.dw.o);
+ if(!S.dw||S.dw.id!==id)S.dw={id,o:DUK.o0(),wear:{}};if(!S.adv)S.dwF=S.dw;
+  if(S.dw.wear[q.cat]!=null){const d=DUK.o0()[q.cat];if(d===undefined)delete S.dw.o[q.cat];else S.dw.o[q.cat]=d;delete S.dw.wear[q.cat]}// たのむ もの は ぬいで から
+  DUK.o(S.dw.o);
  let ok=all.filter(me);if(!ok.length){if(++S.i<S.q.length)return show();return S.done()}// その こ に ない おねがい（ぼうけん の よてい）は とばす
- const nw=ok.filter(x=>S.dw.wear[x.cat]!==x.c);ok=mix(nw.length?nw:ok)[0];
+ ok=mix(ok)[0];
  const out=[ok],add=x=>{if(x&&out.length<st.n&&!out.some(y=>y.cat===x.cat&&y.c===x.c))out.push(x)};
  if(!q.c)for(const c of mix([...new Set(all.map(x=>x.cat))].filter(c=>c!==q.cat)))add(mix(all.filter(x=>x.cat===c))[0]);// アイテム だけ: ほか の アイテム
  else{const same=mix(all.filter(x=>x.cat===q.cat&&x.c!==q.c));if(st.sim)add(same.find(x=>pzSim(x.c,q.c)));// にた いろ
@@ -3826,8 +3841,10 @@ function koEnd(next,pay){const t=S.tok;fanfare();let pg=false,n=0;if(pay){learne
   let gone=0;const go=()=>{if(gone)return;gone=1;A.remove();if(t===S.tok)next();if(pg)pop(showPiece)};A.onclick=go;setTimeout(go,2600)}
 function stageDone(g,i){if(S.won)return;S.won=1;const K=KD();if(i>=(K.g[g]||0))K.g[g]=i+1;save();koEnd(()=>koMap(g),true)}
 // ---- えほん「리아와 분홍 토끼」: 1ページ 1ぶん。え は うみ の はいけい ＋ えもじ・プリンセス・ネックレス（pz/common）
-const BKT='리아와 분홍 토끼',BK=[['리아가 바다에 왔어요.','R 🌊'],['분홍 토끼가 있어요.','🐇'],['토끼가 사과를 먹어요.','🐇 🍎'],['리아와 토끼가 물고기를 봐요.','R 🐇 🐟'],['예쁜 목걸이를 골라요.','P N'],['리아와 토끼는 친구예요.','R 💖 🐇']];
-const scene=s=>`<div class="hgscene">${s.split(' ').map(e=>e==='P'?`<img src="${kPz()}" alt="">`:e==='N'?'<img class="hgneck" src="pz/common/necklace-pink.webp" alt="">':e==='R'?'<img src="ko/ria.webp" alt="">':`<i class="${e==='🐇'?'hgpink':''}">${e}</i>`).join('')}</div>`;
+const BKT='리아와 분홍 토끼',BK=[['리아가 바다에 왔어요.','S R'],['분홍 토끼가 있어요.','🐇'],['토끼가 사과를 먹어요.','🐇 🍎'],['리아와 토끼가 물고기를 봐요.','R 🐇 🐟'],['예쁜 목걸이를 골라요.','P N'],['리아와 토끼는 친구예요.','R 💖 🐇']];
+// 1ページめ: がめん いっぱい の うみ べ（リア は すなはま に たつ）
+const BSEA='<svg class="hgsea" viewBox="0 0 760 340" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path fill="#d9f5fc" d="M0 0h760v340H0z"/><circle cx="640" cy="66" r="36" fill="#ffd76a"/><g fill="#fff"><ellipse cx="150" cy="62" rx="54" ry="17"/><ellipse cx="180" cy="48" rx="32" ry="17"/><ellipse cx="520" cy="44" rx="40" ry="12"/></g><path fill="#7ed6ea" d="M0 118h760v222H0z"/><path fill="#58c3e0" d="M0 150q32-16 63 0t64 0 63 0 63 0 64 0 63 0 63 0 64 0 63 0 63 0 64 0 63 0v190H0z"/><path fill="#3fb0d6" d="M0 192q48-22 95 0t95 0 95 0 95 0 95 0 95 0 95 0 95 0v148H0z"/><g fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".85"><path d="M60 172q14-10 28 0t28 0M560 168q14-10 28 0t28 0M610 212q16-11 32 0t32 0M90 214q16-11 32 0t32 0M210 140q11-8 22 0t22 0M480 140q11-8 22 0t22 0"/></g><path fill="#fff" d="M0 248q48-24 95 0t95 0 95 0 95 0 95 0 95 0 95 0 95 0v92H0z"/><path fill="#ffe6b8" d="M0 262q48-24 95 0t95 0 95 0 95 0 95 0 95 0 95 0 95 0v78H0z"/></svg>';
+const scene=s=>`<div class="hgscene">${s.split(' ').map(e=>e==='P'?`<img src="${kPz()}" alt="">`:e==='N'?'<img class="hgneck" src="pz/common/necklace-pink.webp" alt="">':e==='R'?'<img src="ko/ria.webp" alt="">':e==='S'?BSEA:`<i class="${e==='🐇'?'hgpink':''}">${e}</i>`).join('')}</div>`;
 // よみあげ に あわせて たんご を ひからせる。onboundary が くれば それ、こなければ もじ の ながさ で わりふり（ponytail: だいたい あう。ぴったり は ことば ごと の こえ が いる）
 async function readPage(j,t){const s=BK[j][0],sp=[...V.querySelectorAll('.hgbs span')],ws=s.split(' '),st=[];let a=0,bd=0;ws.forEach(w=>{st.push(a);a+=w.length+1});
  const on=m=>sp.forEach((e,i)=>e.classList.toggle('on',i===m));
@@ -3908,14 +3925,14 @@ function tmDraw(){const T=$('#tmT');if(!T)return;const d=tmDay(),L=(d.lim+d.ex)*
  $('#tmW').classList.toggle('end',left<=0);T.textContent=left<=0?'きょうは おしまい':`あと ${Math.ceil(left/60)} ぷん`;
  $('#tmF').style.width=(left<=0?0:Math.max(3,100*left/L))+'%';
  $('#tmS').textContent=`きょう ${Math.floor(d.s/60)}ぷん / せってい ${d.lim}ぷん${d.ex?` ＋ ${d.ex}ぷん`:''}${d.t?'（テスト）':''}`}
-function tmMsg(txt,vk){const m=$('#tmMs');$('#tmMP').src=tmPic();$('#tmMT').textContent=txt;m.hidden=false;m.classList.remove('in');void m.offsetWidth;m.classList.add('in');
- clearTimeout(TMH);TMH=setTimeout(()=>m.hidden=true,4500);if(vk)setTimeout(()=>{try{say(vk)}catch(e){}},300)}
-function tmEnd(){const d=tmDay();d.end=1;save();try{renderGrid()}catch(e){}$('#tmMs').hidden=true;$('#tmEP').src=tmPic();
+function tmMsg(txt,vk){const ko=isKo()&&vk==='tm:w'&&'조금만 더 하면 끝이야!';if(ko)txt=ko;const m=$('#tmMs');$('#tmMP').src=tmPic();$('#tmMT').textContent=txt;m.hidden=false;m.classList.remove('in');void m.offsetWidth;m.classList.add('in');
+ clearTimeout(TMH);TMH=setTimeout(()=>m.hidden=true,4500);if(vk)setTimeout(()=>{try{ko?isKo()&&koSay(ko):say(vk)}catch(e){}},300)}
+function tmEnd(ko){const d=tmDay();$('#tmEnd h2').innerHTML=ko?'오늘은 여기까지!<br>정말 잘했어!':'きょうは おしまい！<br>よく がんばったね';$('#tmEB').textContent=ko?'🏠 홈으로':'🏠 ホームへ';d.end=1;save();try{renderGrid()}catch(e){}$('#tmMs').hidden=true;$('#tmEP').src=tmPic();
  const o=$('#tmEnd'),f=$('#tmEF');f.innerHTML='';for(let i=0;i<26;i++){const s=document.createElement('i');s.textContent=['⭐','✨','🌟','💖','🫧'][i%5];s.style.left=Math.random()*100+'%';s.style.animationDelay=Math.random()*1.6+'s';s.style.fontSize=22+Math.random()*22+'px';f.append(s)}
- o.hidden=false;try{chime()}catch(e){}setTimeout(()=>{try{say('tm:end')}catch(e){}},600)}
+ o.hidden=false;try{chime()}catch(e){}setTimeout(()=>{try{ko?koSay('오늘은 여기까지! 정말 잘했어!'):say('tm:end')}catch(e){}},600)}
 function tmExt(){const d=tmDay();d.ex+=5;d.end=0;save();tmDraw()}
 // view() の さいしょ で よぶ。じかん ぎれ で がくしゅう がめん から でる／はいる ときは ホーム へ
-function tmGo(v){const f=TMV;if(tmDue()&&(tmLearn(f)||tmLearn(v))){v='home';setTimeout(()=>tmLearn(f)?tmEnd():tmMsg('きょうは おしまい。また あしたね','tm:lock'),0)}
+function tmGo(v){const f=TMV;if(tmDue()&&(tmLearn(f)||tmLearn(v))){v='home';setTimeout(()=>tmLearn(f)?tmEnd(f==='ko'):tmMsg('きょうは おしまい。また あしたね','tm:lock'),0)}
  TMV=v;if(tmLearn(f)!==tmLearn(v)){TMT=Date.now();save()}setTimeout(tmDraw,0);return v}
 // W&L の なか で よぶ（map＝どうが が おわった／ステージ が おわった、play＝つぎ の どうが）
 function tmGate(){if(!tmDue())return false;view('home');return true}
