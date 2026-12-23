@@ -3216,7 +3216,7 @@ $('#pzBack')?.addEventListener('click',()=>{renderGrid();view('home')});
 {const hold=el=>{let t;el.classList.add('pzHold');const off=()=>{clearTimeout(t);el.classList.remove('hold')},on=e=>{e.preventDefault();off();el.classList.add('hold');t=setTimeout(()=>{off();chime();pzParent()},3000)};
  el.addEventListener('touchstart',on,{passive:false});el.addEventListener('touchend',off);el.addEventListener('touchcancel',off);el.onpointerdown=e=>{if(e.pointerType!=='touch')on(e)};el.onpointerup=e=>{if(e.pointerType!=='touch')off()}};
  const c=$('#pzCorner');if(c){hold(c);const h=c.parentNode.querySelector('.ptitle');if(h)hold(h)}}
-const APP_VER='2026.12.23-21';// こうしん する たび に かえる（おや よう せってい に でる）
+const APP_VER='2026.12.23-22';// こうしん する たび に かえる（おや よう せってい に でる）
 function pzParent(){const cats=Object.keys(PZ.price),st=(k,v)=>`<span class="pzSt"><button data-a="${k}" data-d="-1">−</button><b>${v}</b><button data-a="${k}" data-d="1">＋</button></span>`;
  pzModal(`<h3>おや よう せってい</h3><div class="pzPar">
  <p>プリンセス <button data-a="all">ぜんいん よぶ</button><button data-a="none">さいしょに もどす</button></p>
@@ -5652,17 +5652,29 @@ function cmMake(c,m){const mix=c.mix||c.ch;let L=[],B=mix?cmMix(m,c.ch):c.q;cons
 const cmBowl=q=>cmHi(q)-cmLo(q)+2;
 // ことば: [ひょうじ,よむ ことば]
 const cmAskT=q=>({more:['どっちが <b>おおい</b>？','どっちが おおい？'],less:['<b>すくない</b>のは どっち？','すくないのは どっち？'],add:['おなじ かずに しよう<small>すくない ほうに たしてね</small>','おなじ かずに しよう。すくない ほうに たしてね'],take:['おなじ かずに しよう<small>おおい ほうから とってね</small>','おなじ かずに しよう。おおい ほうから とってね'],dif:['あと いくつ <b>おおい</b>？','あと いくつ おおい？']})[q.t];
-const cmOkT=q=>{const n=cmRes(q),b=n=>`<b>${n}</b>こ`,d=cmHi(q)-cmLo(q);return cmMk(q)?[`${b(d)} ${q.t==='add'?'たして':'とって'}、おなじ ${b(n)}だね！`,`${oyK(d)} ${q.t==='add'?'たして':'とって'}、おなじ ${oyK(n)}だね！`]:
- q.t==='dif'?[`${b(d)} おおいね！`,`${oyK(d)} おおいね！`]:q.a===q.b?[`どっちも ${b(n)}！ おなじだね！`,`どっちも ${oyK(n)}！ おなじだね！`]:[`こっちが ${b(n)}！ ${q.t==='less'?'すくない':'おおい'}ね！`,`こっちが ${oyK(n)}！ ${q.t==='less'?'すくない':'おおい'}ね！`]};
+// しめ（2026-12-23 指示書「正解セリフ修正」）: 「○こ おおい」の ○ は かならず 差。ごうけい は「（なまえ）は ○こ！（あいて）より おおいね！」。すうじ カード は なまえ が ない ので すうじ で いう
+// nm=[ひだり,みぎ の なまえ]。よむ ことば は もじ か、ぶぶん の ならび（{p:だれ,s:は｜より｜のほうが,r:つづき} か もじ）→ cmParts
+const cmEsc=t=>t.replace(/[&<>"]/g,c=>`&#${c.charCodeAt(0)};`),cmTxt=(L,nm)=>typeof L==='string'?L:L.map(x=>x.r?nm[x.p]+x.s+' '+x.r:x).join(' ');
+function cmWin1(q,nm,b){const p=cmAns(q),o=1-p,v=[q.a,q.b],c=i=>q.n&(i+1),e=(q.t==='less'?'すくない':'おおい')+'ね！',d=cmHi(q)-cmLo(q);
+ if(q.t==='dif')return[`${nm[p]}のほうが ${b(d)} ${e}`,[{p,s:'のほうが',r:oyK(d)+' '+e}]];
+ if(c(p))return[`<b>${v[p]}</b>のほうが ${e}`,[`${oyN(v[p])}の ほうが ${e}`]];
+ return[`${nm[p]}は ${b(v[p])}！<br>${c(o)?`<b>${v[o]}</b>`:nm[o]}より ${e}`,[{p,s:'は',r:oyK(v[p])+'！'},c(o)?`${oyN(v[o])}より ${e}`:{p:o,s:'より',r:e}]]}
+const cmOkT=(q,nm=['',''])=>{const n=cmRes(q),b=n=>`<b>${n}</b>こ`,d=cmHi(q)-cmLo(q);return cmMk(q)?[`${b(d)} ${q.t==='add'?'たして':'とって'}、おなじ ${b(n)}だね！`,`${oyK(d)} ${q.t==='add'?'たして':'とって'}、おなじ ${oyK(n)}だね！`]:
+ q.a===q.b?[`どっちも ${b(n)}！ おなじだね！`,`どっちも ${oyK(n)}！ おなじだね！`]:cmWin1(q,nm.map(cmEsc),b)};
 const CMF={re:'もういちど みてみよう',t:'どっちが おおい？',zero:'なくなったね',full:'おぼんが いっぱいだよ'},cmIs=n=>`こっちは ${oyK(n)}`,cmBoth=n=>`どっちも ${oyK(n)}だね`;
-function cmLines(){const s=new Set(Object.values(CMF));for(let n=1;n<=10;n++)[oyN(n),cmIs(n),cmBoth(n)].forEach(x=>s.add(x));for(const q of Object.values(CMA)){s.add(cmAskT(q)[1]);s.add(cmOkT(q)[1])}return[...s]}
+// N=もと の なまえ ぜんぶ（gen.js が PZ から）。r だけ の こえ は なまえを かえた とき よう
+function cmLines(N){const s=new Set(Object.values(CMF));for(let n=1;n<=10;n++)[oyN(n),cmIs(n),cmBoth(n)].forEach(x=>s.add(x));const Q=CB.flatMap(([,,L,o])=>L.flatMap(q=>(o&&(o.alt||o.rnd)?['more','less']:[q.t]).map(t=>({...q,t}))));for(const q0 of Q){s.add(cmAskT(q0)[1]);for(const q of[q0,cmFlip(q0),cmFlip(q0,q0.n)]){const l=cmOkT(q)[1];if(typeof l==='string')s.add(l);else for(const x of l)if(!x.r)s.add(x);else{s.add(x.r);for(const n of N)s.add(cmTxt([x],[n,n]))}}}return[...s]}
 //CMGENEND
 const{SPK,W,oyCls,oyFly,oyDots,oyHas,oyCur}=OYX,CI2=k=>`cm/compare-${CMI[k]}_v1_20261223.webp`,CBG='cm/compare-background_v1_20261223.webp',Z={tok:0,sq:0},P=$('#cmP');
 const CD=()=>{const t=got.cm&&typeof got.cm==='object'&&!Array.isArray(got.cm)?got.cm:(got.cm={});if(!t.m||typeof t.m!=='object'||Array.isArray(t.m))t.m={};return t};
 // ---- よみこみ・こえ（あたらしい よみあげ で まえ の ならび は とまる）
 let CV=null,CP=null;const cmVoice=()=>CV??=Promise.all(['kz/voice.json','cm/voice.json?v='+APP_VER].map(u=>fetch(u).then(r=>r.json()).then(j=>{for(const k in j)if(!VOX[k])VOX[k]=j[k]}).catch(()=>{CV=null})));
 const cmPics=()=>CP??=Promise.all([CBG,...CMI.map((_,k)=>CI2(k))].map(u=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>{CP=null;r()};i.src=u})));
-async function cmPlay(t){const s=Z.sq;await cmVoice();if(s!==Z.sq)return 0;return(await say(t))||Math.max(1,t.length*.18)}
+async function cmPlay(t){const s=Z.sq;await cmVoice();if(s!==Z.sq)return 0;if(typeof t==='string')return(await say(t))||Math.max(1,t.length*.18);
+ const K=cmParts(t),x=cmTxt(t,Z.who.map(cmNm));return(K.every(k=>k==='_'||VOX[k])?await sayParts(K):say2(x))||Math.max(1,x.length*.18)}
+// もと の なまえ は まるごと の こえ、かえた なまえ は 1おんずつ（pzSayName と おなじ）＋ つづき。よめない もじ（かんじ・えいじ）が あれば ぶん ぜんぶ を say2 で よむ
+const cmParts=L=>L.flatMap((x,i)=>{const id=x.r&&Z.who[x.p],c=id&&got.pzName[id],g=i?['_']:[];if(!c)return[...g,cmTxt([x],Z.who.map(cmNm))];
+ const h=(c.replace(/[^\p{L}\p{N}ー]/gu,'')||c).replace(/[ァ-ヶ]/g,k=>String.fromCharCode(k.charCodeAt(0)-96));return[...g,...morae(h+(x.s==='は'?'わ':x.s)).map(k=>k==='_'?k:'m:'+k),x.r]});
 const cmSay=t=>{Z.sq++;return cmPlay(t)};
 // よんで おわる まで まつ。がめん が かわって いたら false
 const cmSayW=async(t,g=130)=>{const k=Z.tok,d=await cmSay(t);if(k!==Z.tok)return false;await W(d*1000+g);return k===Z.tok};
@@ -5741,7 +5753,7 @@ async function cmHint(q){cmPop();const T=T2(),N=[0,1].map(p=>q.n&(p+1)?p?q.b:q.a
  return true}
 // せいかい → ことば で しめる → 2人 が よろこぶ → じどう で つぎ
 async function cmNext(q){const t=Z.tok;Z.busy=1;cmPop();Z.res.push([cmRes(q),q.k]);if(!q.miss){const o=CD().m[cmKind(q)],k=cmKey(q);if(o&&o[k]){if(--o[k]<1||!o[k])delete o[k];save()}}// いっかい で できたら にがて を 1つ へらす
- const[d,l]=cmOkT(q);cmBub(d);chime();$('#cmD').children[Z.i]?.classList.add('on');T2().forEach((e,p)=>{e.querySelector('.cmct').textContent=q.n&(p+1)?'':cmMk(q)?Z.ord[p].length:p?q.b:q.a});
+ const[d,l]=cmOkT(q,Z.who.map(cmNm));cmBub(d);chime();$('#cmD').children[Z.i]?.classList.add('on');T2().forEach((e,p)=>{e.querySelector('.cmct').textContent=q.n&(p+1)?'':cmMk(q)?Z.ord[p].length:p?q.b:q.a});
  if(q.t==='dif'){Z.ord[+(q.b>q.a)].slice(cmLo(q)).forEach(x=>x.el.classList.add('glow'))}else if(cmMk(q)||q.a===q.b)T2().forEach(e=>e.classList.add('on'));
  cmJoy('joy',10,t);if(!await cmSayW(l,790))return;if(++Z.i<Z.q.length)cmShow();else cmWin()}
 const cmJoy=(c,n,t)=>P.querySelectorAll('.oypr').forEach((e,i)=>setTimeout(()=>{if(t!==Z.tok)return;oyCls(e,c);kzFx(e.getBoundingClientRect(),n,['💖','⭐','✨'],110)},i*180));
