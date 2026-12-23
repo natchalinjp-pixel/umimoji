@@ -2989,7 +2989,7 @@ $('#pzBack')?.addEventListener('click',()=>{renderGrid();view('home')});
 {const hold=el=>{let t;el.classList.add('pzHold');const off=()=>{clearTimeout(t);el.classList.remove('hold')},on=e=>{e.preventDefault();off();el.classList.add('hold');t=setTimeout(()=>{off();chime();pzParent()},3000)};
  el.addEventListener('touchstart',on,{passive:false});el.addEventListener('touchend',off);el.addEventListener('touchcancel',off);el.onpointerdown=e=>{if(e.pointerType!=='touch')on(e)};el.onpointerup=e=>{if(e.pointerType!=='touch')off()}};
  const c=$('#pzCorner');if(c){hold(c);const h=c.parentNode.querySelector('.ptitle');if(h)hold(h)}}
-const APP_VER='2026.12.23-13';// こうしん する たび に かえる（おや よう せってい に でる）
+const APP_VER='2026.12.23-14';// こうしん する たび に かえる（おや よう せってい に でる）
 function pzParent(){const cats=Object.keys(PZ.price),st=(k,v)=>`<span class="pzSt"><button data-a="${k}" data-d="-1">−</button><b>${v}</b><button data-a="${k}" data-d="1">＋</button></span>`;
  pzModal(`<h3>おや よう せってい</h3><div class="pzPar">
  <p>プリンセス <button data-a="all">ぜんいん よぶ</button><button data-a="none">さいしょに もどす</button></p>
@@ -3062,7 +3062,11 @@ async function mvApply(g,me,R){R.innerHTML='<p>ほぞん しています…</p>'
 // ---- きせかえ: プリンセスを えらぶ。すがたは いまの ふく（got.pzO[id]）から くみたてる。かみがた と かみいろ は べつべつ に かわる
 const pzCur=()=>pzHas(got.pzSel)?got.pzSel:'mermaid';
 const pzOut=id=>{const p=pzP(id);return got.pzO[id]??={hc:p.hc0,hs:p.hs0,...(p.orig?{[p.orig]:'original'}:{})}};
-function pzSw(){const s=$('#pzSw');s.hidden=got.pz.length<2;s.innerHTML=got.pz.map(id=>`<button data-sw="${id}" aria-pressed="${id===pzCur()}" aria-label="${pzNm(id)}">${pzFace(id)}</button>`).join('')}
+function pzSw(){const s=$('#pzSw');s.hidden=got.pz.length<2;s.innerHTML=got.pz.map(id=>`<button data-sw="${id}" aria-pressed="${id===pzCur()}" aria-label="${pzNm(id)}">${pzFace(id)}</button>`).join('');got.pz.forEach(pzSwF)}
+// まる アイコン も いま の かみ・ふく（2026-12-23）
+async function pzSwF(id){const e=()=>$(`#pzSw [data-sw="${id}"]`)?.firstElementChild;if(!e())return;if(id==='mermaid'){const o=ksOut();e().src=`du/head/${o.hairStyle}-${o.hairColor}.webp`;return}
+ const o=pzOut(id),k=pzK(id,o),u=await pzDraw(id,o);if(u&&e()&&pzK(id,o)===k)e().style.backgroundImage=`url("${u}")`}
+$('#ksTray').addEventListener('click',()=>setTimeout(()=>pzSwF(pzCur())));
 {const _ks=ksShow;ksShow=function(){pzSw();pzVoice();if(pzCur()==='mermaid'){$('#kise .ptitle').textContent='きせかえ';_ks();merPre().then(merRef);return}pzKs()}}
 let pzKT='hc',pzMsg='';
 const PZKO=['top','pants','shoes','dress','wand','tiara','hat','necklace','bracelet','earrings'];
@@ -5574,7 +5578,7 @@ GS.kn=knGo;
 const knQ=()=>Z.q&&Z.q[Z.i],knBub=t=>{$('#knQ').innerHTML=`${SPK}<span>${t}<small>もういちど きく</small></span>`};
 function knShow(){const q=knQ();++Z.tok;Z.busy=0;Z.wait=0;$('#knD').innerHTML=Z.q.map((_,j)=>`<i class="${j<Z.i?'on':''}"></i>`).join('');$('#knH').innerHTML='';knBub(KNF.ask);
  $('#knB').innerHTML=q.o.map(x=>`<button class="knc" data-v="${x.v}">${[...''+x.v].map((d,i,a)=>`<span data-p="${a.length-1-i}">${d}</span>`).join('')}</button>`).join('');
- const t=Z.tok;setTimeout(()=>{if(t!==Z.tok)return;if(A().state==='running')knAsk(!Z.i);else Z.wait=1},420)}
+ const t=Z.tok;setTimeout(()=>{if(t!==Z.tok||Z.busy)return;if(A().state==='running')knAsk(!Z.i);else Z.wait=1},420)}
 const knAsk=async first=>{const q=knQ();if(q&&(!first||await knSayW(KNF.ask,150)))knSayW(knN(q.n))};
 // 百の はこ・10の はこ・ばら の え（ことば や すうじ の こたえ は かかない）
 const KNX=`<div class="knh"><svg viewBox="0 0 120 112" aria-hidden="true"><rect x="4" y="10" width="112" height="98" rx="14" fill="#fff" stroke="#f08cb8" stroke-width="4"/><rect x="4" y="10" width="112" height="16" rx="8" fill="#ffc1d8" stroke="#f08cb8" stroke-width="3"/>${[...Array(100)].map((_,i)=>`<circle cx="${15+i%10*10}" cy="${33+(i/10|0)*7.6}" r="3.3" fill="${['#ff8fc2','#ffc23d','#5cc9b5','#a98bff','#4ea6e6'][(i/10|0)%5]}"/>`).join('')}</svg></div>`;
