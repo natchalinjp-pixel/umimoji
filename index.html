@@ -152,6 +152,8 @@ box-shadow:0 6px 0 var(--line),0 10px 30px #6a4fb422}
 @keyframes sgp{50%{transform:scale(1.07);box-shadow:0 0 0 6px #fff8}}
 .sgc small{font-weight:900;font-size:14px;line-height:1.2}
 .sgc.lock{opacity:.55}.sgc.lock::after{content:"🔒";position:absolute;right:-6px;bottom:-4px;font-size:44px}
+/* かずと とけいの島 の かぎ は え（2026-12-23） */
+#stg.numg .sgc.lock::after{content:"";right:-10px;bottom:-16px;width:40px;height:45px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 54'%3E%3Cpath d='M14 26V16a10 10 0 0 1 20 0v10' fill='none' stroke='%23fff' stroke-width='11' stroke-linecap='round'/%3E%3Cpath d='M14 26V16a10 10 0 0 1 20 0v10' fill='none' stroke='%238f7ae6' stroke-width='6' stroke-linecap='round'/%3E%3Crect x='5' y='23' width='38' height='28' rx='9' fill='%23ffc93d' stroke='%23fff' stroke-width='3'/%3E%3Ccircle cx='24' cy='34' r='4.5' fill='%237a4a10'/%3E%3Cpath d='M24 35v8' stroke='%237a4a10' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") 50%/contain no-repeat}
 .sgc.new{animation:rev .8s cubic-bezier(.2,1.3,.4,1) both}
 .sgc .o img{width:86%;height:86%;object-fit:contain;filter:drop-shadow(0 2px 2px #0003)}
 .sgc.done .o:has(img)::before{content:none}
@@ -306,7 +308,10 @@ box-shadow:0 6px 0 var(--line),0 10px 30px #6a4fb422}
 .kcd span{font-size:clamp(40px,8vw,70px);line-height:1}.kcd b{font:600 clamp(26px,5vw,42px)/1 "Klee One",serif;color:#43307a}
 .kcd.on{box-shadow:0 0 0 5px var(--gold),0 4px 0 var(--line);animation:pop .4s}
 /* すうじ てんつなぎ（2026-12-21）: てんつなぎ と おなじ きいろい てん・せん */
-#sj{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+#sj{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;max-width:1180px}
+/* プリンセス は ひだり（たて は ばん の した）。てん・せん・え には かさならない */
+#sj .top{padding-right:180px}#sj .gst{grid-template-columns:minmax(0,1fr) min(62vh,560px)}#sj .gbd{width:100%}#sj .gside{gap:0;min-width:0}#sj .oypr{width:100%;height:auto;max-width:660px}
+@media(orientation:portrait){#sj .gst{grid-template-columns:minmax(0,1fr);gap:12px}#sj{padding-bottom:12px}#sj .gbd{order:-1;width:min(100%,47vh)}#sj .oypr{width:min(100%,34vh)}}
 #sjSv{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 #sjSv text{font:600 7.5px "Klee One",serif;fill:#43307a;text-anchor:middle;dominant-baseline:central;pointer-events:none}
 #sjSv .dot circle{fill:#ffe58a;stroke:#f0b400;stroke-width:1}
@@ -654,7 +659,8 @@ input,textarea{-webkit-touch-callout:default;-webkit-user-select:text;user-selec
 .tkclr>div{display:grid;justify-items:center;gap:14px;padding:22px 28px;background:#fff;border-radius:40px;box-shadow:0 10px 0 #0000001a;max-width:94vw;max-height:96dvh;overflow:auto}
 .tkclr .tkci{width:230px;height:auto;margin:-10px auto -4px}
 .tkcr{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
-.tkcr>div{width:clamp(110px,15vw,170px);opacity:0;transform:scale(.3);transition:.45s cubic-bezier(.2,1.6,.4,1)}.tkcr>div.in{opacity:1;transform:none}
+/* ふりかえり は はじめ から ぜんぶ みせる。よんだ もの が ぴょこん（2026-12-23: よみおわる まで かくれて いて、さいご の 1もん が ない ように みえた） */
+.tkcr>div{width:clamp(110px,15vw,170px)}.tkcr>div.in{animation:kzBump .45s}
 .tkcr span{display:block;text-align:center;font:900 30px/1.2 "Zen Maru Gothic",sans-serif;color:#43307a}
 .tkcbx>div{display:grid;justify-items:center;gap:6px;font-weight:900;font-size:18px;color:#6a55c4}.tkcbx>div[hidden]{display:none}
 @media (orientation:portrait){
@@ -1322,13 +1328,14 @@ button.cmi{cursor:pointer;touch-action:none}.oysl .cmi{position:static;translate
 .cmnum{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:10px;font:900 clamp(84px,17vh,170px)/1 "Zen Maru Gothic",sans-serif;color:#ff4f9e;pointer-events:none}.cmnum:has(.oydt){font-size:clamp(60px,11vh,110px)}.cmnum .oydt{--n:5;grid-template-columns:repeat(5,22px)}.cmnum .oydt i{width:22px;height:22px}
 .cmct{position:absolute;right:-12px;top:-20px;z-index:3;min-width:58px;height:58px;padding:0 10px 4px;display:grid;place-items:center;border-radius:29px;background:#fff;box-shadow:0 0 0 4px #ffc9dd,0 5px 10px #2f6b7a33;font:900 40px/1 "Zen Maru Gothic",sans-serif;color:#ff4f9e;pointer-events:none}.cmct:empty{display:none}
 .cmb{display:flex;align-items:center;justify-content:center;gap:16px;min-height:clamp(92px,14vh,130px)}
+#cmB:empty{display:none}#cmB:not(:empty){margin-bottom:1.2vh}#cm:has(#cmB:not(:empty)) .cmw{--ph:clamp(110px,21vh,240px)}/* 「おなじ」は いつも いちばん した（ばしょ・おおきさ は かわらない） */
 .cmsm{min-width:min(44vw,320px);min-height:clamp(76px,11vh,104px);padding:0 40px 4px;border-radius:52px;border:4px solid #fff;background:#a9d8ec;box-shadow:0 7px 0 #7db9d3;color:#43307a;font:900 clamp(30px,3.6vw,46px)/1 "Zen Maru Gothic",sans-serif}
 .cmsm:active{transform:translateY(4px);box-shadow:0 3px 0 #7db9d3}.cmsm.wig{animation:shake .45s}.cmsm.on{background:#ffe99a;box-shadow:0 0 0 5px #ffd84d,0 7px 0 #e8b400}
 .cmcis{display:flex;gap:26px;justify-content:center}#cmClr .tkci{width:min(230px,30vw)}#cmCi .cmria{width:min(230px,30vw);height:auto}
 /* メニュー: 5まい（3＋2 まんなか） */
 #home #cmPic{background-image:url(cm/compare-background_v1_20261223.webp)}#home .tc .tco:has(.cmart){top:4%;height:68%}
 #home[data-isl=num] [data-in=num] .games{display:flex;flex-wrap:wrap;justify-content:center;align-content:flex-start}#home[data-isl=num] [data-in=num] .gc.tc{flex:none;width:min(320px,31%,calc((100dvh - 262px)*.55))}
-@media(orientation:portrait){#home[data-isl=num] [data-in=num] .gc.tc{width:min(320px,46%)}.cmw{--ph:min(26vh,34vw)}.cmt{max-height:min(30vh,46vw)}}
+@media(orientation:portrait){#home[data-isl=num] [data-in=num] .gc.tc{width:min(320px,46%)}.cmw{--ph:min(26vh,34vw)}#cm:has(#cmB:not(:empty)) .cmw{--ph:min(22vh,34vw)}.cmt{max-height:min(30vh,46vw)}}
 @media(max-width:600px){#cm .cmt{border-radius:20px}#cm .oytr{padding:6px;gap:2px;--t:clamp(34px,8.6vw,64px)}#cm .oyok{min-width:96px;padding:0 10px;font-size:22px}#cm .cmct{right:-4px;min-width:42px;height:42px;font-size:28px}}
 @media(prefers-reduced-motion:reduce){.cmt.lit,.cmi.glow img{animation:none!important}}
 /*CMCSSEND*/
@@ -1386,7 +1393,7 @@ button.cmi{cursor:pointer;touch-action:none}.oysl .cmi{position:static;translate
 .nkok{min-width:clamp(120px,16vw,190px);min-height:84px;padding:0 18px;font-size:clamp(24px,3vw,38px)}.nkok:disabled{opacity:.35}
 .nkfly{position:fixed;z-index:60;margin:0;pointer-events:none;object-fit:contain}
 #nkCi .oypr{height:auto;width:min(390px,56vw,48vh);margin:-34px auto -10px}
-#nkCr{display:grid;grid-template-columns:repeat(2,minmax(0,min(330px,40vw)));gap:10px 22px}#nkCr>div{opacity:0;transform:scale(.4);transition:.45s cubic-bezier(.2,1.6,.4,1);padding:4px 8px;border-radius:24px;background:#eaf7f5}#nkCr>div.in{opacity:1;transform:none}#nkCr svg{display:block;width:100%;height:auto;overflow:visible}
+#nkCr{display:grid;grid-template-columns:repeat(2,minmax(0,min(330px,40vw)));gap:10px 22px}#nkCr>div{padding:4px 8px;border-radius:24px;background:#eaf7f5}#nkCr>div.in{animation:kzBump .45s}#nkCr svg{display:block;width:100%;height:auto;overflow:visible}
 /* メニュー: 7まい（よこ 4＋3、たて 3＋3＋1）。スクロール なし で ぜんぶ みえる ように */
 #home[data-isl=num] [data-in=num] .gc.tc{width:min(320px,23.4%)}#home[data-isl=num] [data-in=num] .gc.tc.tc b,#home[data-isl=num] [data-in=num] #knb.gc.tc b{font-size:clamp(12px,1.5vw,23px)}#home[data-isl=num] [data-in=num] .tcb span{font-size:clamp(10px,1.15vw,14px)}
 @media(orientation:portrait){#home[data-isl=num] [data-in=num] .gc.tc{width:min(320px,31%)}#home[data-isl=num] [data-in=num] .gc.tc.tc b,#home[data-isl=num] [data-in=num] #knb.gc.tc b{font-size:clamp(8px,2vw,23px)}#home[data-isl=num] [data-in=num] .tcb span{font-size:clamp(7px,1.6vw,14px)}}
@@ -1608,10 +1615,10 @@ body:has(#mi:not([hidden])){color-scheme:light;color:var(--ink)}main:has(>#mi:no
      <span class="tcb"><b>おやつを わけよう</b><span>プリンセスに わけてあげよう</span></span></button>
    <button class="gc tc" id="cmb" style="--c:#9ec9f5;--c2:#6fa3d8"><span class="pic" id="cmPic"></span>
      <span class="tcb"><b>どっちが おおい？</b><span>おおい・すくない・おなじ</span></span></button>
-   <button class="gc tc" id="knb" style="--c:#f3a9cb;--c2:#d97fab"><span class="pic" id="knPic"></span>
-     <span class="tcb"><b>きいて すうじを えらぼう</b><span>きいて タップ</span></span></button>
    <button class="gc tc" id="nkb" style="--c:#f3a9cb;--c2:#d9739f"><span class="pic" id="nkPic"></span>
      <span class="tcb"><b>パターンネックレス</b><span>つぎは どれかな？</span></span></button>
+   <button class="gc tc" id="knb" style="--c:#f3a9cb;--c2:#d97fab"><span class="pic" id="knPic"></span>
+     <span class="tcb"><b>きいて すうじを えらぼう</b><span>きいて タップ</span></span></button>
  </div></div>
  <div class="ilp" data-in="rw"><h2 class="gh rw">ごほうび<span id="rwMsg">がくしゅうを がんばると もらえるよ</span></h2>
  <div class="games rw" id="rwBox">
@@ -1668,7 +1675,7 @@ body:has(#mi:not([hidden])){color-scheme:light;color:var(--ink)}main:has(>#mi:no
 <!--CM-->
 <section id="cm" hidden>
  <div class="tkh"><button class="back" id="cmBack">もどる</button><div class="tkd" id="cmD"></div><span></span></div>
- <div class="cmm"><button class="oyq" id="cmQ" aria-label="もういちど きく"></button><div class="cmpl" id="cmP"></div><div class="cmb" id="cmB"></div></div>
+ <div class="cmm"><button class="oyq" id="cmQ" aria-label="もういちど きく"></button><div class="cmpl" id="cmP"></div><div><div class="cmb" id="cmB"></div><div class="cmb" id="cmS"><button class="cmsm">おなじ</button></div></div></div>
  <div class="tkclr" id="cmClr" hidden><div><div class="cmcis" id="cmCi"></div><div class="tkcr" id="cmCr"></div>
   <div class="flcb tkcbx"><div><button id="cmNx" aria-label="つぎへ" style="--c:#00c96b;--c2:#00a457"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></button>つぎへ</div>
    <div><button id="cmSl" aria-label="もどる" style="--c:#7fa8ff;--c2:#5a84e0"><svg viewBox="0 0 24 24"><path d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z"/></svg></button>もどる</div></div></div></div>
@@ -1778,8 +1785,8 @@ body:has(#mi:not([hidden])){color-scheme:light;color:var(--ink)}main:has(>#mi:no
 <section id="sj" class="wrap" hidden>
   <div class="top"><button class="back" id="sjBack">もどる</button><span class="prog" id="sjProg"></span></div>
   <p class="gq" id="sjQ" role="button"></p><p class="sjnx" id="sjNx" hidden></p>
-  <div class="gst"><div class="gbd"><svg id="sjSv" viewBox="-10 -10 120 120" aria-label="すうじ てんつなぎ"></svg></div>
-   <div class="gside"><p class="gword dword" id="sjW"></p></div></div>
+  <div class="gst"><div class="gside"><div class="oypr"><img id="sjPr" alt=""></div><span class="oynm" id="sjNm"></span><p class="gword dword" id="sjW"></p></div>
+   <div class="gbd"><svg id="sjSv" viewBox="-10 -10 120 120" aria-label="すうじ てんつなぎ"></svg></div></div>
  </section>
 <section id="ew" class="j5g" hidden>
  <div class="tkh"><button class="back" id="ewback">もどる</button><div class="tkd" id="ewProg" role="img"></div><span></span></div>
@@ -2982,7 +2989,7 @@ $('#pzBack')?.addEventListener('click',()=>{renderGrid();view('home')});
 {const hold=el=>{let t;el.classList.add('pzHold');const off=()=>{clearTimeout(t);el.classList.remove('hold')},on=e=>{e.preventDefault();off();el.classList.add('hold');t=setTimeout(()=>{off();chime();pzParent()},3000)};
  el.addEventListener('touchstart',on,{passive:false});el.addEventListener('touchend',off);el.addEventListener('touchcancel',off);el.onpointerdown=e=>{if(e.pointerType!=='touch')on(e)};el.onpointerup=e=>{if(e.pointerType!=='touch')off()}};
  const c=$('#pzCorner');if(c){hold(c);const h=c.parentNode.querySelector('.ptitle');if(h)hold(h)}}
-const APP_VER='2026.12.23-12';// こうしん する たび に かえる（おや よう せってい に でる）
+const APP_VER='2026.12.23-13';// こうしん する たび に かえる（おや よう せってい に でる）
 function pzParent(){const cats=Object.keys(PZ.price),st=(k,v)=>`<span class="pzSt"><button data-a="${k}" data-d="-1">−</button><b>${v}</b><button data-a="${k}" data-d="1">＋</button></span>`;
  pzModal(`<h3>おや よう せってい</h3><div class="pzPar">
  <p>プリンセス <button data-a="all">ぜんいん よぶ</button><button data-a="none">さいしょに もどす</button></p>
@@ -4012,7 +4019,7 @@ function kzIco(p){const g=(c,x,y,w)=>`<use href="#kzG${c}" x="${x}" y="${y}" wid
 function kzStg(){const n=(got.sg||{}).kz||0,L=KB.map(([l,p,q])=>[l,[kzIco(p)],{p,q}]);
  for(let k=1;n>=KB.length&&k<=n-KB.length+1;k++)L.push(['チャレンジ '+k,[kzIco(6)],{p:6,ch:k}]);STG.kz=L}
 kzStg();GT.kz='かずの ほうせき';
-{const _r=renderStg;renderStg=function(){if(sk==='kz')kzStg();_r()}}
+{const _r=renderStg;renderStg=function(){if(sk==='kz')kzStg();_r();$('#stg').classList.toggle('numg',/^(kz|tk|sj|oy|cm|nk|kn)$/.test(sk))}}// numg＝かずと とけいの島
 const kzPz=()=>{try{return pzCard(pzCur())}catch(e){return KSB}};// えらんでいる／よんだ プリンセス だけ（さいしょ は にんぎょひめ）
 {const _g=renderGrid;renderGrid=function(){_g();tcSet('#kzPic',`<svg viewBox="0 0 100 92" aria-hidden="true"><svg x="8" y="22" width="84" height="68" viewBox="0 0 160 130">${CHEST.replace(/<\/?svg[^>]*>/g,'')}</svg><use href="#kzG0" x="10" y="4" width="30" height="30"/><use href="#kzG2" x="38" y="0" width="26" height="26"/><use href="#kzG3" x="62" y="6" width="28" height="28"/></svg>`)}}
 // もんだい づくり
@@ -4173,7 +4180,7 @@ const MIXR=[[1,10],[6,15],[11,20],[16,25],[21,30],[10,1],[20,11]],rk=r=>r.slice(
 const SJD=()=>{const t=got.sj&&typeof got.sj==='object'?got.sj:(got.sj={});t.m=t.m||{};return t};
 function sjIco(r){const L=R(r).slice(0,3),P=[[18,58],[50,22],[82,58]];
  return `<span class="tki"><svg viewBox="0 0 100 80"><path d="M18 58L50 22L82 58" fill="none" stroke="#ff7eb9" stroke-width="3" stroke-dasharray="4 4"/>${P.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="15" fill="#ffe58a" stroke="#f0b400" stroke-width="2.5"/><text x="${x}" y="${y+6.5}" text-anchor="middle" font-family="Klee One,serif" font-weight="600" font-size="${L[i]>9?17:20}" fill="#43307a">${L[i]}</text>`).join('')}</svg></span>`}
-STG.sj=SJ.map(([l,c])=>[l,[c.mix?'<span class="tki"><svg viewBox="0 0 100 80"><text x="50" y="56" text-anchor="middle" font-size="44">🎲</text></svg></span>':sjIco(c.q[0])],c]);GT.sj='すうじ てんつなぎ';
+STG.sj=SJ.map(([l,c])=>[l,[c.mix?'<span class="tki"><svg viewBox="0 0 100 80"><rect x="20" y="10" width="60" height="60" rx="15" fill="#fff" stroke="#ff7eb9" stroke-width="4"/><g fill="#ff7eb9"><circle cx="36" cy="26" r="6"/><circle cx="64" cy="26" r="6"/><circle cx="36" cy="54" r="6"/><circle cx="64" cy="54" r="6"/></g><circle cx="50" cy="40" r="7" fill="#ffc52e"/></svg></span>':sjIco(c.q[0])],c]);GT.sj='すうじ てんつなぎ';
 let SJV=null;const sjLoad=()=>SJV??=Promise.all(['kz/voice.json','sj/voice.json?v='+APP_VER].map(u=>fetch(u).then(r=>r.json()).then(j=>{for(const k in j)if(!VOX[k])VOX[k]=j[k]}).catch(()=>{})));
 async function sjSay(t){await sjLoad();return say(t)}
 // ミックス: まちがえた かず を ふくむ はんい を ゆうせん。おなじ はんい を つづけない
@@ -4192,7 +4199,8 @@ const SPK='<svg class="spk" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9
 function sjGo(c){A();sjLoad();S.tok++;S.c=c;S.won=0;S.i=0;
  const rs=c.mix?sjMix():c.q;if(c.mix)SJD().last=rk(rs[3]);
  let sh=mix(SH.map((_,i)=>i));if(sh[0]===S.lsh)sh.push(sh.shift());
- S.q=rs.map((r,i)=>({n:R(r),r,sh:sh[i%sh.length],fl:Math.random()<.5}));S.lsh=S.q[3].sh;save();view('sj');sjShow()}
+ S.q=rs.map((r,i)=>({n:R(r),r,sh:sh[i%sh.length],fl:Math.random()<.5}));S.lsh=S.q[3].sh;save();pzB($('#sjPr'));$('#sjNm').textContent=pzNm(pzCur());view('sj');sjShow()}
+const sjJoy=c=>OYX.oyCls($('#sj .oypr'),c);
 GS.sj=sjGo;
 const sjTask=q=>q.r[2]?['とびとびに つないでね','とびとびに つないでね']:q.r[0]>q.r[1]?[`<b>${q.r[0]}</b>から さかさまに つないでね`,`${N(q.r[0])}から さかさまに つないでね`]:[`<b>${q.r[0]}</b>から じゅんばんに つないでね`,`${N(q.r[0])}から じゅんばんに つないでね`];
 function sjAsk(){const q=S.q&&S.q[S.i];if(q){S.wait=0;sjSay(sjTask(q)[1])}}
@@ -4208,13 +4216,13 @@ const sjNear=p=>{const q=S.q[S.i];let b=-1,bd=11;q.P.forEach((a,i)=>{const d=Mat
 function sjHit(){const q=S.q[S.i];q.k++;sjSay(N(q.n[q.k-1]));sjMark();if(q.k===q.n.length)sjFin()}
 // まちがい: ゆれる だけ（ブザー・×・げんてん なし）。2かい で つぎ の てん が ひかる。まちがえた かず（つぎ の かず）を きろく
 function sjMiss(i){const q=S.q[S.i],g=sv.querySelectorAll('.dot')[i],a=q.n[q.k];g.classList.remove('wg');void g.getBoundingClientRect();g.classList.add('wg');
- q.miss++;if(!q.mz[a]){q.mz[a]=1;const m=SJD().m;m[a]=(m[a]||0)+1;save()}sjMark()}
+ q.miss++;sjJoy('hop');if(!q.mz[a]){q.mz[a]=1;const m=SJD().m;m[a]=(m[a]||0)+1;save()}sjMark()}
 function sjFx(r,n){for(let j=0;j<n;j++){const e=document.createElement('i'),a=Math.random()*6.28,d=r.width*.35*(.6+Math.random()*.9);e.className='kfx';e.textContent=['✨','⭐','💖'][j%3];
  e.style.cssText=`left:${r.left+r.width/2-20}px;top:${r.top+r.height/2-20}px;--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d}px;--r:${Math.random()*360}deg`;document.body.append(e);setTimeout(()=>e.remove(),1200)}}
 // かんせい: さいご → さいしょ を とじて ぬる・キラキラ・なまえ → じどう で つぎ（「つぎへ」は はさまない）
 async function sjFin(){const q=S.q[S.i],t=S.tok,nm=SH[q.sh][0];S.lock=1;S.drag=0;$('#sjRb').setAttribute('visibility','hidden');
  $('#sjLn').setAttribute('points',q.P.concat([q.P[0]]).join(' '));await W(600);if(t!==S.tok)return;
- sv.classList.add('fin');chime();sjFx(sv.getBoundingClientRect(),14);$('#sjW').textContent=nm+'！';await W(350);if(t!==S.tok)return;
+ sv.classList.add('fin');chime();sjJoy('joy');sjFx(sv.getBoundingClientRect(),14);$('#sjW').textContent=nm+'！';await W(350);if(t!==S.tok)return;
  await sjSay(nm+'！');await W(2200);if(t!==S.tok)return;
  if(++S.i<S.q.length)return sjShow();
  if(S.won)return;S.won=1;stgEnd()}// コイン・クリア・シール は ほかの ゲーム と おなじ stgEnd（1かい だけ）
@@ -5029,12 +5037,12 @@ async function oySeq(L,on){const s=++Z.sq;for(let i=0;i<L.length;i++){if(s!==Z.s
 // ---- ステージ せんたく（7だんかい の え と いろ）
 const OYC=['#ff8fc2','#ffb347','#5cc9b5','#a98bff','#4ea6e6','#ffc23d','#ff8a7a'];
 function oyIco(p){const pl=(x,y,w,h)=>`<ellipse cx="${x}" cy="${y}" rx="${w}" ry="${h}" fill="#fff" stroke="${OYC[p-1]}" stroke-width="3"/>`,im=(k,x,y,w)=>`<image href="${OYI(k)}" x="${x}" y="${y}" width="${w}" height="${w}"/>`,
- T=(x,y,t)=>`<text x="${x}" y="${y}" text-anchor="middle" font-family="Zen Maru Gothic,sans-serif" font-weight="900" font-size="26" fill="#ff4f9e" stroke="#fff" stroke-width="5" paint-order="stroke">${t}</text>`;let s='';
+ ST=(x,y,w)=>`<path transform="translate(${x-w/2} ${y-w/2}) scale(${w/64}) translate(-18 -6)" d="M50 6l9.6 20.6 22.5 2.8-16.6 15.5 4.4 22.3L50 56.1 30.1 67.2l4.4-22.3L17.9 29.4l22.5-2.8z" fill="#ffd84d" stroke="#f5b400" stroke-width="4" stroke-linejoin="round"/>`;let s='';
  if(p===1)s=pl(50,56,44,20)+im(0,24,8,52);else if(p===2){s=pl(50,46,48,32);for(let i=0;i<8;i++)s+=im(1,14+i%5*14.5,28+(i/5|0)*17,15)}
- else if(p===3)s=pl(25,52,24,20)+pl(75,52,24,20)+im(3,8,28,34)+im(3,58,28,34);else if(p===4)s=pl(50,54,46,22)+im(4,8,26,40)+`<g opacity=".4">${im(4,52,26,40)}</g>`+T(72,28,'✨');
+ else if(p===3)s=pl(25,52,24,20)+pl(75,52,24,20)+im(3,8,28,34)+im(3,58,28,34);else if(p===4)s=pl(50,54,46,22)+im(4,8,26,40)+`<g opacity=".4">${im(4,52,26,40)}</g>`+ST(72,20,18)+ST(88,33,11);
  else if(p===5)s=pl(25,54,24,20)+im(5,8,32,34)+`<svg x="50" y="26" width="50" height="42" viewBox="0 0 200 130">${SHELL}</svg>`;
  else if(p===7)s=[17,50,83].map(x=>pl(x,54,15,13)+im(0,x-12,32,24)).join('');
- else s=pl(50,56,46,20)+im(2,8,18,46)+im(0,46,18,46)+T(50,24,'★');
+ else s=pl(50,56,46,20)+im(2,8,18,46)+im(0,46,18,46)+ST(50,15,22);
  return`<span class="tki"><svg viewBox="0 0 100 80">${s}</svg></span>`}
 // 2026-12-23 ステージ 19〜21 を チャレンジ の まえ に いれた。まえ の きろく（18 ＋ チャレンジ c）は oy=18 に して、あいて いた チャレンジ の かず lc（c+1）と はった シール lp を とって おく。21 を クリア したら 21+c に もどす
 function oyMig(){const o=OD(),g=got.sg||{},p=got.sgp||{},n=+g.oy||0,B=OB.length;let ch=0;
@@ -5381,7 +5389,7 @@ function cmMake(c,m){const mix=c.mix||c.ch;let L=[],B=mix?cmMix(m,c.ch):c.q;cons
  for(let n=0;n<500;n++){const s=+R();L=oyShuf(B).map((q,i)=>{q={...q};if(c.alt)q.t=(i+s)%2?'less':'more';if(c.rnd)q.t=R()?'less':'more';return R()?cmFlip(q,c.fix):q});
   if(c.rnd&&new Set(L.filter(q=>q.a!==q.b).map(q=>q.t)).size<2)continue;
   if(L.every((q,i)=>!i||cmLo(q)+':'+cmHi(q)!==cmLo(L[i-1])+':'+cmHi(L[i-1]))&&!L.some((q,i)=>i>1&&cmSide(q)===cmSide(L[i-1])&&cmSide(q)===cmSide(L[i-2])))break}// おなじ かず・おなじ がわ 3れんぞく を ださない
- const k=oyShuf([0,1,2,3]);return L.map((q,i)=>({...q,k:k[i%4],sm:mix||c.p>1,A:cmPos(q.a,q.la),B:cmPos(q.b,q.lb),miss:0}))}
+ const k=oyShuf([0,1,2,3]);return L.map((q,i)=>({...q,k:k[i%4],A:cmPos(q.a,q.la),B:cmPos(q.b,q.lb),miss:0}))}
 // おぼん の マス: たりない（おおい）かず ＋2
 const cmBowl=q=>cmHi(q)-cmLo(q)+2;
 // ことば: [ひょうじ,よむ ことば]
@@ -5415,7 +5423,7 @@ cmStg();GT.cm='どっちが おおい？';
 {const _g=renderGrid;renderGrid=function(){_g();const im=(x,y)=>`<image href="${CI2(0)}" x="${x-14}" y="${y-14}" width="28" height="28"/>`,bx=(y,h)=>`<rect x="2" y="${y}" width="96" height="${h}" rx="12" fill="#fff" stroke="#f3a9cb" stroke-width="3"/>`;
  tcSet('#cmPic',`<svg class="cmart" viewBox="0 0 100 106">${bx(2,34)+[22,50,78].map(x=>im(x,19)).join('')+bx(42,62)+[22,50,78].map(x=>im(x,59)).join('')+[36,64].map(x=>im(x,87)).join('')}</svg>`)}}
 // ---- はじめる
-function cmGo(c){A();cmVoice();Z.tok++;Z.sq++;Z.c=c;Z.q=miCut(cmMake(c,CD().m));Z.i=0;Z.won=0;Z.pg=0;Z.last=-1;Z.res=[];Z.D=null;
+function cmGo(c){A();cmVoice();Z.tok++;Z.sq++;Z.c=c;Z.q=miCut(cmMake(c,CD().m));Z.i=0;Z.won=0;Z.pg=0;Z.last=-1;Z.res=[];Z.D=null;Z.busy=1;
  Z.who=oyPeo(oyHas(),oyCur(),CD().p,2);if(Z.who[1]){CD().p=Z.who[1];save()}
  $('#cmClr').hidden=true;for(const s of['P','B','Q','D'])$('#cm'+s).innerHTML='';view('cm');if($('#cm').hidden)return;// じかん ぎれ
  const t=Z.tok;cmPics().then(()=>{if(t===Z.tok)cmShow()})}
@@ -5426,7 +5434,7 @@ function cmShow(){const q=cmQ(),mk=cmMk(q),pk=!mk&&q.t!=='dif';++Z.tok;Z.busy=0;
  for(const p of[0,1]){const w=document.createElement('div');w.className='cmw';w.innerHTML=`<div class="cmh"><div class="oypr">${cmBust(Z.who[p])}</div></div><div class="cmt${pk?' pk':''}" data-p="${p}"${pk?` role="button" tabindex="0" aria-label="${p?'みぎ':'ひだり'}の トレイ"`:''}><b class="cmct"></b></div><span class="oynm"></span>`;w.querySelector('.oynm').textContent=cmNm(Z.who[p]);P.append(w);
   const n=p?q.b:q.a;if(q.n&(p+1)){w.querySelector('.cmt').insertAdjacentHTML('afterbegin',`<div class="cmnum"><span>${n}</span></div>`);continue}for(let i=0;i<n;i++)cmAdd(q,p)}
  if(q.t==='add')for(let i=0;i<cmBowl(q);i++)cmAdd(q,-1);
- $('#cmB').innerHTML=mk?`<div class="oytr" style="--n:${cmBowl(q)}">${'<div class="oysl"></div>'.repeat(cmBowl(q))}</div><button class="kzok oyok">できた！</button>`:pk?q.sm?'<button class="cmsm">おなじ</button>':'':cmChs(q);
+ $('#cmB').innerHTML=mk?`<div class="oytr" style="--n:${cmBowl(q)}">${'<div class="oysl"></div>'.repeat(cmBowl(q))}</div><button class="kzok oyok">できた！</button>`:pk?'':cmChs(q);$('#cmS .cmsm').classList.remove('on','wig');
  cmBub(cmAskT(q)[0]);cmDraw();const t=Z.tok;setTimeout(()=>{if(t!==Z.tok)return;if(A().state==='running')cmAsk();else Z.wait=1},420)}
 function cmAdd(q,at){const el=document.createElement(cmMk(q)?'button':'span'),x={at,el};el.className='cmi';el.innerHTML=`<img src="${CI2(q.k)}" alt="${CMN[q.k]}" draggable="false">`;el._x=x;Z.it.push(x);if(at>=0)Z.ord[at].push(x)}
 const cmAsk=()=>{const q=cmQ();if(q){cmBub(cmAskT(q)[0]);cmSay(cmAskT(q)[1])}};
@@ -5452,7 +5460,8 @@ $('#cm').addEventListener('pointerup',e=>cmUp(e));$('#cm').addEventListener('poi
 $('#cm').addEventListener('click',e=>{const q=cmQ();if(!q)return;const i=e.target.closest('button.cmi');if(i){if(!e.detail)cmTap(i._x);return}// キーボード
  if(e.target.closest('#cmQ')){if(!Z.busy){Z.wait=0;cmAsk()}return}if(Z.busy||Z.D)return;
  const p=e.target.closest('.cmt.pk'),s=e.target.closest('.cmsm'),c=e.target.closest('[data-v]');
- if(p||s)return cmPick(q,p||s,p?+p.dataset.p:2);if(e.target.closest('.oyok'))return cmTry(q,Z.ord[0].length===Z.ord[1].length,e.target.closest('.oyok'));if(c)cmTry(q,+c.dataset.v===cmRes(q),c)});
+ const ok=e.target.closest('.oyok')||cmMk(q)&&s;if(ok)return cmTry(q,Z.ord[0].length===Z.ord[1].length,ok);// たす・とる の「おなじ」は「できた！」と おなじ いみ
+ if(p||s)return cmPick(q,p||s,p?+p.dataset.p:2);if(c)cmTry(q,+c.dataset.v===cmRes(q),c)});
 P.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.cmt.pk')){e.preventDefault();e.target.click()}});
 // 3たく（すうじ ＋ てん の え）。せいかい の ばしょ は つづけない
 function cmChs(q){const a=cmRes(q);let c,n=0;do c=oyShuf([a-1,a,a+1]);while(c.indexOf(a)===Z.last&&++n<30);Z.last=c.indexOf(a);return`<div class="oych">${c.map(v=>`<button class="kzb" data-v="${v}">${v}${oyDots(v,v)}</button>`).join('')}</div>`}
