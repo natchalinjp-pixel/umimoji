@@ -1151,9 +1151,9 @@ body:has(#ko:not([hidden])) #wlt{background:linear-gradient(180deg,#fff,#fff0f7)
 @media(orientation:portrait){.hgtop{--w:min(calc(50% - 11px),calc((100dvh - 420px)*.42))}}
 @media(prefers-reduced-motion:reduce){#sea *,.swim,.turn,.bob{animation:none!important}#sea .bb,.ray{display:none!important}.swim{transform:translateX(100%)}.sc{transform:translateX(var(--x))}.jly,.k1,.k2{animation:none}.crt .k2{display:none}.lb{transition:none}}
 /*PZBCSS*/
-/* 上半身プリンセス（2026-12-23、bust_src/）。わく・はいけい は つけない。した と よこ の はし は ふわっと */
-.pzb{display:block;aspect-ratio:3/2;object-fit:cover;background:none;border:0;border-radius:0;box-shadow:none;pointer-events:none;-webkit-mask:linear-gradient(#000 86%,#0000);mask:linear-gradient(#000 86%,#0000)}
-#wlItP,#wlRsP,#wlMpP,#wlQp,#wlClP,#tmMP,#tmEP{aspect-ratio:1.1;-webkit-mask:linear-gradient(#000 86%,#0000),linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000);mask:linear-gradient(#000 86%,#0000),linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000);-webkit-mask-composite:source-in;mask-composite:intersect}
+/* 上半身プリンセス（2026-12-23、bust_src/）。わく・はいけい は つけない。2026-12-24: ぼかし の マスク は つかわない（うで・ドレス が すけた）。した の はし は くっきり した まるみ */
+.pzb{display:block;aspect-ratio:3/2;object-fit:cover;background:none;border:0;border-radius:0;box-shadow:none;pointer-events:none;clip-path:ellipse(75% 100% at 50% 0)}
+#wlItP,#wlRsP,#wlMpP,#wlQp,#wlClP,#tmMP,#tmEP{aspect-ratio:1.1}
 /* メニューカード C案: カード ぜんたい が ばめん */
 #home .gc.tc{position:relative;display:block;width:100%;aspect-ratio:320/272}
 #home .gc.tc .pic{position:absolute;inset:0;aspect-ratio:auto;height:100%;margin:0;display:block;padding:0;background:#cfeeee 50% 50%/cover no-repeat}
