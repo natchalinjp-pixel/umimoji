@@ -3336,7 +3336,7 @@ $('#pzBack')?.addEventListener('click',()=>{renderGrid();view('home')});
 {const hold=el=>{let t;el.classList.add('pzHold');const off=()=>{clearTimeout(t);el.classList.remove('hold')},on=e=>{e.preventDefault();off();el.classList.add('hold');t=setTimeout(()=>{off();otn(pzParent)},3000)};
  el.addEventListener('touchstart',on,{passive:false});el.addEventListener('touchend',off);el.addEventListener('touchcancel',off);el.onpointerdown=e=>{if(e.pointerType!=='touch')on(e)};el.onpointerup=e=>{if(e.pointerType!=='touch')off()}};
  const c=$('#pzCorner');if(c){hold(c);const h=c.parentNode.querySelector('.ptitle');if(h)hold(h)}}
-const APP_VER='2026.12.24-13';// こうしん する たび に かえる（おや よう せってい に でる）
+const APP_VER='2026.12.24-14';// こうしん する たび に かえる（おや よう せってい に でる）
 function pzParent(){const cats=Object.keys(PZ.price),st=(k,v)=>`<span class="pzSt"><button data-a="${k}" data-d="-1">−</button><b>${v}</b><button data-a="${k}" data-d="1">＋</button></span>`;
  pzModal(`<h3>おや よう せってい</h3><div class="pzPar">
  <p>プリンセス <button data-a="all">ぜんいん よぶ</button><button data-a="none">さいしょに もどす</button></p>
@@ -4720,8 +4720,8 @@ let KV=null,kvL=0,kHeard=false,ksT=0;
 const kvPick=()=>{try{const vs=speechSynthesis.getVoices();if(vs.length)kvL=1;const sc=v=>(/yuna|sora|유나|google/i.test(v.name)?4:0)-(/eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley/i.test(v.name)?4:0)+v.localService;KV=vs.filter(v=>/^ko/i.test(v.lang)).sort((a,b)=>sc(b)-sc(a))[0]||null}catch(e){}};
 try{kvPick();speechSynthesis.addEventListener('voiceschanged',kvPick)}catch(e){}
 let KJ=null;const kj=()=>KJ??=fetch('ko/voice.json?v='+APP_VER).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>{KJ=null;return{}});let MJ=null;const mj=()=>MJ??=fetch('ko/mal.json?v='+APP_VER).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>{MJ=null;return{}});/* 말놀이 の こえ は べつ ファイル */setTimeout(kj,2500);// さき に よんで おく
-async function kSay(t,ob){const my=++ksT,k='ko:'+t;try{speechSynthesis.cancel()}catch(e){}
- let j=await Promise.race([kj(),W(4000).then(()=>({}))]);if(my!==ksT)return;if(!j[t]){j=await Promise.race([mj(),W(4000).then(()=>({}))]);if(my!==ksT)return}
+async function kSay(t,ob){const my=++ksT;let k='ko:'+t;try{speechSynthesis.cancel()}catch(e){}
+ let j=await Promise.race([kj(),W(4000).then(()=>({}))]);if(my!==ksT)return;if(S.q?.[S.i]?.g&&V.querySelector('.hgop')&&j['m:'+t]){t='m:'+t;k='ko:'+t}/* ミニ問題 だけ の こえ */if(!j[t]){j=await Promise.race([mj(),W(4000).then(()=>({}))]);if(my!==ksT)return}
  try{if(!j[t])throw 0;if(!VB[k]){VB[k]=await A().decodeAudioData(Uint8Array.from(atob(j[t]),c=>c.charCodeAt(0)).buffer);VOX[k]=1}}catch(e){console.warn('ko voice なし:',t);return kTts(t,ob,my)}
  if(my!==ksT)return;const d=await say(k);if(my!==ksT)return;if(A().state==='running')kHeard=true;
  if(ob)(j._t?.[t]||[]).forEach((s,i)=>setTimeout(()=>my===ksT&&ob(t.split(' ').slice(0,i).join(' ').length+(i?1:0)),s*1000));
