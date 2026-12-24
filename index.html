@@ -3279,7 +3279,7 @@ $('#pzBack')?.addEventListener('click',()=>{renderGrid();view('home')});
 {const hold=el=>{let t;el.classList.add('pzHold');const off=()=>{clearTimeout(t);el.classList.remove('hold')},on=e=>{e.preventDefault();off();el.classList.add('hold');t=setTimeout(()=>{off();otn(pzParent)},3000)};
  el.addEventListener('touchstart',on,{passive:false});el.addEventListener('touchend',off);el.addEventListener('touchcancel',off);el.onpointerdown=e=>{if(e.pointerType!=='touch')on(e)};el.onpointerup=e=>{if(e.pointerType!=='touch')off()}};
  const c=$('#pzCorner');if(c){hold(c);const h=c.parentNode.querySelector('.ptitle');if(h)hold(h)}}
-const APP_VER='2026.12.24-6';// こうしん する たび に かえる（おや よう せってい に でる）
+const APP_VER='2026.12.24-7';// こうしん する たび に かえる（おや よう せってい に でる）
 function pzParent(){const cats=Object.keys(PZ.price),st=(k,v)=>`<span class="pzSt"><button data-a="${k}" data-d="-1">−</button><b>${v}</b><button data-a="${k}" data-d="1">＋</button></span>`;
  pzModal(`<h3>おや よう せってい</h3><div class="pzPar">
  <p>プリンセス <button data-a="all">ぜんいん よぶ</button><button data-a="none">さいしょに もどす</button></p>
@@ -4059,7 +4059,7 @@ function kill(){if(P)clearInterval(P.iv);$('#wlTap').hidden=true;$('#wlYT').clas
 async function play(t){if(tmGate()){tk++;kill();P=null;return}const my=++tk;P={t,L:pl(t),i:0};$('#wlPk').hidden=$('#wlMp').hidden=true;$('#wlPl').hidden=false;$('#wlRs').hidden=true;
  $('#wlIt').hidden=false;$('#wlGo').hidden=true;pzB($('#wlItP')),pzB($('#wlRsP'));$('#wlItT').textContent=t.line;
  load(my);ws('l:'+t.book)}// こえ は まって いる あいだ だけ（どうが が はじまったら とめる）
-function load(my){const v=P.L[P.i];if(!v)return fail(my);const c=cf(v),st=P.pos??c.s;P.v=v;P.ready=P.on=0;kill();$('#wlYT').innerHTML='<div id="wlYTi"></div>';
+function load(my){const v=P.L[P.i];if(!v)return fail(my);const c=cf(v),st=P.pos??c.s;P.v=v;P.ready=P.on=0;kill();$('#wlYT').innerHTML='<div id="wlYTi"></div>';$('#wlYT').classList.toggle('tap',TCH);
  const to=setTimeout(()=>{if(my===tk&&!P.ready)next(my)},12000);
  ytApi().then(()=>{if(my!==tk)return;yp=new YT.Player('wlYTi',{videoId:v.yt,playerVars:{playsinline:1,controls:0,fs:0,disablekb:1,iv_load_policy:3,rel:0,autoplay:0,cc_load_policy:1,cc_lang_pref:'en',hl:'en',...(st!=null?{start:Math.floor(st)}:{}),...(c.e!=null?{end:c.e}:{})},
   events:{onReady:()=>{if(my!==tk)return;clearTimeout(to);P.ready=1;go(my)},onError:()=>{if(my===tk){clearTimeout(to);next(my)}},
@@ -4069,6 +4069,8 @@ function load(my){const v=P.L[P.i];if(!v)return fail(my);const c=cf(v),st=P.pos?
 const TCH=/iPad|iPhone|iPod/.test(navigator.userAgent)||/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1;
 function go(my){const tap=()=>{if(my===tk&&P&&!P.on&&P.ready){$('#wlIt').hidden=true;$('#wlYT').classList.add('tap');$('#wlTap').hidden=false}};if(TCH)return tap();try{yp.playVideo()}catch(e){}setTimeout(tap,2500)}
 $('#wlGo').addEventListener('click',()=>{try{yp.playVideo()}catch(e){}});
+// タップ が iframe に とどいた（blur で activeElement が iframe）のに はじまらない とき だけ
+addEventListener('blur',()=>setTimeout(()=>{if(P&&P.ready&&!P.on&&yp&&$('#wlYT').contains(document.activeElement))try{yp.playVideo()}catch(e){}},500));
 // おわり の やく 1びょう まえ に プレイヤー を けして クイズ へ（YouTube の おわり がめん・かんれん どうが を みせない）
 const ad=()=>{try{const d=yp.getVideoData();return!!(d&&d.video_id&&d.video_id!==P.v.yt)}catch(e){return false}};// こうこく ちゅう
 function mon(my){const v=P.v,c=cf(v);G().last[v.yt]=Date.now();save();clearInterval(P.iv);
