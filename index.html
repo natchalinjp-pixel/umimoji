@@ -2939,7 +2939,7 @@ const img=u=>new Promise(r=>{const i=new Image();i.onload=i.onerror=()=>r(i);i.s
 const OV=()=>1;// ネックレスは いつも かみの うえ（かたがわ だけ きえない。2026-12-15）
 const lay=()=>{const d=o.dress,a=k=>o[k]&&MERC[merKey(k,o)]||'';return {Bg:d?P+'dress/bg.webp':'',Hm:d?P+`hairc/${o.hairStyle}-${o.hairColor}.webp`:'',H:d?'':P+`hair/${o.hairStyle}-${o.hairColor}.webp`,Tl:d||o.tail==='blue'?'':P+`tail/${o.tail}.webp`,Sh:!d&&o.shirt?P+`shirt/${o.shirt}.webp`:'',Sk:!d&&o.skirt?P+`skirt/${o.skirt}.webp`:'',
  Dr:d?P+`dress/${d}.webp`:'',Tx:d&&o.tail!=='blue'?P+`tailx/${o.tail}.webp`:'',Nk:OV()?'':a('necklace'),Ho:d||o.necklace?P+`hairo/${o.hairStyle}-${o.hairColor}.webp`:'',Nk2:OV()?a('necklace'):'',Ea:a('earrings'),Br:a('bracelet'),Ha:a('hat'),Ti:a('tiara')}};
-const doll=()=>{if(PZM)return `<div class="duM pzM1" id="duM"><img id="duH" ${pzSrc(PZM,o)} alt=""></div>`;const L=lay();return `<div class="duM" id="duM">${Object.entries(L).map(([k,u])=>`<img id="du${k}" src="${u}" alt=""${u?'':' hidden'}>`).join('')}</div>`};
+const doll=()=>{document.querySelectorAll('#duM').forEach(e=>e.remove());/* にんぎょう は いつも 1つ（#ko にも #du にも でる） */if(PZM)return `<div class="duM pzM1" id="duM"><img id="duH" ${pzSrc(PZM,o)} alt=""></div>`;const L=lay();return `<div class="duM" id="duM">${Object.entries(L).map(([k,u])=>`<img id="du${k}" src="${u}" alt=""${u?'':' hidden'}>`).join('')}</div>`};
 async function paint(){if(PZM){const u=await pzDraw(PZM,o);const h=$('#duH');if(h){h.src=u;h.dataset.pzk=pzK(PZM,o)}return}await Promise.all(MERI.map(k=>merLay(k,o[k],o)));const L=lay();await Promise.all(Object.values(L).filter(Boolean).map(img));
  for(const [k,u] of Object.entries(L)){const e=$('#du'+k);if(!e)continue;e.hidden=!u;if(u)e.src=u}}
 function fx(y){const m=$('#duM');if(!m)return;for(let i=0;i<9;i++){const s=document.createElement('span');s.className='fx';s.textContent=pick(['✨','⭐','💖','🫧']);s.style.left='50%';s.style.top=y+'%';m.append(s);
@@ -3279,7 +3279,7 @@ $('#pzBack')?.addEventListener('click',()=>{renderGrid();view('home')});
 {const hold=el=>{let t;el.classList.add('pzHold');const off=()=>{clearTimeout(t);el.classList.remove('hold')},on=e=>{e.preventDefault();off();el.classList.add('hold');t=setTimeout(()=>{off();otn(pzParent)},3000)};
  el.addEventListener('touchstart',on,{passive:false});el.addEventListener('touchend',off);el.addEventListener('touchcancel',off);el.onpointerdown=e=>{if(e.pointerType!=='touch')on(e)};el.onpointerup=e=>{if(e.pointerType!=='touch')off()}};
  const c=$('#pzCorner');if(c){hold(c);const h=c.parentNode.querySelector('.ptitle');if(h)hold(h)}}
-const APP_VER='2026.12.24-8';// こうしん する たび に かえる（おや よう せってい に でる）
+const APP_VER='2026.12.24-9';// こうしん する たび に かえる（おや よう せってい に でる）
 function pzParent(){const cats=Object.keys(PZ.price),st=(k,v)=>`<span class="pzSt"><button data-a="${k}" data-d="-1">−</button><b>${v}</b><button data-a="${k}" data-d="1">＋</button></span>`;
  pzModal(`<h3>おや よう せってい</h3><div class="pzPar">
  <p>プリンセス <button data-a="all">ぜんいん よぶ</button><button data-a="none">さいしょに もどす</button></p>
