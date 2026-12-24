@@ -92,6 +92,81 @@
       "run": "I can run!",
       "stop": "I can stop!"
      }
+    },
+    {
+     "k": "do",
+     "q": [
+      {
+       "t": "Walk, walk, walk... Stop!",
+       "w": "walk"
+      },
+      {
+       "t": "Run, run, run... Stop!",
+       "w": "run"
+      }
+     ]
+    },
+    {
+     "k": "hide",
+     "q": [
+      {
+       "t": "Where is the girl running?",
+       "w": "run",
+       "y": [
+        17.5,
+        19,
+        20
+       ]
+      },
+      {
+       "t": "Where is the girl stopping?",
+       "w": "stop",
+       "y": [
+        18.5,
+        19.5,
+        20.5
+       ]
+      }
+     ]
+    },
+    {
+     "k": "count",
+     "q": [
+      {
+       "t": "How many girls?",
+       "w": "walk",
+       "n": 3
+      },
+      {
+       "t": "How many girls?",
+       "w": "run",
+       "n": 4
+      }
+     ]
+    },
+    {
+     "k": "voice",
+     "q": [
+      {
+       "t": "Let's walk!"
+      },
+      {
+       "t": "Stop!"
+      }
+     ]
+    },
+    {
+     "k": "like",
+     "q": [
+      {
+       "t": "Do you like running?",
+       "w": "run"
+      },
+      {
+       "t": "Do you like walking?",
+       "w": "walk"
+      }
+     ]
     }
    ]
   },
@@ -186,6 +261,81 @@
       "rainy": "It's rainy!",
       "cloudy": "It's cloudy!"
      }
+    },
+    {
+     "k": "do",
+     "q": [
+      {
+       "t": "Look at the sun!",
+       "w": "sunny"
+      },
+      {
+       "t": "Drip, drop! Open your umbrella!",
+       "w": "rainy"
+      }
+     ]
+    },
+    {
+     "k": "hide",
+     "q": [
+      {
+       "t": "Where is the sun?",
+       "w": "sunny",
+       "y": [
+        10,
+        11.5,
+        12.5
+       ]
+      },
+      {
+       "t": "Where is the umbrella?",
+       "w": "rainy",
+       "y": [
+        17,
+        18.5,
+        19.5
+       ]
+      }
+     ]
+    },
+    {
+     "k": "count",
+     "q": [
+      {
+       "t": "How many suns?",
+       "w": "sunny",
+       "n": 2
+      },
+      {
+       "t": "How many umbrellas?",
+       "w": "rainy",
+       "n": 4
+      }
+     ]
+    },
+    {
+     "k": "voice",
+     "q": [
+      {
+       "t": "It's sunny!"
+      },
+      {
+       "t": "It's rainy!"
+      }
+     ]
+    },
+    {
+     "k": "like",
+     "q": [
+      {
+       "t": "Do you like sunny days?",
+       "w": "sunny"
+      },
+      {
+       "t": "Do you like rainy days?",
+       "w": "rainy"
+      }
+     ]
     }
    ]
   },
@@ -280,6 +430,81 @@
       "mother": "This is my mother!",
       "sister": "This is my sister!"
      }
+    },
+    {
+     "k": "do",
+     "q": [
+      {
+       "t": "Wave to mother!",
+       "w": "mother"
+      },
+      {
+       "t": "Hug your sister!",
+       "w": "sister"
+      }
+     ]
+    },
+    {
+     "k": "hide",
+     "q": [
+      {
+       "t": "Where is mother?",
+       "w": "mother",
+       "y": [
+        15.5,
+        16.5,
+        18
+       ]
+      },
+      {
+       "t": "Where is sister?",
+       "w": "sister",
+       "y": [
+        18.5,
+        20,
+        21
+       ]
+      }
+     ]
+    },
+    {
+     "k": "count",
+     "q": [
+      {
+       "t": "How many sisters?",
+       "w": "sister",
+       "n": 3
+      },
+      {
+       "t": "How many fathers?",
+       "w": "father",
+       "n": 2
+      }
+     ]
+    },
+    {
+     "k": "voice",
+     "q": [
+      {
+       "t": "This is my mother!"
+      },
+      {
+       "t": "I love my sister!"
+      }
+     ]
+    },
+    {
+     "k": "like",
+     "q": [
+      {
+       "t": "Do you like hugs from mother?",
+       "w": "mother"
+      },
+      {
+       "t": "Do you like playing with your sister?",
+       "w": "sister"
+      }
+     ]
     }
    ]
   },
@@ -374,6 +599,81 @@
       "doctor": "I'm a doctor!",
       "teacher": "I'm a teacher!"
      }
+    },
+    {
+     "k": "do",
+     "q": [
+      {
+       "t": "Spray the water!",
+       "w": "firefighter"
+      },
+      {
+       "t": "Listen to my heart!",
+       "w": "doctor"
+      }
+     ]
+    },
+    {
+     "k": "hide",
+     "q": [
+      {
+       "t": "Where is the firefighter?",
+       "w": "firefighter",
+       "y": [
+        14.5,
+        15.5,
+        17
+       ]
+      },
+      {
+       "t": "Where is the teacher?",
+       "w": "teacher",
+       "y": [
+        15.5,
+        16.5,
+        18
+       ]
+      }
+     ]
+    },
+    {
+     "k": "count",
+     "q": [
+      {
+       "t": "How many doctors?",
+       "w": "doctor",
+       "n": 3
+      },
+      {
+       "t": "How many teachers?",
+       "w": "teacher",
+       "n": 5
+      }
+     ]
+    },
+    {
+     "k": "voice",
+     "q": [
+      {
+       "t": "Hello, doctor!"
+      },
+      {
+       "t": "I'm a teacher!"
+      }
+     ]
+    },
+    {
+     "k": "like",
+     "q": [
+      {
+       "t": "Do you want to be a firefighter?",
+       "w": "firefighter"
+      },
+      {
+       "t": "Do you want to be a doctor?",
+       "w": "doctor"
+      }
+     ]
     }
    ]
   },
@@ -468,6 +768,83 @@
       "cucumber": "It likes cucumbers!",
       "vegetables": "I like vegetables!"
      }
+    },
+    {
+     "k": "do",
+     "q": [
+      {
+       "t": "Crunch, crunch! Eat a carrot!",
+       "w": "carrot"
+      },
+      {
+       "t": "Munch, munch! Eat a cucumber!",
+       "w": "cucumber"
+      }
+     ]
+    },
+    {
+     "k": "hide",
+     "q": [
+      {
+       "t": "Where is the carrot?",
+       "w": "carrot",
+       "y": [
+        9,
+        10.5,
+        12
+       ]
+      },
+      {
+       "t": "Where is the cucumber?",
+       "w": "cucumber",
+       "y": [
+        6.5,
+        8,
+        9
+       ]
+      }
+     ]
+    },
+    {
+     "k": "count",
+     "q": [
+      {
+       "t": "How many carrots?",
+       "w": "carrot",
+       "n": 4,
+       "i": "ja/jp-ninjin.webp"
+      },
+      {
+       "t": "How many cucumbers?",
+       "w": "cucumber",
+       "n": 3,
+       "i": "ja/jp-kyuuri.webp"
+      }
+     ]
+    },
+    {
+     "k": "voice",
+     "q": [
+      {
+       "t": "Carrot, please!"
+      },
+      {
+       "t": "Yummy vegetables!"
+      }
+     ]
+    },
+    {
+     "k": "like",
+     "q": [
+      {
+       "t": "Do you like carrots?",
+       "w": "carrot"
+      },
+      {
+       "t": "Do you like cucumbers?",
+       "w": "cucumber"
+      }
+     ]
     }
    ]
   },
@@ -562,6 +939,81 @@
       "green light": "I see a green light!",
       "stop": "I see a stop sign!"
      }
+    },
+    {
+     "k": "do",
+     "q": [
+      {
+       "t": "Red light! Stop!",
+       "w": "red light"
+      },
+      {
+       "t": "Green light! Go, go, go!",
+       "w": "green light"
+      }
+     ]
+    },
+    {
+     "k": "hide",
+     "q": [
+      {
+       "t": "Where is the red light?",
+       "w": "red light",
+       "y": [
+        17.5,
+        18.5,
+        20
+       ]
+      },
+      {
+       "t": "Where is the green light?",
+       "w": "green light",
+       "y": [
+        17.5,
+        19,
+        20
+       ]
+      }
+     ]
+    },
+    {
+     "k": "count",
+     "q": [
+      {
+       "t": "How many traffic lights?",
+       "w": "red light",
+       "n": 3
+      },
+      {
+       "t": "How many green lights?",
+       "w": "green light",
+       "n": 4
+      }
+     ]
+    },
+    {
+     "k": "voice",
+     "q": [
+      {
+       "t": "Red light, stop!"
+      },
+      {
+       "t": "Green light, go!"
+      }
+     ]
+    },
+    {
+     "k": "like",
+     "q": [
+      {
+       "t": "Do you like walking?",
+       "w": "stop"
+      },
+      {
+       "t": "Do you like cars?",
+       "w": "green light"
+      }
+     ]
     }
    ]
   },
@@ -656,6 +1108,81 @@
       "sun": "The seeds need the sun!",
       "rain": "The seeds need rain!"
      }
+    },
+    {
+     "k": "do",
+     "q": [
+      {
+       "t": "Dig, dig! Plant the seeds!",
+       "w": "farmer"
+      },
+      {
+       "t": "Drip, drop! Rain, rain!",
+       "w": "rain"
+      }
+     ]
+    },
+    {
+     "k": "hide",
+     "q": [
+      {
+       "t": "Where is the farmer?",
+       "w": "farmer",
+       "y": [
+        16,
+        17,
+        18.5
+       ]
+      },
+      {
+       "t": "Where is the sun?",
+       "w": "sun",
+       "y": [
+        11.5,
+        13,
+        14.5
+       ]
+      }
+     ]
+    },
+    {
+     "k": "count",
+     "q": [
+      {
+       "t": "How many farmers?",
+       "w": "farmer",
+       "n": 2
+      },
+      {
+       "t": "How many suns?",
+       "w": "sun",
+       "n": 5
+      }
+     ]
+    },
+    {
+     "k": "voice",
+     "q": [
+      {
+       "t": "Thank you, farmer!"
+      },
+      {
+       "t": "Hello, sun!"
+      }
+     ]
+    },
+    {
+     "k": "like",
+     "q": [
+      {
+       "t": "Do you like vegetables?",
+       "w": "farmer"
+      },
+      {
+       "t": "Do you like sunny days?",
+       "w": "sun"
+      }
+     ]
     }
    ]
   },
@@ -750,6 +1277,81 @@
       "two": "Two apples!",
       "three": "Three cookies!"
      }
+    },
+    {
+     "k": "do",
+     "q": [
+      {
+       "t": "Jump! One, two, three!",
+       "w": "three"
+      },
+      {
+       "t": "Clap! One, two!",
+       "w": "two"
+      }
+     ]
+    },
+    {
+     "k": "hide",
+     "q": [
+      {
+       "t": "Where is one star?",
+       "w": "one",
+       "y": [
+        9,
+        11,
+        12
+       ]
+      },
+      {
+       "t": "Where are three stars?",
+       "w": "three",
+       "y": [
+        5,
+        7,
+        8.5
+       ]
+      }
+     ]
+    },
+    {
+     "k": "count",
+     "q": [
+      {
+       "t": "How many stars?",
+       "w": "one",
+       "n": 6
+      },
+      {
+       "t": "How many stars?",
+       "w": "one",
+       "n": 4
+      }
+     ]
+    },
+    {
+     "k": "voice",
+     "q": [
+      {
+       "t": "One, two, three!"
+      },
+      {
+       "t": "Let's count!"
+      }
+     ]
+    },
+    {
+     "k": "like",
+     "q": [
+      {
+       "t": "Do you like stars?",
+       "w": "one"
+      },
+      {
+       "t": "Do you like counting?",
+       "w": "three"
+      }
+     ]
     }
    ]
   },
@@ -844,6 +1446,81 @@
       "hat": "I see a hat!",
       "scarf": "I see a scarf!"
      }
+    },
+    {
+     "k": "do",
+     "q": [
+      {
+       "t": "Roll the snow! Make a snowman!",
+       "w": "snowman"
+      },
+      {
+       "t": "Put on your hat and scarf!",
+       "w": "hat"
+      }
+     ]
+    },
+    {
+     "k": "hide",
+     "q": [
+      {
+       "t": "Where is the snowman?",
+       "w": "snowman",
+       "y": [
+        11,
+        12.5,
+        14
+       ]
+      },
+      {
+       "t": "Where is the scarf?",
+       "w": "scarf",
+       "y": [
+        17.5,
+        18.5,
+        20
+       ]
+      }
+     ]
+    },
+    {
+     "k": "count",
+     "q": [
+      {
+       "t": "How many snowmen?",
+       "w": "snowman",
+       "n": 3
+      },
+      {
+       "t": "How many hats?",
+       "w": "hat",
+       "n": 5
+      }
+     ]
+    },
+    {
+     "k": "voice",
+     "q": [
+      {
+       "t": "I'm a little snowman!"
+      },
+      {
+       "t": "I see a snowman!"
+      }
+     ]
+    },
+    {
+     "k": "like",
+     "q": [
+      {
+       "t": "Do you like snowmen?",
+       "w": "snowman"
+      },
+      {
+       "t": "Do you like winter?",
+       "w": "scarf"
+      }
+     ]
     }
    ]
   },
@@ -938,6 +1615,81 @@
       "Santa": "I see Santa!",
       "Merry Christmas": "Merry Christmas to you!"
      }
+    },
+    {
+     "k": "do",
+     "q": [
+      {
+       "t": "Gallop like a reindeer!",
+       "w": "reindeer"
+      },
+      {
+       "t": "Ho, ho, ho! Wave to Santa!",
+       "w": "Santa"
+      }
+     ]
+    },
+    {
+     "k": "hide",
+     "q": [
+      {
+       "t": "Where is the reindeer?",
+       "w": "reindeer",
+       "y": [
+        12.5,
+        13.5,
+        15
+       ]
+      },
+      {
+       "t": "Where is Santa?",
+       "w": "Santa",
+       "y": [
+        13,
+        14,
+        15.5
+       ]
+      }
+     ]
+    },
+    {
+     "k": "count",
+     "q": [
+      {
+       "t": "How many reindeer?",
+       "w": "reindeer",
+       "n": 4
+      },
+      {
+       "t": "How many Christmas trees?",
+       "w": "Merry Christmas",
+       "n": 2
+      }
+     ]
+    },
+    {
+     "k": "voice",
+     "q": [
+      {
+       "t": "Merry Christmas!"
+      },
+      {
+       "t": "Hello, reindeer!"
+      }
+     ]
+    },
+    {
+     "k": "like",
+     "q": [
+      {
+       "t": "Do you like reindeer?",
+       "w": "reindeer"
+      },
+      {
+       "t": "Do you like Christmas?",
+       "w": "Merry Christmas"
+      }
+     ]
     }
    ]
   }

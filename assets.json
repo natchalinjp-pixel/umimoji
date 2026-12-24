@@ -1516,7 +1516,7 @@
 "wd/word-whale.webp": "ef993f48b5",
 "wd/word-yo-yo.webp": "d428566b64",
 "wd/word-zebra.webp": "d0d2ac674a",
-"wl/data.json": "52e04f75d5",
+"wl/data.json": "cc3c99d6a2",
 "wl/img/wl-book01-run.webp": "26528f888f",
 "wl/img/wl-book01-stop.webp": "9412fdb044",
 "wl/img/wl-book01-walk.webp": "315635c481",
@@ -1547,5 +1547,5 @@
 "wl/img/wl-book10-merry-christmas.webp": "4839151d2f",
 "wl/img/wl-book10-reindeer.webp": "128ba7c039",
 "wl/img/wl-book10-santa.webp": "a0980f3830",
-"wl/voice.json": "526b127ca5"
+"wl/voice.json": "996873f025"
 }
