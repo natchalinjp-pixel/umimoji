@@ -1701,6 +1701,13 @@ body:has(#mi:not([hidden])){color-scheme:light;color:var(--ink)}main:has(>#mi:no
 .evB{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;flex:none}.evB button{display:flex;align-items:center;gap:10px;min-height:72px;padding:0 26px;background:#fff;color:#23435a;font-size:23px;font-weight:700}.evB .m{background:#2f7d95;color:#fff}.evB .on{background:#b3403a;color:#fff}
 .evQ{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:18px;width:min(100%,860px);flex:none}.evQ button{height:clamp(150px,30vh,260px);padding:12px;border-radius:24px;background:#fff;box-shadow:0 0 0 4px #b5d3d9;display:grid;place-items:center;overflow:hidden}.evQ img{width:100%;height:100%;min-height:0;object-fit:contain}.evQ b{font-size:28px;overflow-wrap:anywhere}.evQ .e-no{opacity:.4}.evQ .e-ok{box-shadow:0 0 0 8px #3f9d63}
 @media(prefers-reduced-motion:reduce){.evP canvas{animation:none!important;}.evP.e-tap canvas{box-shadow:0 0 0 10px #e0a53a}}
+.evS{display:flex;align-items:center;gap:12px;font-size:26px;flex:none}.evS svg{width:92px;height:92px;animation:evSt .6s ease-out}.evG svg{width:min(50vh,60vw);height:100%;animation:evSt .6s ease-out}@keyframes evSt{0%{transform:scale(2.4) rotate(-30deg);opacity:0}}
+.evM{flex:1 1 0;display:grid;place-content:center;max-height:none}.evL button{position:relative}.evL i{position:absolute;left:10px;top:10px;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#3f9d63;color:#fff;font-size:28px;font-weight:900;font-style:normal}
+#eh .esL{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:24px;padding:12px 0}.esB{display:grid;gap:10px;align-content:start}.esB>button{border-radius:20px;background:var(--tile);box-shadow:0 5px 0 var(--line);padding:12px}.esB>button:first-child{position:relative;display:grid;gap:8px;justify-items:center}
+.esC{width:100%;aspect-ratio:4/3;display:grid;place-items:center;background:#e4f3f5;border-radius:12px;overflow:hidden;position:relative}.esC canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.esB b{font-size:22px;font-weight:900;overflow-wrap:anywhere}.esB em{font-style:normal;font-size:19px;font-weight:900;color:var(--ink)}
+.esP{width:90%;height:10px;border-radius:9px;background:var(--line);overflow:hidden}.esP i{display:block;height:100%;background:var(--aqua)}.esS{position:absolute;right:-8px;top:-12px;width:76px;height:76px;z-index:1}.esS svg{width:100%;height:100%;filter:drop-shadow(0 2px 3px #0004)}.esS i{position:absolute;inset:0;display:grid;place-items:center;padding-top:6px;font-style:normal;font-weight:900;font-size:22px;color:#7a4b00}.esZ{font-weight:700;font-size:18px}.esN{font-size:26px;font-weight:900;text-align:center;grid-column:1/-1}
+@media(prefers-reduced-motion:reduce){.evS svg,.evG svg{animation:none}}
+#tmMs{z-index:65}
 /*EHONCSSEND*/
 </style>
 </head>
@@ -1842,6 +1849,10 @@ body:has(#mi:not([hidden])){color-scheme:light;color:var(--ink)}main:has(>#mi:no
     <rect x="60" y="58" width="40" height="42" rx="10" fill="#fff" stroke="#ffc23d" stroke-width="4"/><text x="80" y="90">🐬</text>
     <rect x="108" y="58" width="40" height="42" rx="10" fill="#fff" stroke="#e3d6f5" stroke-width="3"/><text x="128" y="90">🚗</text></g></svg></span>
     <b>Words &amp; Pictures</b><span>Which picture is it?</span></button>
+   <button class="gc" id="ehb" data-eh="en" style="--c:#66b3e8;--c2:#4590c6"><span class="pic"><svg viewBox="0 0 160 110" aria-hidden="true">
+    <path d="M80 26C64 14 40 12 18 18v70c22-6 46-4 62 8 16-12 40-14 62-8V18c-22-6-46-4-62 8z" fill="#fff" stroke="#4590c6" stroke-width="5" stroke-linejoin="round"/><path d="M80 26v70" stroke="#4590c6" stroke-width="4"/>
+    <circle cx="48" cy="46" r="13" fill="#ffc23d"/><path d="M28 78l16-18 10 10 8-8 10 14" fill="none" stroke="#5fcf95" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M94 42h34M94 56h34M94 70h22" stroke="#c9b6f2" stroke-width="5" stroke-linecap="round"/></svg></span>
+    <b>えほん</b><span>Picture Books</span></button>
  </div><div id="enL"></div></div>
  <div class="ilp" data-in="num"><h2 class="gh">かずと とけいの しま</h2><div class="games">
    <button class="gc tc" id="kzb" style="--c:#5cc9b5;--c2:#36a492"><span class="pic kzpic" id="kzPic"></span>
@@ -2130,6 +2141,7 @@ body:has(#mi:not([hidden])){color-scheme:light;color:var(--ink)}main:has(>#mi:no
   <div class="top"><button class="back" id="koBack">뒤로</button><span id="koProg"></span></div>
   <div id="koV"></div>
  </section>
+<section id="eh" class="wrap" hidden></section>
 <section id="hs" class="wrap" hidden>
   <div class="top"><button class="back" id="hsBack">Back</button><div class="duP" id="hsD"></div><span style="width:150px"></span></div>
   <div id="hsV"></div>
@@ -2233,7 +2245,7 @@ function renderGrid(){$('#rwBox').classList.toggle('lk',!PV&&got.ul!==today());i
  $('#cnt').textContent=items().filter(c=>got[mode].includes(c)).length;$('#tot').textContent=items().length;
  $('#pzn').textContent=`${got.pc} / 10`;$('#wltN').textContent=got.coin;if(typeof KSB!='undefined'&&!$('#ksImg').src)$('#ksImg').src=KSB;$('#shn').textContent='コイン '+got.coin;if(!$('#shImg').src)$('#shImg').src=PICS[0];$('#ksn').textContent=`${(got.ko||[]).length} / ${KS.length}`;
 }
-function view(v){v=tmGo(miGo(v));for(const s of['nk','hello','home','mi','ng','practice','stg','puzzle','game','dsel','dplay','kise','ew','nb','mr','nmg','yb','ybg','ki','shop','room','pzg','en','du','hs','pz','fl','tk','wl','cm','kn','kz','sj','oy','ko','hn','kc'])$('#'+s).hidden=v!==s;$(v==='ko'?'#ko':v==='mi'?'#mi':'#home').prepend($('#sea'));$('#wlt').hidden=$('#bgb').hidden=v==='nk'||v==='hello'||v==='ki'||v==='fl'||v==='tk'||v==='wl'||v==='cm'||v==='kn'||v==='kz'||v==='oy'||v==='ng'||/^(dplay|ew|nb|mr|nmg|hn|kc)$/.test(v);scrollTo(0,0);try{bgm({hello:'home',home:'home',mi:'home',kise:'kise',shop:'kise',room:'room',pz:'kise',wl:'off'}[v]||'game')}catch(e){}}
+function view(v){v=tmGo(miGo(v));for(const s of['nk','hello','home','mi','ng','practice','stg','puzzle','game','dsel','dplay','kise','ew','nb','mr','nmg','yb','ybg','ki','shop','room','pzg','en','du','hs','pz','fl','tk','wl','cm','kn','kz','sj','oy','ko','hn','kc','eh'])$('#'+s).hidden=v!==s;$(v==='ko'?'#ko':v==='mi'?'#mi':'#home').prepend($('#sea'));$('#wlt').hidden=$('#bgb').hidden=v==='nk'||v==='hello'||v==='ki'||v==='fl'||v==='tk'||v==='wl'||v==='cm'||v==='kn'||v==='kz'||v==='oy'||v==='ng'||/^(dplay|ew|nb|mr|nmg|hn|kc|eh)$/.test(v);scrollTo(0,0);try{bgm({hello:'home',home:'home',mi:'home',kise:'kise',shop:'kise',room:'room',pz:'kise',wl:'off'}[v]||'game')}catch(e){}}
 
 // パズル: なぞり成功10回でピース1まい、ピース10まいで え が かんせい
 // えは PUZ の じゅんばん（ぜんぶ かんせいしたら ピースは おしまい、リプレイ だけ）
@@ -3262,7 +3274,7 @@ $('#pzBack')?.addEventListener('click',()=>{renderGrid();view('home')});
 {const hold=el=>{let t;el.classList.add('pzHold');const off=()=>{clearTimeout(t);el.classList.remove('hold')},on=e=>{e.preventDefault();off();el.classList.add('hold');t=setTimeout(()=>{off();otn(pzParent)},3000)};
  el.addEventListener('touchstart',on,{passive:false});el.addEventListener('touchend',off);el.addEventListener('touchcancel',off);el.onpointerdown=e=>{if(e.pointerType!=='touch')on(e)};el.onpointerup=e=>{if(e.pointerType!=='touch')off()}};
  const c=$('#pzCorner');if(c){hold(c);const h=c.parentNode.querySelector('.ptitle');if(h)hold(h)}}
-const APP_VER='2026.12.24-4';// こうしん する たび に かえる（おや よう せってい に でる）
+const APP_VER='2026.12.24-5';// こうしん する たび に かえる（おや よう せってい に でる）
 function pzParent(){const cats=Object.keys(PZ.price),st=(k,v)=>`<span class="pzSt"><button data-a="${k}" data-d="-1">−</button><b>${v}</b><button data-a="${k}" data-d="1">＋</button></span>`;
  pzModal(`<h3>おや よう せってい</h3><div class="pzPar">
  <p>プリンセス <button data-a="all">ぜんいん よぶ</button><button data-a="none">さいしょに もどす</button></p>
@@ -6827,9 +6839,9 @@ function picker(i,k){const D=document.createElement('div');D.className='ehX ehK'
  D.onclick=e=>{e.stopPropagation();const b=e.target.closest('[data-p]');if(!b)return;const v=b.dataset.p;D.remove();if(v==='x')return;const c=B.spreads[i].quiz.choices[k],o=pic(c.pic);if(v&&(!c.label||o&&c.label===picLab(o,B.lang)))c.label=picLab(pic(v),B.lang);c.pic=v;put().then(edit,fail)}}
 
 // ---- 再生: 閉（よむ）→ 予想 → 絵を タップ → 開（こたえ）→ まねっこ → つぎ。play(本, Map(写真), {from:-1=表紙, to, end:おしまい画面, exit:もどるの文字, done})
-const UI={en:{again:'Listen again',guess:'Guess!',tap:'Tap the picture!',yes:'Yes!',no:'Good guess! Try again.',next:'Next',mim:'Your turn! Say it!',rec:'Record',stop:'Stop',mine:'Hear me',nomic:'Say it out loud!',end:'The end!',re:'Read again',fin:'Finish',start:'Start'},
- ja:{again:'もういちど きく',guess:'よそう しよう',tap:'えを タップしてね',yes:'せいかい！',no:'いい よそうだね。もういちど えらんでね',next:'つぎへ',mim:'まねして いってみよう',rec:'ろくおん',stop:'とめる',mine:'じぶんの こえを きく',nomic:'こえに だして いってみよう',end:'おしまい！',re:'もういちど よむ',fin:'おわる',start:'はじめる'},
- ko:{again:'다시 듣기',guess:'맞혀 보자!',tap:'그림을 눌러 봐!',yes:'맞았어!',no:'좋은 생각이야! 다시 골라 봐.',next:'다음',mim:'따라 말해 보자!',rec:'녹음',stop:'멈추기',mine:'내 목소리 듣기',nomic:'소리 내어 말해 보자!',end:'끝!',re:'다시 읽기',fin:'마치기',start:'시작'}};
+const UI={en:{again:'Listen again',guess:'Guess!',tap:'Tap the picture!',yes:'Yes!',no:'Good guess! Try again.',next:'Next',mim:'Your turn! Say it!',rec:'Record',stop:'Stop',mine:'Hear me',nomic:'Say it out loud!',end:'The end!',re:'Read again',fin:'Finish',start:'Start',shelf:'Picture Books',cont:'Continue',zero:'From the start',none:'No books yet!',stamp:'You got a stamp!',play:'Play a game!',who:'Who says this?',ord:'What came first? Tap in order!',good:'Great job!'},
+ ja:{again:'もういちど きく',guess:'よそう しよう',tap:'えを タップしてね',yes:'せいかい！',no:'いい よそうだね。もういちど えらんでね',next:'つぎへ',mim:'まねして いってみよう',rec:'ろくおん',stop:'とめる',mine:'じぶんの こえを きく',nomic:'こえに だして いってみよう',end:'おしまい！',re:'もういちど よむ',fin:'おわる',start:'はじめる',shelf:'えほん',cont:'つづきから',zero:'はじめから',none:'まだ ほんが ないよ',stamp:'スタンプを もらったよ！',play:'ゲームで あそぶ',who:'この おとは どれかな？',ord:'でてきた じゅんばんに タップしてね',good:'よく できました！'},
+ ko:{again:'다시 듣기',guess:'맞혀 보자!',tap:'그림을 눌러 봐!',yes:'맞았어!',no:'좋은 생각이야! 다시 골라 봐.',next:'다음',mim:'따라 말해 보자!',rec:'녹음',stop:'멈추기',mine:'내 목소리 듣기',nomic:'소리 내어 말해 보자!',end:'끝!',re:'다시 읽기',fin:'마치기',start:'시작',shelf:'그림책',cont:'이어서 읽기',zero:'처음부터',none:'아직 책이 없어요',stamp:'도장을 받았어!',play:'게임하기',who:'이 소리는 어느 것일까?',ord:'나온 순서대로 눌러 봐!',good:'참 잘했어!'}};
 const IC=Object.fromEntries(Object.entries({spk:'<path d="M3 9v6h4l5 5V4L7 9z"/><path d="M16 8a6 6 0 0 1 0 8M18.5 5a10 10 0 0 1 0 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',mic:'<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',stop:'<rect x="5" y="5" width="14" height="14" rx="2"/>',next:'<path d="M7 4l12 8-12 8z"/>'}).map(([k,v])=>[k,`<svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true">${v}</svg>`]));
 const V=document.createElement('section');V.id='ehV';V.hidden=true;V.setAttribute('aria-label','写真絵本');document.body.append(V);
 let R=null,spT=0,utt=null;
@@ -6845,10 +6857,29 @@ async function record(){const k=R.k,T=UI[R.b.lang];if(rc){if(rc.m.state==='recor
  try{r.m=new MediaRecorder(s);r.m.ondataavailable=e=>e.data.size&&D.push(e.data);r.m.onstop=()=>{if(rc!==r)return;const ty=r.m.mimeType;recOff();bt.classList.remove('on');bt.innerHTML=IC.mic+T.rec;if(D.length){clip=new Audio(URL.createObjectURL(new Blob(D,{type:ty})));pl.hidden=false}};r.m.start()}
  catch(e){recOff();V.querySelector('.evT small').textContent=T.nomic;bt.hidden=true;return}
  r.t=setTimeout(()=>rc===r&&r.m.state==='recording'&&r.m.stop(),8000);pl.hidden=true;bt.classList.add('on');bt.innerHTML=IC.stop+T.stop}
+const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star" fill="#ffc23d" stroke="#d99a1c"/></svg>';
+// 復習ゲーム: ①まねっこフレーズを きいて 絵を えらぶ（6もん まで）②出てきた 順に タップ（4つ まで）。見開きの データから つくる
+function items(b){const L=[];b.spreads.forEach(s=>{const c=s.quiz.choices[s.quiz.answer],k=c&&(pic(c.pic)?c.pic:c.label);if(s.mimic&&k&&!L.some(x=>x.k===k||x.m.toLowerCase()===s.mimic.toLowerCase()))L.push({k,m:s.mimic,label:c.label,s:pic(c.pic)?.s})});return L}
+const card=(c,i)=>`<button data-v="qa" data-i="${i}" aria-label="${esc(c.label||pic(c.k)?.n[0])}">${c.s?`<img src="${c.s}" alt="">`:`<b>${esc(c.label)}</b>`}</button>`;
+function quizGo(){const L=items(R.b);R.Q={L,q:mix(L).slice(0,6),n:0,o:null};quizShow()}
+function quizShow(){const r=R,Q=r.Q,T=UI[r.b.lang];r.k++;recOff();Q.w=0;let tx,mid,ag='';
+ if(Q.n<Q.q.length){const a=Q.q[Q.n];Q.c=mix([a,...mix(Q.L.filter(x=>x!==a)).slice(0,2)]);r.say=a.m;tx=esc(a.m)+`<small>${T.who}</small>`}
+ else if(!Q.o){const p=new Set(mix(Q.L).slice(0,4));Q.o=Q.L.filter(x=>p.has(x));Q.t=0;Q.c=mix(Q.o);r.say=T.ord;tx=T.ord}
+ else{V.innerHTML=`<div class="evP evG">${STAR}</div><p class="evT">${T.good}</p><div class="evB"><button data-v="stop" class="m">${IC.next}${T.fin}</button></div>`;try{fanfare()}catch(e){}return speak(T.good)}
+ V.innerHTML=`<div class="evH"><button data-v="stop">${esc(r.exit||T.fin)}</button></div><p class="evT evM" lang="${r.b.lang}">${tx}</p><div class="evQ evL">${Q.c.map(card).join('')}</div><div class="evB"><button data-v="again">${IC.spk}${T.again}</button></div>`;speak(r.say)}
+function quizTap(x){const r=R,Q=r.Q,T=UI[r.b.lang],c=Q.c[+x.dataset.i];if(Q.w||x.classList.contains('e-ok'))return;
+ if(Q.o){if(c!==Q.o[Q.t]){x.classList.add('e-no');setTimeout(()=>x.classList.remove('e-no'),900);return speak(T.no)}
+  x.classList.add('e-ok');x.insertAdjacentHTML('beforeend',`<i>${++Q.t}</i>`);try{chime()}catch(e){}if(Q.t<Q.o.length)return speak(c.label);Q.w=1}
+ else{if(c!==Q.q[Q.n]){x.classList.add('e-no');return speak(T.no)}x.classList.add('e-ok');Q.w=1;Q.n++;try{chime()}catch(e){}speak(T.yes+' '+c.label)}
+ const k=r.k;setTimeout(()=>R===r&&r.k===k&&quizShow(),1800)}
 const chs=s=>{const L=s.quiz.choices.map((c,i)=>({...c,i,s:pic(c.pic)?.s})).filter(c=>c.s||c.label);return L.length>1&&L.some(c=>c.i===s.quiz.answer)?L:null};
 function mix(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
 function play(b,P,o){if(R)stop();R={b,P,i:o.from,k:0,bg:bgW,...o};V.hidden=false;try{A();bgm('off');const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}return turn()}
 function stop(){if(!R)return;const r=R;R=null;hush();recOff();V.hidden=true;V.innerHTML='';try{bgm(r.bg)}catch(e){}r.done?.()}
+// 読んだ記録 progress {bookId,at:つぎに 読む 見開き(0＝はじめ),stamps,lastRead}。プレビュー・動作確認モードでは 書かない
+function note(r,ch){if(r.exit||PV)return;const id=r.b.id;tx('readwrite',t=>{const o=t.objectStore('progress'),q=o.get(id);q.onsuccess=()=>{const p=q.result||{bookId:id,at:0,stamps:0,lastRead:''};o.put({...p,...ch(p)})}}).catch(e=>console.error(e))}
+// じかんぎれ の ときは いまの 見開きを おえてから しずかに とじる（done の tmGate が おしまい画面を だす）
+function adv(){const r=R;r.i++;if(r.i>=r.to){if(!r.end)return stop();note(r,p=>({at:0,stamps:p.stamps+1,lastRead:tmKey()}))}else{if(r.i)note(r,()=>({at:r.i}));if(!r.exit&&tmDue())return stop()}return turn()}
 // つぎの 見開き。写真は その 見開きの 2まい だけ ひらく
 async function turn(){const r=R,k=++r.k;hush();recOff();r.ask=0;r.c=r.o=null;const s=r.s=r.b.spreads[r.i];if(r.i>=r.to&&!r.end)return stop();
  const g=async id=>{const p=r.P.get(id);try{return p?await draw(p,1600):null}catch(e){console.error(e);return null}},cover=r.i<0||r.i>=r.to,[c,o]=await Promise.all(cover?[g(r.b.cover.photo)]:[g(s.closed),g(s.open)]);
@@ -6861,14 +6892,15 @@ function step(st){const r=R,b=r.b,s=r.s,T=UI[b.lang],n=b.spreads.length;r.k++;re
  if(st==='quiz'){say=T.guess;tx=s.readClosed;mid=`<div class="evQ">${mix(L).map(c=>`<button data-v="ch" data-i="${c.i}" aria-label="${esc(c.label||pic(c.pic)?.n[0])}">${c.s?`<img src="${c.s}" alt="">`:`<b>${esc(c.label)}</b>`}</button>`).join('')}</div>`}
  if(st==='tap'){if(!r.o)return step('open');say=tx=T.tap}
  if(st==='open'){say=tx=s.readOpen;if(!r.o&&!say)return step('mimic');bt=(say?ag:'')+B1('mimic','next',T.next,1)}
- if(st==='mimic'){if(!s.mimic){r.i++;return turn()}say=s.mimic;tx=s.mimic;const ok=window.MediaRecorder&&navigator.mediaDevices?.getUserMedia;mid='';bt=ag+(ok?B1('rec','mic',T.rec)+`<button data-v="mine" hidden>${IC.spk}${T.mine}</button>`:'')+B1('turn','next',T.next,1)}
- if(st==='end'){say=tx=T.end;bt=B1('re','',T.re)+B1('stop','next',T.fin,1)}
+ if(st==='mimic'){if(!s.mimic)return adv();say=s.mimic;tx=s.mimic;const ok=window.MediaRecorder&&navigator.mediaDevices?.getUserMedia;mid='';bt=ag+(ok?B1('rec','mic',T.rec)+`<button data-v="mine" hidden>${IC.spk}${T.mine}</button>`:'')+B1('turn','next',T.next,1)}
+ if(st==='end'){say=tx=T.end;if(!r.exit){say+=' '+T.stamp;mid=`<div class="evS">${STAR}<b>${T.stamp}</b></div>`}bt=(items(b).length>1?B1('qz','',T.play):'')+B1('re','',T.re)+B1('stop','next',T.fin,1)}
  r.say=say;const cv=(st==='open'||st==='mimic')&&r.o||r.c;
  V.innerHTML=`<div class="evH"><button data-v="stop">${esc(r.exit||T.fin)}</button><span aria-label="${Math.min(r.i+1,n)} / ${n}">${b.spreads.map((_,i)=>`<i class="${i<r.i?'e-d':i===r.i?'e-n':''}"></i>`).join('')}</span></div><div class="evP e-${st}"${st==='tap'?` data-v="opn" role="button" tabindex="0" aria-label="${T.tap}"`:''}></div>${tx?`<p class="evT" lang="${b.lang}">${esc(tx)}${st==='mimic'?`<small>${T.mim}</small>`:''}</p>`:''}${mid}${bt?`<div class="evB">${bt}</div>`:''}`;
  if(cv)V.querySelector('.evP').append(cv);if(st==='end')try{fanfare()}catch(e){}speak(say)}
 V.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset.v==='opn'){e.preventDefault();e.target.click()}});
 V.addEventListener('click',e=>{const x=e.target.closest('[data-v]');if(!x||!R)return;const v=x.dataset.v,T=UI[R.b.lang];
- if(v==='stop')stop();else if(v==='again'){if(rc)return;clip?.pause();speak(R.say)}else if(v==='turn'){R.i++;if(R.i>=R.to&&!R.end)return stop();x.disabled=true;turn()}else if(v==='re'){R.i=R.from;x.disabled=true;turn()}
+ if(v==='stop')stop();else if(v==='again'){if(rc)return;clip?.pause();speak(R.say)}else if(v==='turn'){x.disabled=true;adv()}else if(v==='re'){R.i=-1;x.disabled=true;turn()}
+ else if(v==='qz')quizGo();else if(v==='qa')quizTap(x);
  else if(v==='rec')record();else if(v==='mine'){hush();if(clip){clip.currentTime=0;clip.play().catch(e=>console.error(e))}}
  else if(v==='opn'){try{chime()}catch(e){}step('open')}
  else if(v==='ch'){if(V.querySelector('.evQ .e-ok'))return;const i=+x.dataset.i;if(i!==R.s.quiz.answer){x.classList.add('e-no');return speak(T.no)}
@@ -6896,8 +6928,21 @@ E.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b|
  if(a==='sadd')B.spreads.push(spread());if(a==='sdel'){if(!arm(b,'本当に消す'))return;B.spreads.splice(+b.dataset.i,1)}
  if(a==='json'){const r=parse($('#ehJ').value);if(hasText(B)&&!arm(b,'今の文章を上書きする'))return;merge(B,r);msg=`${r.spreads.length}見開きの文章を入れました`+(r.miss.length?`。絵が見つからない選択肢：${r.miss.join('、')}`:'')}
  await put();edit()}catch(x){fail(x)}});
+// ---- 本棚（子ども）。言語ごと。いまは 英語の島の カード（data-eh="en"）だけ。ほかの 島にも data-eh の ボタンを 置けば ひらく
+const H=$('#eh');let shN=0;
+async function shelf(l){const k=++shN,T=UI[l];A();view('eh');if(TMV!=='eh')return;H.lang=l;H.innerHTML=`<div class="top"><button class="back" data-h="back">${l==='en'?'Back':l==='ko'?'뒤로':'もどる'}</button></div><h2 class="ptitle">${T.shelf}</h2><div class="esL"></div>`;
+ const G=H.querySelector('.esL');try{const[L,pr]=await Promise.all([tx('readonly',t=>t.objectStore('books').getAll()),tx('readonly',t=>t.objectStore('progress').getAll())]),M=new Map(pr.map(p=>[p.bookId,p]));
+  const bs=L.filter(b=>b.lang===l&&b.spreads.length).sort((a,b)=>a.at-b.at);if(k!==shN)return;if(!bs.length){G.innerHTML=`<p class="esN">${T.none}</p>`;return}
+  G.innerHTML=bs.map(b=>{const p=M.get(b.id),n=b.spreads.length,at=p&&p.at<n?p.at:0;return`<div class="esB"><button data-h="read" data-id="${b.id}" data-at="${at||-1}"><span class="esC"></span>${p?.stamps?`<span class="esS" aria-label="スタンプ ${p.stamps}">${STAR}<i>${p.stamps}</i></span>`:''}<b>${esc(b.title)||T.shelf}</b>${at?`<span class="esP"><i style="width:${at/n*100}%"></i></span><em>${T.cont}</em>`:''}</button>${at?`<button class="esZ" data-h="read" data-id="${b.id}" data-at="-1">${T.zero}</button>`:''}</div>`}).join('');
+  for(const[i,b]of bs.entries()){const p=b.cover.photo&&await tx('readonly',t=>t.objectStore('photos').get(b.cover.photo));if(k!==shN)return;const c=p&&await draw(p,500).catch(()=>null);if(k!==shN)return;if(c)G.children[i].querySelector('.esC').append(c)}
+ }catch(e){console.error(e);if(k===shN)G.innerHTML=`<p class="esN">${T.none}</p>`}}
+let opn=0;
+H.addEventListener('click',async e=>{const x=e.target.closest('[data-h]');if(!x)return;const l=H.lang;if(x.dataset.h==='back'){shN++;return l==='en'?enIsl():view('home')}
+ if(opn||R)return;opn=1;try{const id=x.dataset.id,[b,ps]=await Promise.all([tx('readonly',t=>t.objectStore('books').get(id)),tx('readonly',t=>t.objectStore('photos').index('bookId').getAll(id))]);
+  if(b&&!$('#eh').hidden)await play(b,new Map(ps.map(p=>[p.id,p])),{from:+x.dataset.at,to:b.spreads.length,end:true,done:()=>tmGate()||shelf(l)})}catch(e){console.error(e)}finally{opn=0}});
+document.querySelectorAll('[data-eh]').forEach(b=>b.addEventListener('click',()=>shelf(b.dataset.eh)));
 window.ehParent=()=>{$('#pzO').hidden=true;E.hidden=false;E.scrollTop=0;msg='';html(MS);list().catch(fail)};
-window.EH_T={play,stop,parse,merge,assign,auto,rotCrop,spread,slotOf,draw,tx,cat};// ehon_src/test_ehon.js が つかう
+window.EH_T={shelf,items,play,stop,parse,merge,assign,auto,rotCrop,spread,slotOf,draw,tx,cat};// ehon_src/test_ehon.js が つかう
 }
 //EHONEND
 // まえ に いた 島 から はじめる（確認モード の あと は はいる まえ の がめん）
