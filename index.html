@@ -1714,6 +1714,12 @@ body:has(#mi:not([hidden])){color-scheme:light;color:var(--ink)}main:has(>#mi:no
 .ehY{position:relative;width:min(100%,640px);aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}.ehY iframe{position:absolute;inset:0;width:100%;height:100%;border:0}#ehP [hidden]{display:none}.ehZ{color:#b3403a;font-weight:700}
 .ehA{flex:none;width:200px;aspect-ratio:4/3;border-radius:12px;background:#2f7d95;color:#fff;display:grid;place-items:center;text-align:center;padding:10px;font-weight:900;overflow:hidden;overflow-wrap:anywhere}.ehA canvas{max-width:100%;max-height:130px}.ehO>.ehF{flex:1}
 #ehP .ehKg button{min-height:128px}
+.evY{position:relative;flex:none;margin:auto;width:min(100%,calc((100dvh - 230px)*16/9));aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#000;box-shadow:0 0 0 6px #fff;display:grid;place-items:center;cursor:pointer}
+.evYf,.evYf iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.evYf iframe{pointer-events:none}.evYf.tap iframe{pointer-events:auto;left:-25%;top:-25%;width:150%;height:150%}
+.evR{width:130px;height:130px;border-radius:50%;background:#fff;color:#2f7d95;display:grid;place-items:center}.evR svg{width:76px;height:76px}#ehV .evB [hidden]{display:none}.evB .evT{align-self:center;font-size:28px}
+.evC{display:grid;place-items:center;text-align:center;width:min(100%,560px);max-height:100%;aspect-ratio:16/9;padding:20px;border-radius:20px;background:#2f7d95;color:#fff;font-size:clamp(22px,3.4vw,36px);overflow:hidden;overflow-wrap:anywhere}
+.esC.esT{padding:14px;font-size:24px;font-weight:900;line-height:1.35;color:#fff;overflow-wrap:anywhere;text-align:center}.esT0{background:#2f7d95}.esT1{background:#7a5bb8}.esT2{background:#b3506f}.esT3{background:#3b7a57}
+.esK{display:flex;align-items:center;gap:12px;margin:0 auto 14px;padding:8px 26px 8px 14px;border-radius:24px;background:#fff;box-shadow:0 0 0 3px #6cc9b8,0 5px 0 3px #6cc9b8;color:var(--ink);font-size:24px;font-weight:900}.esK svg{width:86px;height:58px}
 /*EHONCSSEND*/
 </style>
 </head>
@@ -1818,6 +1824,10 @@ body:has(#mi:not([hidden])){color-scheme:light;color:var(--ink)}main:has(>#mi:no
    <button class="gc j5c" id="dtb" data-g="dt" style="--c:#66b3e8;--c2:#4590c6"><span class="pic"></span><b>てんつなぎ</b><span>てんを じゅんばんに つなごう</span></button>
    <button class="gc j5c" id="nbbtn" data-g="nb" style="--c:#6cc686;--c2:#4aa365"><span class="pic"></span><b>ことば ならべ</b><span>もじタイルを ならべよう</span></button>
    <button class="gc j5c" id="nmbtn" data-g="nm" style="--c:#a386e0;--c2:#8063c2"><span class="pic"></span><b>にている もじ</b><span>ただしい ことばは どっち？</span></button>
+   <button class="gc" id="ehj" data-eh="ja" style="--c:#66b3e8;--c2:#4590c6"><span class="pic"><svg viewBox="0 0 160 110" aria-hidden="true">
+    <path d="M80 26C64 14 40 12 18 18v70c22-6 46-4 62 8 16-12 40-14 62-8V18c-22-6-46-4-62 8z" fill="#fff" stroke="#4590c6" stroke-width="5" stroke-linejoin="round"/><path d="M80 26v70" stroke="#4590c6" stroke-width="4"/>
+    <circle cx="48" cy="46" r="13" fill="#ffc23d"/><path d="M28 78l16-18 10 10 8-8 10 14" fill="none" stroke="#5fcf95" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M94 42h34M94 56h34M94 70h22" stroke="#c9b6f2" stroke-width="5" stroke-linecap="round"/></svg></span>
+    <b>えほん</b><span>みて あてて あそぼう</span></button>
  </div></div>
  <div class="ilp" data-in="en"><h2 class="gh">English Island</h2><div class="games">
    <button class="gc" id="abtn" style="--c:#5fcf95;--c2:#3fae75"><span class="pic"><svg viewBox="0 0 160 110" aria-hidden="true">
@@ -3282,7 +3292,7 @@ $('#pzBack')?.addEventListener('click',()=>{renderGrid();view('home')});
 {const hold=el=>{let t;el.classList.add('pzHold');const off=()=>{clearTimeout(t);el.classList.remove('hold')},on=e=>{e.preventDefault();off();el.classList.add('hold');t=setTimeout(()=>{off();otn(pzParent)},3000)};
  el.addEventListener('touchstart',on,{passive:false});el.addEventListener('touchend',off);el.addEventListener('touchcancel',off);el.onpointerdown=e=>{if(e.pointerType!=='touch')on(e)};el.onpointerup=e=>{if(e.pointerType!=='touch')off()}};
  const c=$('#pzCorner');if(c){hold(c);const h=c.parentNode.querySelector('.ptitle');if(h)hold(h)}}
-const APP_VER='2026.12.24-10';// こうしん する たび に かえる（おや よう せってい に でる）
+const APP_VER='2026.12.24-11';// こうしん する たび に かえる（おや よう せってい に でる）
 function pzParent(){const cats=Object.keys(PZ.price),st=(k,v)=>`<span class="pzSt"><button data-a="${k}" data-d="-1">−</button><b>${v}</b><button data-a="${k}" data-d="1">＋</button></span>`;
  pzModal(`<h3>おや よう せってい</h3><div class="pzPar">
  <p>プリンセス <button data-a="all">ぜんいん よぶ</button><button data-a="none">さいしょに もどす</button></p>
@@ -5129,7 +5139,7 @@ function koBook(B,a,b,end,adv,j=a){const P=BKS[B].p,tx=()=>P[j].join(' '),page=a
  page()}
 // ほんだな: ひょうし＝1ページめ（きらない）。⭐＝よんだ、🔖＝とちゅう（そこ から ひらく）
 function koLib(){S.tok++;back(koHome);prog('');const R=BKS.map((_,b)=>bkR(b)),at=b=>Math.min(R[b].at||0,BKS[b].p.length-1);
- V.innerHTML=`<h2 class="ptitle">도서관</h2><div class="hgsh">${BKS.map((k,b)=>`<button data-b="${b}"><span class="cv"><span>${bkIm(b,0)}${R[b].n?'<em class="hgok">⭐</em>':''}${at(b)?`<em class="hgbm">🔖 ${at(b)+1} / ${k.p.length}</em>`:''}</span></span><b>${k.t}</b></button>`).join('')}</div>`;
+ V.innerHTML=`<h2 class="ptitle">도서관</h2><button class="esK" data-eh="ko"><svg viewBox="0 0 160 110" aria-hidden="true">    <path d="M80 26C64 14 40 12 18 18v70c22-6 46-4 62 8 16-12 40-14 62-8V18c-22-6-46-4-62 8z" fill="#fff" stroke="#4590c6" stroke-width="5" stroke-linejoin="round"/><path d="M80 26v70" stroke="#4590c6" stroke-width="4"/>    <circle cx="48" cy="46" r="13" fill="#ffc23d"/><path d="M28 78l16-18 10 10 8-8 10 14" fill="none" stroke="#5fcf95" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M94 42h34M94 56h34M94 70h22" stroke="#c9b6f2" stroke-width="5" stroke-linecap="round"/></svg>동영상 그림책</button><div class="hgsh">${BKS.map((k,b)=>`<button data-b="${b}"><span class="cv"><span>${bkIm(b,0)}${R[b].n?'<em class="hgok">⭐</em>':''}${at(b)?`<em class="hgbm">🔖 ${at(b)+1} / ${k.p.length}</em>`:''}</span></span><b>${k.t}</b></button>`).join('')}</div>`;
  V.querySelectorAll('.hgsh button').forEach(e=>e.onclick=()=>{const b=+e.dataset.b;openSay(BKS[b].t,()=>{back(koLib);koBook(b,0,BKS[b].p.length,koLib,0,at(b))})})}
 // ---- きょうの ぼうけん（2026-12-23 v2、指示書 韓国語_今日の冒険 v1）: えほん 3ページ＋りかい 1もん → 말놀이 4もん → もじ あそび 1つ → 옷 입히기 3かい
 // ひづけ を たね に して きめ、K.adv={v:2,d,step,plan,at,paid,hist} に ほぞん。at=くかん の なか の いち（とちゅう から の さいかい）。じゆうあそび の ステージ は すすめない
@@ -5169,7 +5179,7 @@ function advRun(){const A=KD().adv,s=A.plan[A.step],at=A.at;if(!s)return advDone
  play(s.k,s.k==='dress'?2:s.si,s.q,nx,at&&at.q?at:null)}
 function advDone(){const t=++S.tok;S.wait=null;prog('');V.innerHTML=`<h2 class="ptitle">오늘의 모험</h2>${advMap(4,1,1)}`;setTimeout(()=>t===S.tok&&chime(),600);setTimeout(()=>{if(t===S.tok)koFx(V.querySelector('.hgpad:last-child'),16)},900);
  setTimeout(()=>{if(t!==S.tok)return;const A=KD().adv,d=today(),first=A.paid!==d;S.adv=0;if(first){A.paid=d;A.hist=[...(A.hist||[]),d].slice(-30)}save();koEnd(koHome,first,PR[dayN()%3])},3000)}// ほうしゅう は 1にち 1かい（A.paid）
-$('#kobtn').addEventListener('click',()=>{A();koHome();if(!$('#ko').hidden)openSay('안녕! 한글로 놀자!',()=>{})});window.koIsl=koHome;
+$('#kobtn').addEventListener('click',()=>{A();koHome();if(!$('#ko').hidden)openSay('안녕! 한글로 놀자!',()=>{})});window.koIsl=koHome;window.koLibV=()=>{koHome();if(!$('#ko').hidden)koLib()};
 // ミッション から よぶ いりぐち
 miX.push(()=>{S.tok++;S.wait=null;kStop()});
 window.KOM={rng,open:gOpen,
@@ -5210,7 +5220,7 @@ function tmDue(){return!PV&&!TM().off&&tmLeft()<1}
 function tmMin(d){return Math.floor(((+d.s||0)+(+d.h||0))/60)}// りれき の ふん（h＝0に もどした ぶん・タイマー を とめて いた ぶん）
 function tmEx(d){const x=Math.round(d.ex);return x?` ${x>0?'＋':'−'} ${Math.abs(x)}ぷん`:''}
 function tmPic(){try{return pzCard(pzCur())}catch(e){return typeof KSB!='undefined'?KSB:''}}// よんだ プリンセス だけ（いつも は にんぎょひめ）
-function tmOn(){const h=s=>{const e=$(s);return!e||e.hidden};
+function tmOn(){if(TMV==='eh'&&window.ehOn){const e=ehOn();if(e!=null)return e}const h=s=>{const e=$(s);return!e||e.hidden};
  if(TMV==='wl'&&!h('#wlPl')){if(!h('#wlRs'))return false;if(h('#wlIt'))return true}// やすみ は かぞえない／どうが さいせい ちゅう は かぞえる
  try{if(window.tmSong&&tmSong())return true}catch(e){}// ようび の うた
  return Date.now()-TMI<60000}
@@ -6882,7 +6892,7 @@ function picker(done){const D=document.createElement('div');D.className='ehX ehK
 const UI={en:{again:'Listen again',guess:'Guess!',tap:'Tap the picture!',yes:'Yes!',no:'Good guess! Try again.',next:'Next',mim:'Your turn! Say it!',rec:'Record',stop:'Stop',mine:'Hear me',nomic:'Say it out loud!',end:'The end!',re:'Read again',fin:'Finish',start:'Start',shelf:'Picture Books',cont:'Continue',zero:'From the start',none:'No books yet!',stamp:'You got a stamp!',play:'Play a game!',who:'Who says this?',ord:'What came first? Tap in order!',good:'Great job!'},
  ja:{again:'もういちど きく',guess:'よそう しよう',tap:'えを タップしてね',yes:'せいかい！',no:'いい よそうだね。もういちど えらんでね',next:'つぎへ',mim:'まねして いってみよう',rec:'ろくおん',stop:'とめる',mine:'じぶんの こえを きく',nomic:'こえに だして いってみよう',end:'おしまい！',re:'もういちど よむ',fin:'おわる',start:'はじめる',shelf:'えほん',cont:'つづきから',zero:'はじめから',none:'まだ ほんが ないよ',stamp:'スタンプを もらったよ！',play:'ゲームで あそぶ',who:'この おとは どれかな？',ord:'でてきた じゅんばんに タップしてね',good:'よく できました！'},
  ko:{again:'다시 듣기',guess:'맞혀 보자!',tap:'그림을 눌러 봐!',yes:'맞았어!',no:'좋은 생각이야! 다시 골라 봐.',next:'다음',mim:'따라 말해 보자!',rec:'녹음',stop:'멈추기',mine:'내 목소리 듣기',nomic:'소리 내어 말해 보자!',end:'끝!',re:'다시 읽기',fin:'마치기',start:'시작',shelf:'그림책',cont:'이어서 읽기',zero:'처음부터',none:'아직 책이 없어요',stamp:'도장을 받았어!',play:'게임하기',who:'이 소리는 어느 것일까?',ord:'나온 순서대로 눌러 봐!',good:'참 잘했어!'}};
-const IC=Object.fromEntries(Object.entries({spk:'<path d="M3 9v6h4l5 5V4L7 9z"/><path d="M16 8a6 6 0 0 1 0 8M18.5 5a10 10 0 0 1 0 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',mic:'<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',stop:'<rect x="5" y="5" width="14" height="14" rx="2"/>',next:'<path d="M7 4l12 8-12 8z"/>'}).map(([k,v])=>[k,`<svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true">${v}</svg>`]));
+const IC=Object.fromEntries(Object.entries({spk:'<path d="M3 9v6h4l5 5V4L7 9z"/><path d="M16 8a6 6 0 0 1 0 8M18.5 5a10 10 0 0 1 0 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',mic:'<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',pause:'<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>',stop:'<rect x="5" y="5" width="14" height="14" rx="2"/>',next:'<path d="M7 4l12 8-12 8z"/>'}).map(([k,v])=>[k,`<svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true">${v}</svg>`]));
 const V=document.createElement('section');V.id='ehV';V.hidden=true;V.setAttribute('aria-label','写真絵本');document.body.append(V);
 let R=null,spT=0,utt=null;
 const vo=l=>{const q=v=>(/premium|enhanced|プレミアム|拡張/i.test(v.name)?3:0)+(/samantha|ava|allison|kyoko|o-ren|yuna|google/i.test(v.name)?2:0)+(v.lang.replace('_','-')==='en-US')-(/eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley/i.test(v.name)?4:0);return speechSynthesis.getVoices().filter(v=>v.lang.toLowerCase().startsWith(l)).sort((a,b)=>q(b)-q(a))[0]};
@@ -6903,9 +6913,9 @@ function items(b){const L=[];b.spreads.forEach(s=>{const c=s.quiz.choices[s.quiz
 const card=(c,i)=>`<button data-v="qa" data-i="${i}" aria-label="${esc(c.label||pic(c.k)?.n[0])}">${c.s?`<img src="${c.s}" alt="">`:`<b>${esc(c.label)}</b>`}</button>`;
 function quizGo(){const L=items(R.b);R.Q={L,q:mix(L).slice(0,6),n:0,o:null};quizShow()}
 function quizShow(){const r=R,Q=r.Q,T=UI[r.b.lang];r.k++;recOff();Q.w=0;let tx,mid,ag='';
- if(Q.n<Q.q.length){const a=Q.q[Q.n];Q.c=mix([a,...mix(Q.L.filter(x=>x!==a)).slice(0,2)]);r.say=a.m;tx=esc(a.m)+`<small>${T.who}</small>`}
- else if(!Q.o){const p=new Set(mix(Q.L).slice(0,4));Q.o=Q.L.filter(x=>p.has(x));Q.t=0;Q.c=mix(Q.o);r.say=T.ord;tx=T.ord}
- else{V.innerHTML=`<div class="evP evG">${STAR}</div><p class="evT">${T.good}</p><div class="evB"><button data-v="stop" class="m">${IC.next}${T.fin}</button></div>`;try{fanfare()}catch(e){}return speak(T.good)}
+ if(Q.n<Q.q.length){const a=Q.q[Q.n];Q.c=mix([a,...mix(Q.L.filter(x=>x!==a)).slice(0,2)]);r.say=a.m;tx=esc(a.m)+`<small>${Q.wh||T.who}</small>`}
+ else if(!Q.o&&!Q.nx){const p=new Set(mix(Q.L).slice(0,4));Q.o=Q.L.filter(x=>p.has(x));Q.t=0;Q.c=mix(Q.o);r.say=T.ord;tx=T.ord}
+ else{if(r.v)return vEnd();V.innerHTML=`<div class="evP evG">${STAR}</div><p class="evT">${T.good}</p><div class="evB"><button data-v="stop" class="m">${IC.next}${T.fin}</button></div>`;try{fanfare()}catch(e){}return speak(T.good)}
  V.innerHTML=`<div class="evH"><button data-v="stop">${esc(r.exit||T.fin)}</button></div><p class="evT evM" lang="${r.b.lang}">${tx}</p><div class="evQ evL">${Q.c.map(card).join('')}</div><div class="evB"><button data-v="again">${IC.spk}${T.again}</button></div>`;speak(r.say)}
 function quizTap(x){const r=R,Q=r.Q,T=UI[r.b.lang],c=Q.c[+x.dataset.i];if(Q.w||x.classList.contains('e-ok'))return;
  if(Q.o){if(c!==Q.o[Q.t]){x.classList.add('e-no');setTimeout(()=>x.classList.remove('e-no'),900);return speak(T.no)}
@@ -6914,8 +6924,9 @@ function quizTap(x){const r=R,Q=r.Q,T=UI[r.b.lang],c=Q.c[+x.dataset.i];if(Q.w||x
  const k=r.k;setTimeout(()=>R===r&&r.k===k&&quizShow(),1800)}
 const chs=s=>{const L=s.quiz.choices.map((c,i)=>({...c,i,s:pic(c.pic)?.s})).filter(c=>c.s||c.label);return L.length>1&&L.some(c=>c.i===s.quiz.answer)?L:null};
 function mix(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
-function play(b,P,o){if(R)stop();R={b,P,i:o.from,k:0,bg:bgW,...o};V.hidden=false;try{A();bgm('off');const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}return turn()}
-function stop(){if(!R)return;const r=R;R=null;hush();recOff();V.hidden=true;V.innerHTML='';try{bgm(r.bg)}catch(e){}r.done?.()}
+function begin(o){if(R)stop();R={k:0,bg:bgW,...o};V.hidden=false;try{A();bgm('off');const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}}
+function play(b,P,o){begin({b,P,i:o.from,...o});return turn()}
+function stop(){if(!R)return;const r=R;R=null;hush();recOff();if(r.v)vKill();V.hidden=true;V.innerHTML='';try{bgm(r.bg)}catch(e){}r.done?.()}
 // 読んだ記録 progress {bookId,at:つぎに 読む 見開き(0＝はじめ),stamps,lastRead}。プレビュー・動作確認モードでは 書かない
 function note(r,ch){if(r.exit||PV)return;const id=r.b.id;tx('readwrite',t=>{const o=t.objectStore('progress'),q=o.get(id);q.onsuccess=()=>{const p=q.result||{bookId:id,at:0,stamps:0,lastRead:''};o.put({...p,...ch(p)})}}).catch(e=>console.error(e))}
 // じかんぎれ の ときは いまの 見開きを おえてから しずかに とじる（done の tmGate が おしまい画面を だす）
@@ -6940,7 +6951,7 @@ function step(st){const r=R,b=r.b,s=r.s,T=UI[b.lang],n=b.spreads.length;r.k++;re
 V.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset.v==='opn'){e.preventDefault();e.target.click()}});
 V.addEventListener('click',e=>{const x=e.target.closest('[data-v]');if(!x||!R)return;const v=x.dataset.v,T=UI[R.b.lang];
  if(v==='stop')stop();else if(v==='again'){if(rc)return;clip?.pause();speak(R.say)}else if(v==='turn'){x.disabled=true;adv()}else if(v==='re'){R.i=-1;x.disabled=true;turn()}
- else if(v==='qz')quizGo();else if(v==='qa')quizTap(x);
+ else if(v==='qz')quizGo();else if(v==='qa')quizTap(x);else if(v==='vg')vGo(x);else if(v==='vs'){if(R.on)vRest();else if(R.pz)vShow()}else if(v==='vw')tmDue()?stop():vShow();
  else if(v==='rec')record();else if(v==='mine'){hush();if(clip){clip.currentTime=0;clip.play().catch(e=>console.error(e))}}
  else if(v==='opn'){try{chime()}catch(e){}step('open')}
  else if(v==='ch'){if(V.querySelector('.evQ .e-ok'))return;const i=+x.dataset.i;if(i!==R.s.quiz.answer){x.classList.add('e-no');return speak(T.no)}
@@ -6979,9 +6990,9 @@ const vNeed=d=>d.quiz.type==='none'?1:3;
 function vCheck(d){if(!d.yt)return'YouTubeのURLを貼ってください';if(!d.title.trim())return'題名を入れてください';if(d.seen!==d.yt)return'プレビューで動画を再生して、確かめてから保存してください';
  if(d.e!=null&&d.e<=(d.s||0)+5)return'「おわり」は「はじめ」より後ろにしてください';const L=d.quiz.items.slice(0,vNeed(d));if(L.some(x=>!x.pic))return`絵を${L.length}枚選んでください`;
  if(new Set(L.map(x=>x.pic)).size<L.length)return'同じ絵が入っています。別の絵を選んでください';if(d.quiz.type==='sound'&&L.some(x=>!x.say.trim()))return'音まねの言葉を3つ入れてください';if(d.quiz.type==='find'&&L.some(x=>!x.label.trim()))return'絵の名前を3つ入れてください';return''}
-let D=null,vp=null,vn=0;
+let D=null,vp=null,vn=0,vi=0;
 const mmss=n=>n==null?'指定なし':`${n/60|0}:${String(Math.round(n)%60).padStart(2,'0')}`,vq=s=>E.querySelector(s);
-function vKill(){vn++;try{vp?.destroy()}catch(e){}vp=null}
+function vKill(){vn++;clearInterval(vi);try{vp?.destroy()}catch(e){}vp=null}
 const vOut=()=>{vKill();D=null;return list()};
 async function vEdit(id){const b=id&&await tx('readonly',t=>t.objectStore('books').get(id));if(id&&!b)throw '本が見つかりません';
  D=b?{...b,quiz:{type:b.quiz.type,items:b.quiz.items.map(x=>({...x}))},seen:b.ng?'':b.yt,lt:1}:{id:uid(),kind:'video',title:'',lang:'en',at:Date.now(),yt:'',ch:'',dur:null,off:false,s:null,e:null,ng:null,quiz:{type:'sound',items:[]},seen:''};
@@ -6999,11 +7010,12 @@ function vCut(){vq('#vS').innerHTML=!D.yt?'':`<p class="ehS">再生して、広�
 async function vCov(){const d=D,c=d.ph&&await draw(d.ph,500);if(D!==d||!vq('#vC'))return;vq('#vC').innerHTML=`<p class="ehF">表紙</p><div class="ehO"><div class="ehA">${c?'':esc(d.title)||'題名のカード'}</div><div class="ehR"><label class="ehG">${c?'写真を変える':'表紙の写真を選ぶ（任意）'}<input type="file" id="vF" accept="image/*"></label>${c?'<button data-y="rot">右に回す</button><button data-y="noph">写真を使わない</button>':''}</div></div>`;if(c)vq('.ehA').append(c)}
 function vQuiz(){const t=D.quiz.type;vq('#vQ').innerHTML=`<p class="ehS">${t==='order'?'お話に出てくる順に、絵を3枚選びます。':t==='none'?'お話に出てくる絵を1枚選びます。':'お話に出てくる絵を3枚選びます。'}見る前の予想では、1枚目が正解になります。はずれの絵は自動で入ります。</p><div class="ehQ">${D.quiz.items.slice(0,vNeed(D)).map((x,i)=>`<div><button data-y="pic" data-i="${i}" aria-label="${i+1}枚目の絵を選ぶ">${pic(x.pic)?`<img src="${pic(x.pic).s}" alt="">`:`${i+1}枚目を選ぶ`}</button><input data-w="label" data-i="${i}" value="${esc(x.label)}" aria-label="${i+1}枚目の名前" placeholder="絵の名前">${t==='sound'?`<input data-w="say" data-i="${i}" value="${esc(x.say)}" aria-label="${i+1}枚目の音まね" placeholder="音まね（例 quack）">`:''}</div>`).join('')}</div>`}
 const VE={2:'URLが正しくありません',100:'動画が削除されたか、非公開です',101:'この動画は削除されたか、アプリの中では再生できない設定です',150:'この動画は削除されたか、アプリの中では再生できない設定です'};
+// 削除・埋め込み不可 の しるし（親の 一覧に「差し替え」）
+function vBad(d,c){if([100,101,150].includes(c))tx('readwrite',t=>{const o=t.objectStore('books'),y=d.yt,q=o.get(d.id);q.onsuccess=()=>{const b=q.result;if(b&&b.yt===y)o.put({...b,ng:{code:c,at:Date.now()}})}}).catch(x=>console.error(x))}
 function vPlay(){vKill();const my=vn,d=D,y=d.yt,box=vq('#vP');box.hidden=false;box.innerHTML='<div id="vPi"></div>';const bad=t=>{clearTimeout(to);say3(t,1)},to=setTimeout(()=>my===vn&&bad('動画を読み込めません。ネットの接続を確かめてください'),12000);
  ytApi().then(()=>{if(my!==vn)return;vp=new YT.Player('vPi',{videoId:y,playerVars:{playsinline:1,controls:1,rel:0,iv_load_policy:3,...(d.s!=null?{start:d.s}:{})},events:{onReady:()=>clearTimeout(to),
   onStateChange:e=>{if(my!==vn||e.data!==1)return;const n=vp.getDuration();if(n)d.dur=Math.round(n);if(d.seen!==y){d.seen=y;say3('')}vInfo()},
-  onError:e=>{if(my!==vn)return;d.seen='';bad((VE[e.data]||`再生できませんでした（${e.data}）`)+'。別の動画のURLに変えてください');
-   if([100,101,150].includes(e.data))tx('readwrite',t=>{const o=t.objectStore('books'),q=o.get(d.id);q.onsuccess=()=>{const b=q.result;if(b&&b.yt===y)o.put({...b,ng:{code:e.data,at:Date.now()}})}}).catch(x=>console.error(x))}}})}).catch(()=>my===vn&&bad('動画を読み込めません。ネットの接続を確かめてください'))}
+  onError:e=>{if(my!==vn)return;d.seen='';bad((VE[e.data]||`再生できませんでした（${e.data}）`)+'。別の動画のURLに変えてください');vBad(d,e.data)}}})}).catch(()=>my===vn&&bad('動画を読み込めません。ネットの接続を確かめてください'))}
 // URL が かわったら 題名・チャンネルを とる（キー なし の oEmbed。おくるのは 動画の URL だけ）
 async function vUrl(v){const y=ytId(v),d=D;if(y===d.yt)return;Object.assign(d,{yt:y,ch:'',dur:null,s:null,e:null,seen:''});say3(v.trim()&&!y?'YouTubeの動画のURLではないようです':'',1);vInfo();vCut();if(!y){vKill();vq('#vP').hidden=true;return}vPlay();
  try{const r=await fetch('https://www.youtube.com/oembed?format=json&url='+encodeURIComponent('https://www.youtube.com/watch?v='+y),{referrerPolicy:'origin'});if(!r.ok)throw r.status;const j=await r.json();if(D!==d||d.yt!==y)return;d.ch=String(j.author_name||'');vInfo();
@@ -7025,21 +7037,54 @@ E.addEventListener('click',async e=>{const b=e.target.closest('[data-y]');if(!b|
  if(D.seen!==D.yt||!vp?.getCurrentTime)return say3('先に、動画の▶を押して再生してください',1);
  if(a==='tail'){vp.seekTo(Math.max(0,vp.getDuration()-20),true);return vp.playVideo()}D[a]=Math.round(vp.getCurrentTime());D.dirty=1;vCut()
  }catch(x){fail(x)}finally{busy=false}});
-// ---- 本棚（子ども）。言語ごと。いまは 英語の島の カード（data-eh="en"）だけ。ほかの 島にも data-eh の ボタンを 置けば ひらく
+// ---- 動画絵本 子ども（段階3）: 予想1問 → 動画 → 復習（なし も ある）→ スタンプ。画面は 写真絵本と 同じ #ehV・R・V の クリックを つかう
+const VX={en:{q:'What is in the story?',find:'Which one is it?',tap:'Touch the triangle!',pause:'Pause',play:'Play',watch:'Watch again',ask:'Please tell a grown-up!'},
+ ja:{q:'おはなしに でてくるのは どれかな？',find:'どれかな？',tap:'さんかくを おしてね',pause:'とめる',play:'つづきを みる',watch:'もういちど みる',ask:'おうちの ひとに しらせてね'},
+ ko:{q:'이야기에 나오는 건 뭘까?',find:'어느 것일까?',tap:'세모를 눌러 봐!',pause:'멈추기',play:'이어 보기',watch:'다시 보기',ask:'어른에게 알려 주세요'}};
+// 予想の はずれ: 単語絵に ほかの 絵柄が なく、お話に 出にくい もの だけ（「ねこ」と「cat」の ような おなじ ものが 2まい ならばない）
+const VD=['ladder','motorcycle','taxi','pearl','nurse','らっぱ','ろうそく','かめら','ぴあの','てれび','ふぉーく','まかろん','きって','まふらー','ぽすと'];
+const TCH=/iPad|iPhone|iPod/.test(navigator.userAgent)||/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1;
+const vHead=()=>`<div class="evH"><button data-v="stop">${UI[R.b.lang].fin}</button></div>`,vStamp=r=>note(r,p=>({at:0,stamps:p.stamps+1,lastRead:tmKey()}));
+function vBook(b,P,done){begin({b,P,i:-1,v:1,done});ytApi().catch(()=>{});return b.ng?vNg():vGuess()}
+async function vGuess(){const r=R,k=++r.k,a=r.b.quiz.items[0],U=new Set(r.b.quiz.items.map(x=>x.pic)),L=mix([{k:a.pic,label:a.label,s:pic(a.pic)?.s,a:1},...mix(VD.map(picFind).filter(c=>c&&!U.has(c.k))).slice(0,2).map(c=>({k:c.k,label:picLab(c,r.b.lang),s:c.s}))]),p=r.P.get(r.b.cover.photo),c=p&&await draw(p,1000).catch(()=>null);
+ if(R!==r||r.k!==k)return;r.G=L;r.say=VX[r.b.lang].q;V.innerHTML=`${vHead()}<div class="evP">${c?'':`<b class="evC" lang="${r.b.lang}">${esc(r.b.title)}</b>`}</div><p class="evT" lang="${r.b.lang}">${r.say}</p><div class="evQ">${L.map((x,i)=>card(x,i).replace('"qa"','"vg"')).join('')}</div><div class="evB"><button data-v="again">${IC.spk}${UI[r.b.lang].again}</button></div>`;if(c)V.querySelector('.evP').append(c);speak(r.say)}
+function vGo(x){const r=R,k=r.k,T=UI[r.b.lang],c=r.G[x.dataset.i];if(V.querySelector('.evQ .e-ok'))return;if(!c.a){x.classList.add('e-no');return speak(T.no)}
+ x.classList.add('e-ok');try{chime()}catch(e){}speak(T.yes+' '+(c.label||''));setTimeout(()=>R===r&&r.k===k&&vShow(),1800)}
+// プレイヤーは さわれない（pointer-events）。とめたら 消して「つづきを みる」に する。さいしょの ▶ だけ iPad では iframe を じかに おす（.tap＝わくの そとへ 題名と ロゴを 出す。Watch & Learn と 同じ）
+function vShow(){const r=R,b=r.b,X=VX[b.lang];r.k++;hush();vKill();const my=vn,on=()=>R===r&&my===vn;r.st='vid';r.on=r.dn=r.pz=0;
+ V.innerHTML=`${vHead()}<div class="evY" data-v="vs"><div class="evYf${TCH?' tap':''}"><div id="evYi"></div></div></div><div class="evB"><p class="evT" lang="${b.lang}" hidden>${X.tap}</p><button data-v="vs" class="m" hidden>${IC.pause}${X.pause}</button></div>`;
+ const F=V.querySelector('.evYf'),H=V.querySelector('.evB .evT'),to=setTimeout(()=>on()&&vNg(),15000),tap=()=>{if(!on()||r.on)return;F.classList.add('tap');H.hidden=false;speak(X.tap)};
+ const ad=()=>{try{const d=vp.getVideoData();return!!(d?.video_id&&d.video_id!==b.yt)}catch(e){return false}};r.ad=ad;
+ ytApi().then(()=>{if(!on())return;const st=r.pos??b.s;vp=new YT.Player('evYi',{videoId:b.yt,playerVars:{playsinline:1,controls:0,fs:0,disablekb:1,iv_load_policy:3,rel:0,cc_lang_pref:b.lang,hl:b.lang,...(st!=null?{start:Math.floor(st)}:{})},events:{
+  onReady:()=>{clearTimeout(to);if(!on())return;if(TCH)return tap();try{vp.playVideo()}catch(e){}setTimeout(tap,2500)},
+  onError:e=>{clearTimeout(to);if(!on())return;vBad(b,e.data);vNg()},
+  onStateChange:e=>{if(!on())return;const s=e.data;if(s===1&&!r.on){r.on=1;hush();F.classList.remove('tap');H.hidden=true;H.nextElementSibling.hidden=false;clearInterval(vi);
+    vi=setInterval(()=>{if(!on()||!vp?.getCurrentTime||ad())return;const n=b.e??vp.getDuration()-1.5;if(n>1&&vp.getCurrentTime()>=n)vDone()},200)}
+   else if(s===2&&r.on)vRest();else if(s===0&&!ad())vDone()}}})}).catch(()=>{clearTimeout(to);if(on())vNg()})}
+addEventListener('blur',()=>setTimeout(()=>{if(R?.st==='vid'&&!R.on&&!R.pz&&vp&&document.activeElement?.tagName==='IFRAME'&&V.contains(document.activeElement))try{vp.playVideo()}catch(e){}},500));
+function vRest(){const r=R;if(!r?.on||r.dn)return;try{if(!r.ad())r.pos=vp.getCurrentTime()}catch(e){}vKill();r.on=0;r.pz=1;V.querySelector('.evY').innerHTML=`<span class="evR">${IC.next}</span>`;const b=V.querySelector('.evB button');b.innerHTML=IC.next+VX[r.b.lang].play}
+function vDone(){const r=R,b=r.b,t=b.quiz.type;if(r.dn)return;r.dn=1;vKill();r.on=0;r.st='';r.pos=null;if(tmDue()){vStamp(r);return stop()}if(t==='none')return vEnd();
+ const L=b.quiz.items.map(x=>({k:x.pic,label:x.label,s:pic(x.pic)?.s,m:t==='sound'?x.say:x.label}));r.Q={L,q:t==='order'?[]:mix(L),n:0,o:null,nx:t!=='order',wh:t==='find'?VX[b.lang].find:''};quizShow()}
+function vEnd(){const r=R,T=UI[r.b.lang];r.k++;vStamp(r);r.say=T.stamp;V.innerHTML=`${vHead()}<div class="evP evG">${STAR}</div><p class="evT" lang="${r.b.lang}">${T.stamp}</p><div class="evB"><button data-v="vw">${VX[r.b.lang].watch}</button><button data-v="stop" class="m">${IC.next}${T.fin}</button></div>`;try{fanfare()}catch(e){}speak(T.good+' '+T.stamp)}
+// 見られない とき（削除・埋め込み不可・ネットなし）
+function vNg(){const r=R,X=VX[r.b.lang];r.k++;vKill();r.st='';r.on=0;r.say=X.ask;V.innerHTML=`${vHead()}<div class="evP"><b class="evC" lang="${r.b.lang}">${esc(r.b.title)}</b></div><p class="evT" lang="${r.b.lang}">${X.ask}</p><div class="evB"><button data-v="again">${IC.spk}${UI[r.b.lang].again}</button></div>`;speak(X.ask)}
+window.ehOn=()=>R?.st==='vid'?!!R.on:null;// 学習タイマー: 動画の あいだは さわらなくても かぞえる、とめて いる あいだは かぞえない
+
+// ---- 本棚（子ども）。言語ごと。data-eh="en|ja|ko" の ボタンで ひらく（英語の島・にほんごの島・도서관）
 const H=$('#eh');let shN=0;
 async function shelf(l){const k=++shN,T=UI[l];A();view('eh');if(TMV!=='eh')return;H.lang=l;H.innerHTML=`<div class="top"><button class="back" data-h="back">${l==='en'?'Back':l==='ko'?'뒤로':'もどる'}</button></div><h2 class="ptitle">${T.shelf}</h2><div class="esL"></div>`;
  const G=H.querySelector('.esL');try{const[L,pr]=await Promise.all([tx('readonly',t=>t.objectStore('books').getAll()),tx('readonly',t=>t.objectStore('progress').getAll())]),M=new Map(pr.map(p=>[p.bookId,p]));
-  const bs=L.filter(b=>b.lang===l&&b.spreads.length).sort((a,b)=>a.at-b.at);if(k!==shN)return;if(!bs.length){G.innerHTML=`<p class="esN">${T.none}</p>`;return}
-  G.innerHTML=bs.map(b=>{const p=M.get(b.id),n=b.spreads.length,at=p&&p.at<n?p.at:0;return`<div class="esB"><button data-h="read" data-id="${b.id}" data-at="${at||-1}"><span class="esC"></span>${p?.stamps?`<span class="esS" aria-label="スタンプ ${p.stamps}">${STAR}<i>${p.stamps}</i></span>`:''}<b>${esc(b.title)||T.shelf}</b>${at?`<span class="esP"><i style="width:${at/n*100}%"></i></span><em>${T.cont}</em>`:''}</button>${at?`<button class="esZ" data-h="read" data-id="${b.id}" data-at="-1">${T.zero}</button>`:''}</div>`}).join('');
+  const bs=L.filter(b=>b.lang===l&&(b.kind==='video'||b.spreads.length)).sort((a,b)=>a.at-b.at);if(k!==shN)return;if(!bs.length){G.innerHTML=`<p class="esN">${T.none}</p>`;return}
+  G.innerHTML=bs.map((b,i)=>{const p=M.get(b.id),n=b.spreads.length,at=p&&p.at<n?p.at:0;return`<div class="esB"><button data-h="read" data-id="${b.id}" data-at="${at||-1}"><span class="esC${b.cover.photo?'':' esT esT'+i%4}">${b.cover.photo?'':esc(b.title)||T.shelf}</span>${p?.stamps?`<span class="esS" aria-label="スタンプ ${p.stamps}">${STAR}<i>${p.stamps}</i></span>`:''}${b.cover.photo?`<b>${esc(b.title)||T.shelf}</b>`:''}${at?`<span class="esP"><i style="width:${at/n*100}%"></i></span><em>${T.cont}</em>`:''}</button>${at?`<button class="esZ" data-h="read" data-id="${b.id}" data-at="-1">${T.zero}</button>`:''}</div>`}).join('');
   for(const[i,b]of bs.entries()){const p=b.cover.photo&&await tx('readonly',t=>t.objectStore('photos').get(b.cover.photo));if(k!==shN)return;const c=p&&await draw(p,500).catch(()=>null);if(k!==shN)return;if(c)G.children[i].querySelector('.esC').append(c)}
  }catch(e){console.error(e);if(k===shN)G.innerHTML=`<p class="esN">本を 読みこめませんでした。アプリを 閉じて、もういちど 開いてください</p>`}}
 let opn=0;
-H.addEventListener('click',async e=>{const x=e.target.closest('[data-h]');if(!x)return;const l=H.lang;if(x.dataset.h==='back'){shN++;return l==='en'?enIsl():view('home')}
+H.addEventListener('click',async e=>{const x=e.target.closest('[data-h]');if(!x)return;const l=H.lang;if(x.dataset.h==='back'){shN++;return l==='en'?enIsl():l==='ko'?koLibV():view('home')}
  if(opn||R)return;opn=1;try{const id=x.dataset.id,[b,ps]=await Promise.all([tx('readonly',t=>t.objectStore('books').get(id)),tx('readonly',t=>t.objectStore('photos').index('bookId').getAll(id))]);
-  if(b&&!$('#eh').hidden)await play(b,new Map(ps.map(p=>[p.id,p])),{from:+x.dataset.at,to:b.spreads.length,end:true,done:()=>tmGate()||shelf(l)})}catch(e){console.error(e)}finally{opn=0}});
-document.querySelectorAll('[data-eh]').forEach(b=>b.addEventListener('click',()=>shelf(b.dataset.eh)));
+  const go=()=>tmGate()||shelf(l),M=new Map(ps.map(p=>[p.id,p]));if(b&&!$('#eh').hidden)await(b.kind==='video'?vBook(b,M,go):play(b,M,{from:+x.dataset.at,to:b.spreads.length,end:true,done:go}))}catch(e){console.error(e)}finally{opn=0}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-eh]');if(b)shelf(b.dataset.eh)});
 window.ehParent=()=>{$('#pzO').hidden=true;E.hidden=false;E.scrollTop=0;msg='';html(MS);list().catch(fail)};
-window.EH_T={ytId,vCheck,shelf,items,play,stop,parse,merge,assign,auto,rotCrop,spread,slotOf,draw,tx,cat};// ehon_src/test_ehon.js が つかう
+window.EH_T={VD,picFind,vBook,now:()=>R,yp:()=>vp,ytId,vCheck,shelf,items,play,stop,parse,merge,assign,auto,rotCrop,spread,slotOf,draw,tx,cat};// ehon_src/test_ehon.js が つかう
 }
 //EHONEND
 // まえ に いた 島 から はじめる（確認モード の あと は はいる まえ の がめん）
