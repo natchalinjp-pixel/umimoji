@@ -1711,6 +1711,9 @@ body:has(#mi:not([hidden])){color-scheme:light;color:var(--ink)}main:has(>#mi:no
 .esP{width:90%;height:10px;border-radius:9px;background:var(--line);overflow:hidden}.esP i{display:block;height:100%;background:var(--aqua)}.esS{position:absolute;right:-8px;top:-12px;width:76px;height:76px;z-index:1}.esS svg{width:100%;height:100%;filter:drop-shadow(0 2px 3px #0004)}.esS i{position:absolute;inset:0;display:grid;place-items:center;padding-top:6px;font-style:normal;font-weight:900;font-size:22px;color:#7a4b00}.esZ{font-weight:700;font-size:18px}.esN{font-size:26px;font-weight:900;text-align:center;grid-column:1/-1}
 @media(prefers-reduced-motion:reduce){.evS svg,.evG svg{animation:none}}
 #tmMs{z-index:65}
+.ehY{position:relative;width:min(100%,640px);aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}.ehY iframe{position:absolute;inset:0;width:100%;height:100%;border:0}#ehP [hidden]{display:none}.ehZ{color:#b3403a;font-weight:700}
+.ehA{flex:none;width:200px;aspect-ratio:4/3;border-radius:12px;background:#2f7d95;color:#fff;display:grid;place-items:center;text-align:center;padding:10px;font-weight:900;overflow:hidden;overflow-wrap:anywhere}.ehA canvas{max-width:100%;max-height:130px}.ehO>.ehF{flex:1}
+#ehP .ehKg button{min-height:128px}
 /*EHONCSSEND*/
 </style>
 </head>
@@ -3279,7 +3282,7 @@ $('#pzBack')?.addEventListener('click',()=>{renderGrid();view('home')});
 {const hold=el=>{let t;el.classList.add('pzHold');const off=()=>{clearTimeout(t);el.classList.remove('hold')},on=e=>{e.preventDefault();off();el.classList.add('hold');t=setTimeout(()=>{off();otn(pzParent)},3000)};
  el.addEventListener('touchstart',on,{passive:false});el.addEventListener('touchend',off);el.addEventListener('touchcancel',off);el.onpointerdown=e=>{if(e.pointerType!=='touch')on(e)};el.onpointerup=e=>{if(e.pointerType!=='touch')off()}};
  const c=$('#pzCorner');if(c){hold(c);const h=c.parentNode.querySelector('.ptitle');if(h)hold(h)}}
-const APP_VER='2026.12.24-9';// こうしん する たび に かえる（おや よう せってい に でる）
+const APP_VER='2026.12.24-10';// こうしん する たび に かえる（おや よう せってい に でる）
 function pzParent(){const cats=Object.keys(PZ.price),st=(k,v)=>`<span class="pzSt"><button data-a="${k}" data-d="-1">−</button><b>${v}</b><button data-a="${k}" data-d="1">＋</button></span>`;
  pzModal(`<h3>おや よう せってい</h3><div class="pzPar">
  <p>プリンセス <button data-a="all">ぜんいん よぶ</button><button data-a="none">さいしょに もどす</button></p>
@@ -3292,7 +3295,7 @@ function pzParent(){const cats=Object.keys(PZ.price),st=(k,v)=>`<span class="pzS
   <p>きょうの ミッション <button data-a="miL">${MI().off?'🔓 ロックを つかう':'🔒 ミッションの ロックを 切る'}</button><button data-a="miR">🔄 きょうの ミッションを 作り直す</button>${miLocked()?'<button data-a="miK">🌙 きょうは スキップする</button>':''}</p>
   <p>Watch &amp; Learn <button data-a="wl">🎬 どうが の せってい</button></p>
  ${(x=>`<p>English words found: ${x.n} / ${x.all}<br>にがて（weak）: ${x.weak.join(', ')||'なし'}</p>`)(hsStat())}
- <p>写真絵本 <button data-a="eh">📚 写真絵本の取り込み</button><small>写真は この iPad の中だけ。Safariの データを 消すと 写真絵本も 消えます</small></p>
+ <p>動画絵本 <button data-a="eh">📚 動画絵本の追加</button><small>登録した本は この iPad の中だけ。Safariの データを 消すと 登録した本も 消えます</small></p>
  <p>しんちょく <button data-a="mv">📦 しんちょくを うつす</button></p>
  <p>バージョン ${APP_VER} <span id="swU"></span></p></div><div class="row"><button class="go pzX">とじる</button></div>`);
  swDraw();window.swChk?.();$('#pzOV .pzPar').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,d=+b.dataset.d||0;if(a==='mv')return mvOpen();if(a==='eh')return ehParent();if(a==='upd'){b.textContent='こうしん しています…';return swGo()}if(a==='wl')return wlParent();if(a==='tm')return tmParent();if(a==='miK')return miAdult();if(a==='miL'||a==='miR')miSet(a);
@@ -4055,7 +4058,7 @@ function wlOpen(){A();ytApi().catch(()=>{});view('wl');pick().then(()=>ws('g:pic
 // YouTube IFrame Player API（よみこみ は いちど。しっぱい したら つぎ また ためす）
 let api=null;const ytApi=()=>window.YT&&YT.Player?Promise.resolve():(api??=new Promise((y,n)=>{const p=window.onYouTubeIframeAPIReady;window.onYouTubeIframeAPIReady=()=>{p&&p();y()};
  const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=n;document.head.append(s);setTimeout(()=>n('timeout'),9000)}).catch(e=>{api=null;throw e}));
-function kill(){if(P)clearInterval(P.iv);$('#wlTap').hidden=true;$('#wlYT').classList.remove('tap');try{yp&&yp.destroy()}catch(e){}yp=null;$('#wlYT').innerHTML='';$('#wlYT').style.visibility=''}
+window.ytApi=ytApi;function kill(){if(P)clearInterval(P.iv);$('#wlTap').hidden=true;$('#wlYT').classList.remove('tap');try{yp&&yp.destroy()}catch(e){}yp=null;$('#wlYT').innerHTML='';$('#wlYT').style.visibility=''}
 async function play(t){if(tmGate()){tk++;kill();P=null;return}const my=++tk;P={t,L:pl(t),i:0};$('#wlPk').hidden=$('#wlMp').hidden=true;$('#wlPl').hidden=false;$('#wlRs').hidden=true;
  $('#wlIt').hidden=false;$('#wlGo').hidden=true;pzB($('#wlItP')),pzB($('#wlRsP'));$('#wlItT').textContent=t.line;
  load(my);ws('l:'+t.book)}// こえ は まって いる あいだ だけ（どうが が はじまったら とめる）
@@ -6810,7 +6813,7 @@ function merge(b,r){if(r.title)b.title=r.title;if(r.lang)b.lang=r.lang;b.cover.r
 const hasText=b=>!!(b.cover.read||b.spreads.some(s=>s.readClosed||s.readOpen||s.mimic||s.quiz.choices.some(c=>c.pic||c.label)));
 
 // ---- 画面
-const E=document.createElement('section');E.id='ehP';E.hidden=true;E.setAttribute('aria-label','写真絵本の取り込み');document.body.append(E);
+const E=document.createElement('section');E.id='ehP';E.hidden=true;E.setAttribute('aria-label','動画絵本の追加');document.body.append(E);
 let B=null,P=new Map(),TH=new Map(),busy=false,sv=0,msg='';
 const put=()=>{clearTimeout(sv);sv=0;return B&&tx('readwrite',t=>{t.objectStore('books').put(B)})};
 const fail=e=>{console.error(e);say3(typeof e==='string'?e:e?.name==='QuotaExceededError'?'iPadの空き容量が足りません。保存できませんでした':'保存できませんでした。もう一度試してください（'+(e?.name||e)+'）',1)};
@@ -6823,10 +6826,10 @@ const MS='<p class="ehM" role="status" hidden></p>';
 const arm=(b,t)=>{if(b.dataset.ok)return true;const o=b.textContent;b.dataset.ok=1;b.textContent=t;b.classList.add('arm');setTimeout(()=>{if(b.isConnected){delete b.dataset.ok;b.textContent=o;b.classList.remove('arm')}},4000);return false};
 
 async function list(){B=null;P.clear();TH.clear();const L=await tx('readonly',t=>t.objectStore('books').getAll()),q=await navigator.storage?.estimate?.().catch(()=>0);L.sort((a,b)=>b.at-a.at);
- html(`<div class="ehT"><button data-a="close">閉じる</button><h2>写真絵本の取り込み</h2></div>${MS}
- <p class="ehN"><b>写真と文章は、このiPadの中だけに保存されます。</b>Safariの「履歴とWebサイトデータを消去」やアプリのアイコンの削除で、写真絵本は消えます。進捗の書き出しにも入りません。<br>Safariとホーム画面のアプリは保存場所が別です。いつも使うほうで取り込んでください。</p>
- <button class="ehG" data-a="new">新しい本を作る</button>
- ${L.map(b=>`<div class="ehB"><div><b>${esc(b.title)||'（題名なし）'}</b><span>${LN[b.lang]}・写真${b.photos.length}枚・見開き${b.spreads.length}</span></div><button data-a="edit" data-id="${b.id}">編集</button><button data-a="del" data-id="${b.id}">削除</button></div>`).join('')||'<p>まだ本がありません。</p>'}
+ html(`<div class="ehT"><button data-a="close">閉じる</button><h2>動画絵本の追加</h2></div>${MS}
+ <p class="ehN"><b>登録した本と表紙の写真は、このiPadの中だけに保存されます。</b>Safariの「履歴とWebサイトデータを消去」やアプリのアイコンの削除で、登録した本は消えます。進捗の書き出しにも入りません。<br>Safariとホーム画面のアプリは保存場所が別です。いつも使うほうで登録してください。</p>
+ <button class="ehG" data-y="new">動画絵本を追加する</button>
+ ${L.map(b=>b.kind==='video'?`<div class="ehB"><div><b>${esc(b.title)}</b><span>${LN[b.lang]}・${b.off?'公式':'非公式'}${b.ch?'・'+esc(b.ch):''}${b.dur?'・'+mmss(b.dur):''}</span>${b.ng?'<span class="ehZ">再生できません。URLを差し替えてください</span>':''}</div><button data-y="edit" data-id="${b.id}">${b.ng?'差し替え':'編集'}</button><button data-a="del" data-id="${b.id}">削除</button></div>`:b=>`<div class="ehB"><div><b>${esc(b.title)||'（題名なし）'}</b><span>${LN[b.lang]}・写真絵本・写真${b.photos.length}枚・見開き${b.spreads.length}</span></div><button data-a="edit" data-id="${b.id}">編集</button><button data-a="del" data-id="${b.id}">削除</button></div>`).join('')||'<p>まだ本がありません。</p>'}
  ${q?.usage?`<p class="ehS">アプリ全体で使っている容量：約${Math.round(q.usage/1048576)}MB</p>`:''}`)}
 async function load(id){B=await tx('readonly',t=>t.objectStore('books').get(id));if(!B)throw '本が見つかりません';P=new Map((await tx('readonly',t=>t.objectStore('photos').index('bookId').getAll(id))).map(p=>[p.id,p]));B.photos=B.photos.filter(i=>P.has(i));TH.clear();for(const p of P.values())await thumb(p);E.scrollTop=0;edit()}
 const thumb=async p=>{const c=await draw(p,320);TH.set(p.id,c.toDataURL('image/jpeg',.8));c.width=c.height=0};
@@ -6871,9 +6874,9 @@ async function crop(id){const p={...P.get(id)};let c={...p.crop};const D=documen
  D.onclick=async e=>{e.stopPropagation();const a=e.target.closest('[data-x]')?.dataset.x;if(!a||busy)return;if(a==='no')return end();if(a==='all'){c=FULL();return box()}
   busy=true;try{if(a==='rot'){p.rot=(p.rot+90)%360;c=rotCrop(c);await show()}else{await savP(P.get(id),{rot:p.rot,crop:c});end();edit();if(a==='nx')await crop(nx)}}catch(x){end();edit();fail(x)}finally{busy=false}};
  await show()}
-function picker(i,k){const D=document.createElement('div');D.className='ehX ehK';D.innerHTML=`<div class="ehR"><input type="search" placeholder="ことばで探す（ひらがな・英語）" aria-label="ことばで探す"><button data-p="">絵なし</button><button data-p="x">やめる</button></div><div class="ehKg"></div>`;E.append(D);
+function picker(done){const D=document.createElement('div');D.className='ehX ehK';D.innerHTML=`<div class="ehR"><input type="search" placeholder="ことばで探す（ひらがな・英語）" aria-label="ことばで探す"><button data-p="">絵なし</button><button data-p="x">やめる</button></div><div class="ehKg"></div>`;E.append(D);
  const G=D.querySelector('.ehKg'),q=D.querySelector('input'),r=()=>{const v=q.value.trim().toLowerCase();G.innerHTML=cat().filter(c=>c.n.some(n=>n.toLowerCase().includes(v))).map(c=>`<button data-p="${c.k}"><img src="${c.s}" alt="" loading="lazy"><span>${esc([...new Set(c.n)].join('・'))}</span></button>`).join('')||'<p>見つかりません</p>'};q.oninput=r;r();
- D.onclick=e=>{e.stopPropagation();const b=e.target.closest('[data-p]');if(!b)return;const v=b.dataset.p;D.remove();if(v==='x')return;const c=B.spreads[i].quiz.choices[k],o=pic(c.pic);if(v&&(!c.label||o&&c.label===picLab(o,B.lang)))c.label=picLab(pic(v),B.lang);c.pic=v;put().then(edit,fail)}}
+ D.onclick=e=>{e.stopPropagation();const b=e.target.closest('[data-p]');if(!b)return;const v=b.dataset.p;D.remove();if(v!=='x')done(v)}}
 
 // ---- 再生: 閉（よむ）→ 予想 → 絵を タップ → 開（こたえ）→ まねっこ → つぎ。play(本, Map(写真), {from:-1=表紙, to, end:おしまい画面, exit:もどるの文字, done})
 const UI={en:{again:'Listen again',guess:'Guess!',tap:'Tap the picture!',yes:'Yes!',no:'Good guess! Try again.',next:'Next',mim:'Your turn! Say it!',rec:'Record',stop:'Stop',mine:'Hear me',nomic:'Say it out loud!',end:'The end!',re:'Read again',fin:'Finish',start:'Start',shelf:'Picture Books',cont:'Continue',zero:'From the start',none:'No books yet!',stamp:'You got a stamp!',play:'Play a game!',who:'Who says this?',ord:'What came first? Tap in order!',good:'Great job!'},
@@ -6957,7 +6960,7 @@ E.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b|
  if(a==='edit'){busy=true;try{return await load(id)}finally{busy=false}}
  if(a==='del'){if(!arm(b,'本当に消す'))return;await tx('readwrite',t=>{t.objectStore('books').delete(id);t.objectStore('progress').delete(id);t.objectStore('photos').index('bookId').openCursor(IDBKeyRange.only(id)).onsuccess=x=>{const c=x.target.result;if(c){c.delete();c.continue()}}});return await list()}
  if(a==='try'){const i=+b.dataset.i;await flush();return play(B,P,{from:i,to:i<0?B.spreads.length:i+1,end:i<0,exit:'プレビューを終わる'})}
- if(a==='crop')return await crop(id);if(a==='pic')return picker(+b.dataset.i,+b.dataset.k);
+ if(a==='crop')return await crop(id);if(a==='pic')return picker(v=>{const c=B.spreads[b.dataset.i].quiz.choices[b.dataset.k],o=pic(c.pic);if(v&&(!c.label||o&&c.label===picLab(o,B.lang)))c.label=picLab(pic(v),B.lang);c.pic=v;put().then(edit,fail)});
  if(a==='rot'){busy=true;try{const p=P.get(id);await savP(p,{rot:(p.rot+90)%360,crop:rotCrop(p.crop)})}finally{busy=false}return edit()}
  if(a==='mv'){const L=B.photos,i=L.indexOf(id),j=i+ +b.dataset.d;if(!(j in L))return;[L[i],L[j]]=[L[j],L[i]]}
  if(a==='pdel'){if(!arm(b,'本当に消す'))return;assign(B,id,'');B.photos=B.photos.filter(x=>x!==id);await tx('readwrite',t=>{t.objectStore('photos').delete(id);t.objectStore('books').put(B)});P.delete(id);TH.delete(id);return edit()}
@@ -6965,6 +6968,63 @@ E.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b|
  if(a==='sadd')B.spreads.push(spread());if(a==='sdel'){if(!arm(b,'本当に消す'))return;B.spreads.splice(+b.dataset.i,1)}
  if(a==='json'){const r=parse($('#ehJ').value);if(hasText(B)&&!arm(b,'今の文章を上書きする'))return;merge(B,r);msg=`${r.spreads.length}見開きの文章を入れました`+(r.miss.length?`。絵が見つからない選択肢：${r.miss.join('、')}`:'')}
  await put();edit()}catch(x){fail(x)}});
+// ---- 動画絵本の追加（指示書 動画絵本図書館 v1、段階2）。books に kind:'video' で 入れる（DBの 版は 1 の まま）。「保存する」まで D の 中だけ
+// {id,kind,title,lang,at,yt,ch,dur,off:公式,s,e:びょう,ng:再生できない {code,at}|null,cover:{photo,read},photos,spreads:[],quiz:{type,items:[{pic,label,say}]}}。予想の 正解は items[0]
+const QT={sound:'音まね（声を聞いて絵を選ぶ）',order:'順番（出てきた順に選ぶ）',find:'単語探し（ことばを聞いて絵を選ぶ）',none:'なし（見る前の予想だけ）'};
+function ytId(t){t=String(t).trim();const ok=v=>/^[\w-]{11}$/.test(v||'')?v:'';if(ok(t))return t;let u;try{u=new URL(/^https?:\/\//i.test(t)?t:'https://'+t)}catch(e){return''}
+ const h=u.hostname.replace(/^(www|m|music)\./,''),p=u.pathname.split('/');if(h==='youtu.be')return ok(p[1]);if(!/^youtube(-nocookie)?\.com$/.test(h))return'';return ok(u.searchParams.get('v'))||(/^(shorts|embed|live|v)$/.test(p[1])?ok(p[2]):'')}
+const vLang=t=>/[\uac00-\ud7a3]/.test(t)?'ko':/[\u3040-\u30ff\u4e00-\u9fff]/.test(t)?'ja':'en';
+const vNeed=d=>d.quiz.type==='none'?1:3;
+// 保存できない わけ（なければ ''）
+function vCheck(d){if(!d.yt)return'YouTubeのURLを貼ってください';if(!d.title.trim())return'題名を入れてください';if(d.seen!==d.yt)return'プレビューで動画を再生して、確かめてから保存してください';
+ if(d.e!=null&&d.e<=(d.s||0)+5)return'「おわり」は「はじめ」より後ろにしてください';const L=d.quiz.items.slice(0,vNeed(d));if(L.some(x=>!x.pic))return`絵を${L.length}枚選んでください`;
+ if(new Set(L.map(x=>x.pic)).size<L.length)return'同じ絵が入っています。別の絵を選んでください';if(d.quiz.type==='sound'&&L.some(x=>!x.say.trim()))return'音まねの言葉を3つ入れてください';if(d.quiz.type==='find'&&L.some(x=>!x.label.trim()))return'絵の名前を3つ入れてください';return''}
+let D=null,vp=null,vn=0;
+const mmss=n=>n==null?'指定なし':`${n/60|0}:${String(Math.round(n)%60).padStart(2,'0')}`,vq=s=>E.querySelector(s);
+function vKill(){vn++;try{vp?.destroy()}catch(e){}vp=null}
+const vOut=()=>{vKill();D=null;return list()};
+async function vEdit(id){const b=id&&await tx('readonly',t=>t.objectStore('books').get(id));if(id&&!b)throw '本が見つかりません';
+ D=b?{...b,quiz:{type:b.quiz.type,items:b.quiz.items.map(x=>({...x}))},seen:b.ng?'':b.yt,lt:1}:{id:uid(),kind:'video',title:'',lang:'en',at:Date.now(),yt:'',ch:'',dur:null,off:false,s:null,e:null,ng:null,quiz:{type:'sound',items:[]},seen:''};
+ while(D.quiz.items.length<3)D.quiz.items.push({pic:'',label:'',say:''});D.ph=b?.cover.photo?await tx('readonly',t=>t.objectStore('photos').get(b.cover.photo)):null;D.old=b?.cover.photo||null;E.scrollTop=0;vForm()}
+function vForm(){html(`<div class="ehT"><button data-y="back">一覧へ</button><h2>${D.old||D.seen||D.ng?'動画絵本の編集':'動画絵本の追加'}</h2></div>${MS}
+ <section><h3>1. 動画</h3><label class="ehF">YouTubeのURL<input data-w="url" inputmode="url" autocapitalize="off" autocorrect="off" placeholder="https://www.youtube.com/watch?v=…" value="${D.yt?'https://youtu.be/'+D.yt:''}"></label><p id="vI" class="ehS"></p>
+ <div id="vP" class="ehY" hidden></div><div id="vS"></div></section>
+ <section><h3>2. 本</h3><label class="ehF">題名<input data-w="title" value="${esc(D.title)}"></label><div class="ehO"><label class="ehF">言語<select data-w="lang">${Object.entries(LN).map(([k,t])=>`<option value="${k}">${t}</option>`).join('')}</select></label>
+ <label class="ehF">動画の種類<select data-w="off"><option value="">非公式</option><option value="1">公式</option></select></label></div><div id="vC"></div></section>
+ <section><h3>3. クイズ</h3><label class="ehF">見た後の復習<select data-w="type">${Object.entries(QT).map(([k,t])=>`<option value="${k}">${t}</option>`).join('')}</select></label><div id="vQ"></div></section>
+ <button class="ehG" data-y="save">保存する</button>`);vq('[data-w=lang]').value=D.lang;vq('[data-w=off]').value=D.off?'1':'';vq('[data-w=type]').value=D.quiz.type;vInfo();vCut();vCov();vQuiz();if(D.yt)vPlay()}
+const vInfo=()=>{vq('#vI').textContent=D.yt?[D.ch,D.dur&&'長さ '+mmss(D.dur)].filter(Boolean).join('・'):''};
+function vCut(){vq('#vS').innerHTML=!D.yt?'':`<p class="ehS">再生して、広告と終わりの画面を確かめます。最後に別の動画の案内が出るときは、その前で「今をおわりに」を押してください。</p>
+ <div class="ehR"><button data-y="s">今をはじめに</button><b>${mmss(D.s)}</b><button data-y="e">今をおわりに</button><b>${mmss(D.e)}</b><button data-y="x"${D.s==null&&D.e==null?' disabled':''}>指定を消す</button><button data-y="tail">最後の20秒を見る</button></div>`}
+async function vCov(){const d=D,c=d.ph&&await draw(d.ph,500);if(D!==d||!vq('#vC'))return;vq('#vC').innerHTML=`<p class="ehF">表紙</p><div class="ehO"><div class="ehA">${c?'':esc(d.title)||'題名のカード'}</div><div class="ehR"><label class="ehG">${c?'写真を変える':'表紙の写真を選ぶ（任意）'}<input type="file" id="vF" accept="image/*"></label>${c?'<button data-y="rot">右に回す</button><button data-y="noph">写真を使わない</button>':''}</div></div>`;if(c)vq('.ehA').append(c)}
+function vQuiz(){const t=D.quiz.type;vq('#vQ').innerHTML=`<p class="ehS">${t==='order'?'お話に出てくる順に、絵を3枚選びます。':t==='none'?'お話に出てくる絵を1枚選びます。':'お話に出てくる絵を3枚選びます。'}見る前の予想では、1枚目が正解になります。はずれの絵は自動で入ります。</p><div class="ehQ">${D.quiz.items.slice(0,vNeed(D)).map((x,i)=>`<div><button data-y="pic" data-i="${i}" aria-label="${i+1}枚目の絵を選ぶ">${pic(x.pic)?`<img src="${pic(x.pic).s}" alt="">`:`${i+1}枚目を選ぶ`}</button><input data-w="label" data-i="${i}" value="${esc(x.label)}" aria-label="${i+1}枚目の名前" placeholder="絵の名前">${t==='sound'?`<input data-w="say" data-i="${i}" value="${esc(x.say)}" aria-label="${i+1}枚目の音まね" placeholder="音まね（例 quack）">`:''}</div>`).join('')}</div>`}
+const VE={2:'URLが正しくありません',100:'動画が削除されたか、非公開です',101:'この動画は削除されたか、アプリの中では再生できない設定です',150:'この動画は削除されたか、アプリの中では再生できない設定です'};
+function vPlay(){vKill();const my=vn,d=D,y=d.yt,box=vq('#vP');box.hidden=false;box.innerHTML='<div id="vPi"></div>';const bad=t=>{clearTimeout(to);say3(t,1)},to=setTimeout(()=>my===vn&&bad('動画を読み込めません。ネットの接続を確かめてください'),12000);
+ ytApi().then(()=>{if(my!==vn)return;vp=new YT.Player('vPi',{videoId:y,playerVars:{playsinline:1,controls:1,rel:0,iv_load_policy:3,...(d.s!=null?{start:d.s}:{})},events:{onReady:()=>clearTimeout(to),
+  onStateChange:e=>{if(my!==vn||e.data!==1)return;const n=vp.getDuration();if(n)d.dur=Math.round(n);if(d.seen!==y){d.seen=y;say3('')}vInfo()},
+  onError:e=>{if(my!==vn)return;d.seen='';bad((VE[e.data]||`再生できませんでした（${e.data}）`)+'。別の動画のURLに変えてください');
+   if([100,101,150].includes(e.data))tx('readwrite',t=>{const o=t.objectStore('books'),q=o.get(d.id);q.onsuccess=()=>{const b=q.result;if(b&&b.yt===y)o.put({...b,ng:{code:e.data,at:Date.now()}})}}).catch(x=>console.error(x))}}})}).catch(()=>my===vn&&bad('動画を読み込めません。ネットの接続を確かめてください'))}
+// URL が かわったら 題名・チャンネルを とる（キー なし の oEmbed。おくるのは 動画の URL だけ）
+async function vUrl(v){const y=ytId(v),d=D;if(y===d.yt)return;Object.assign(d,{yt:y,ch:'',dur:null,s:null,e:null,seen:''});say3(v.trim()&&!y?'YouTubeの動画のURLではないようです':'',1);vInfo();vCut();if(!y){vKill();vq('#vP').hidden=true;return}vPlay();
+ try{const r=await fetch('https://www.youtube.com/oembed?format=json&url='+encodeURIComponent('https://www.youtube.com/watch?v='+y),{referrerPolicy:'origin'});if(!r.ok)throw r.status;const j=await r.json();if(D!==d||d.yt!==y)return;d.ch=String(j.author_name||'');vInfo();
+  if(!d.title||d.title===d.auto){d.title=d.auto=String(j.title||'');vq('[data-w=title]').value=d.title;if(!d.ph)vCov()}if(!d.lt)vSetL(vLang(d.title))}catch(e){console.warn(e);if(D===d&&d.yt===y&&!d.title)say3('題名を自動で取れませんでした。手で入れてください',1)}}
+function vSetL(l){D.quiz.items.forEach(x=>{const c=pic(x.pic);if(c&&(!x.label||x.label===picLab(c,D.lang)))x.label=picLab(c,l)});D.lang=l;vq('[data-w=lang]').value=l;vQuiz()}
+async function vSave(){const er=vCheck(D);if(er)throw er;const{seen,ph,old,lt,auto,dirty,...b}=D;
+ if((await tx('readonly',t=>t.objectStore('books').getAll())).some(x=>x.yt===b.yt&&x.id!==b.id))throw 'この動画は、もう登録されています';
+ b.title=b.title.trim();b.ng=null;b.cover={photo:ph?ph.id:null,read:''};b.photos=ph?[ph.id]:[];b.spreads=[];b.quiz={type:b.quiz.type,items:b.quiz.items.slice(0,vNeed(b)).map(x=>({pic:x.pic,label:x.label.trim(),say:b.quiz.type==='sound'?x.say.trim():''}))};
+ await tx('readwrite',t=>{const p=t.objectStore('photos');if(old&&old!==ph?.id)p.delete(old);if(ph)p.put(ph);t.objectStore('books').put(b)});await vOut();say3(`「${b.title}」を保存しました`)}
+E.addEventListener('input',e=>{const t=e.target,w=t.dataset.w;if(!w||!D)return;D.dirty=1;if(w==='url')vUrl(t.value);else if(w==='title'){D.title=t.value;if(!D.ph&&vq('.ehA'))vq('.ehA').textContent=D.title||'題名のカード'}
+ else if(w==='lang'){D.lt=1;vSetL(t.value)}else if(w==='off')D.off=!!t.value;else if(w==='type'){D.quiz.type=t.value;vQuiz()}else D.quiz.items[t.dataset.i][w]=t.value});
+E.addEventListener('change',async e=>{const t=e.target,f=t.files?.[0];if(t.id!=='vF'||!f||!D||busy)return;const d=D;busy=true;say3('写真を読み込み中…');try{const p={id:uid(),bookId:d.id,...await shrink(f),rot:0,crop:FULL()};if(D===d){d.ph=p;d.dirty=1;await vCov();say3('')}}catch(x){console.error(x);say3('この写真は読めませんでした',1)}finally{busy=false}});
+E.addEventListener('click',async e=>{const b=e.target.closest('[data-y]');if(!b||busy)return;const a=b.dataset.y;busy=true;
+ try{if(a==='new')return await vEdit();if(a==='edit')return await vEdit(b.dataset.id);if(!D)return;
+ if(a==='back'){if(!D.dirty||arm(b,'保存せずに戻る'))await vOut();return}if(a==='save')return await vSave();
+ if(a==='pic'){const x=D.quiz.items[b.dataset.i];return picker(v=>{if(!D)return;const c=pic(x.pic);if(v&&(!x.label||c&&x.label===picLab(c,D.lang)))x.label=picLab(pic(v),D.lang);x.pic=v;D.dirty=1;vQuiz()})}
+ if(a==='rot'){D.ph={...D.ph,rot:(D.ph.rot+90)%360};D.dirty=1;return await vCov()}if(a==='noph'){D.ph=null;D.dirty=1;return await vCov()}
+ if(a==='x'){D.s=D.e=null;D.dirty=1;return vCut()}
+ if(D.seen!==D.yt||!vp?.getCurrentTime)return say3('先に、動画の▶を押して再生してください',1);
+ if(a==='tail'){vp.seekTo(Math.max(0,vp.getDuration()-20),true);return vp.playVideo()}D[a]=Math.round(vp.getCurrentTime());D.dirty=1;vCut()
+ }catch(x){fail(x)}finally{busy=false}});
 // ---- 本棚（子ども）。言語ごと。いまは 英語の島の カード（data-eh="en"）だけ。ほかの 島にも data-eh の ボタンを 置けば ひらく
 const H=$('#eh');let shN=0;
 async function shelf(l){const k=++shN,T=UI[l];A();view('eh');if(TMV!=='eh')return;H.lang=l;H.innerHTML=`<div class="top"><button class="back" data-h="back">${l==='en'?'Back':l==='ko'?'뒤로':'もどる'}</button></div><h2 class="ptitle">${T.shelf}</h2><div class="esL"></div>`;
@@ -6979,7 +7039,7 @@ H.addEventListener('click',async e=>{const x=e.target.closest('[data-h]');if(!x)
   if(b&&!$('#eh').hidden)await play(b,new Map(ps.map(p=>[p.id,p])),{from:+x.dataset.at,to:b.spreads.length,end:true,done:()=>tmGate()||shelf(l)})}catch(e){console.error(e)}finally{opn=0}});
 document.querySelectorAll('[data-eh]').forEach(b=>b.addEventListener('click',()=>shelf(b.dataset.eh)));
 window.ehParent=()=>{$('#pzO').hidden=true;E.hidden=false;E.scrollTop=0;msg='';html(MS);list().catch(fail)};
-window.EH_T={shelf,items,play,stop,parse,merge,assign,auto,rotCrop,spread,slotOf,draw,tx,cat};// ehon_src/test_ehon.js が つかう
+window.EH_T={ytId,vCheck,shelf,items,play,stop,parse,merge,assign,auto,rotCrop,spread,slotOf,draw,tx,cat};// ehon_src/test_ehon.js が つかう
 }
 //EHONEND
 // まえ に いた 島 から はじめる（確認モード の あと は はいる まえ の がめん）
