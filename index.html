@@ -1855,7 +1855,7 @@ body:has(#mi:not([hidden])){color-scheme:light;color:var(--ink)}main:has(>#mi:no
    <button class="gc" id="ehb" data-eh="en" style="--c:#66b3e8;--c2:#4590c6"><span class="pic"><svg viewBox="0 0 160 110" aria-hidden="true">
     <path d="M80 26C64 14 40 12 18 18v70c22-6 46-4 62 8 16-12 40-14 62-8V18c-22-6-46-4-62 8z" fill="#fff" stroke="#4590c6" stroke-width="5" stroke-linejoin="round"/><path d="M80 26v70" stroke="#4590c6" stroke-width="4"/>
     <circle cx="48" cy="46" r="13" fill="#ffc23d"/><path d="M28 78l16-18 10 10 8-8 10 14" fill="none" stroke="#5fcf95" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M94 42h34M94 56h34M94 70h22" stroke="#c9b6f2" stroke-width="5" stroke-linecap="round"/></svg></span>
-    <b>えほん</b><span>Picture Books</span></button>
+    <b>Picture Books</b><span>Listen, guess and tap</span></button>
  </div><div id="enL"></div></div>
  <div class="ilp" data-in="num"><h2 class="gh">かずと とけいの しま</h2><div class="games">
    <button class="gc tc" id="kzb" style="--c:#5cc9b5;--c2:#36a492"><span class="pic kzpic" id="kzPic"></span>
@@ -3279,7 +3279,7 @@ $('#pzBack')?.addEventListener('click',()=>{renderGrid();view('home')});
 {const hold=el=>{let t;el.classList.add('pzHold');const off=()=>{clearTimeout(t);el.classList.remove('hold')},on=e=>{e.preventDefault();off();el.classList.add('hold');t=setTimeout(()=>{off();otn(pzParent)},3000)};
  el.addEventListener('touchstart',on,{passive:false});el.addEventListener('touchend',off);el.addEventListener('touchcancel',off);el.onpointerdown=e=>{if(e.pointerType!=='touch')on(e)};el.onpointerup=e=>{if(e.pointerType!=='touch')off()}};
  const c=$('#pzCorner');if(c){hold(c);const h=c.parentNode.querySelector('.ptitle');if(h)hold(h)}}
-const APP_VER='2026.12.24-7';// こうしん する たび に かえる（おや よう せってい に でる）
+const APP_VER='2026.12.24-8';// こうしん する たび に かえる（おや よう せってい に でる）
 function pzParent(){const cats=Object.keys(PZ.price),st=(k,v)=>`<span class="pzSt"><button data-a="${k}" data-d="-1">−</button><b>${v}</b><button data-a="${k}" data-d="1">＋</button></span>`;
  pzModal(`<h3>おや よう せってい</h3><div class="pzPar">
  <p>プリンセス <button data-a="all">ぜんいん よぶ</button><button data-a="none">さいしょに もどす</button></p>
@@ -6972,7 +6972,7 @@ async function shelf(l){const k=++shN,T=UI[l];A();view('eh');if(TMV!=='eh')retur
   const bs=L.filter(b=>b.lang===l&&b.spreads.length).sort((a,b)=>a.at-b.at);if(k!==shN)return;if(!bs.length){G.innerHTML=`<p class="esN">${T.none}</p>`;return}
   G.innerHTML=bs.map(b=>{const p=M.get(b.id),n=b.spreads.length,at=p&&p.at<n?p.at:0;return`<div class="esB"><button data-h="read" data-id="${b.id}" data-at="${at||-1}"><span class="esC"></span>${p?.stamps?`<span class="esS" aria-label="スタンプ ${p.stamps}">${STAR}<i>${p.stamps}</i></span>`:''}<b>${esc(b.title)||T.shelf}</b>${at?`<span class="esP"><i style="width:${at/n*100}%"></i></span><em>${T.cont}</em>`:''}</button>${at?`<button class="esZ" data-h="read" data-id="${b.id}" data-at="-1">${T.zero}</button>`:''}</div>`}).join('');
   for(const[i,b]of bs.entries()){const p=b.cover.photo&&await tx('readonly',t=>t.objectStore('photos').get(b.cover.photo));if(k!==shN)return;const c=p&&await draw(p,500).catch(()=>null);if(k!==shN)return;if(c)G.children[i].querySelector('.esC').append(c)}
- }catch(e){console.error(e);if(k===shN)G.innerHTML=`<p class="esN">${T.none}</p>`}}
+ }catch(e){console.error(e);if(k===shN)G.innerHTML=`<p class="esN">本を 読みこめませんでした。アプリを 閉じて、もういちど 開いてください</p>`}}
 let opn=0;
 H.addEventListener('click',async e=>{const x=e.target.closest('[data-h]');if(!x)return;const l=H.lang;if(x.dataset.h==='back'){shN++;return l==='en'?enIsl():view('home')}
  if(opn||R)return;opn=1;try{const id=x.dataset.id,[b,ps]=await Promise.all([tx('readonly',t=>t.objectStore('books').get(id)),tx('readonly',t=>t.objectStore('photos').index('bookId').getAll(id))]);
