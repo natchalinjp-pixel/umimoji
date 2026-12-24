@@ -1691,6 +1691,16 @@ body:has(#mi:not([hidden])){color-scheme:light;color:var(--ink)}main:has(>#mi:no
 .ehXb{position:absolute;touch-action:none;cursor:move;outline:3px solid #fff;box-shadow:0 0 0 9999px #000a}.ehXs{isolation:isolate}
 .ehXb i{position:absolute;width:56px;height:56px;touch-action:none;display:grid;place-items:center}.ehXb i::after{content:"";width:26px;height:26px;border-radius:50%;background:#fff;border:4px solid #2f7d95}.ehXb [data-h=nw]{left:-28px;top:-28px}.ehXb [data-h=ne]{right:-28px;top:-28px}.ehXb [data-h=sw]{left:-28px;bottom:-28px}.ehXb [data-h=se]{right:-28px;bottom:-28px}
 .ehK .ehR{width:100%;flex-wrap:nowrap}.ehK .ehR button{flex:none}.ehKg{flex:1;width:100%;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;align-content:start}.ehKg button{display:grid;justify-items:center}.ehKg img{width:84px;height:84px;object-fit:contain}.ehKg span{font-size:14px}
+#ehV{position:fixed;inset:0;z-index:64;display:flex;flex-direction:column;align-items:center;gap:12px;overflow:hidden;background:#e4f3f5;color:#23435a;color-scheme:light;padding:calc(10px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom))}
+.evH{width:100%;display:flex;align-items:center;gap:16px}.evH button{min-height:48px;padding:0 18px;background:#fff;font-weight:700;font-size:17px}.evH span{display:flex;flex-wrap:wrap;gap:8px}.evH i{width:14px;height:14px;border-radius:50%;background:#b5d3d9}.evH i.e-d{background:#2f7d95}.evH i.e-n{background:#e0a53a;transform:scale(1.25)}
+.evP{flex:1 1 0;min-height:0;width:100%;display:grid;place-items:center}.evP canvas{max-width:100%;max-height:100%;min-height:0;object-fit:contain;border-radius:14px;box-shadow:0 4px 16px #23435a33}
+#ehV .evP{position:relative}.evP canvas{position:absolute;inset:0;margin:auto}
+.evP.e-tap{cursor:pointer}.evP.e-tap canvas{animation:evTap 1.4s ease-in-out infinite}.evP.e-open canvas{animation:evOp .5s ease-out}
+@keyframes evTap{50%{transform:scale(.97);box-shadow:0 0 0 10px #e0a53a}}@keyframes evOp{0%{transform:perspective(1400px) rotateX(-50deg);opacity:.3}}
+.evT{margin:0;max-width:1000px;text-align:center;font-size:clamp(26px,4vw,40px);font-weight:700;line-height:1.35;overflow-wrap:anywhere;max-height:32vh;overflow:auto;flex:none}.evT small{display:block;font-size:22px}
+.evB{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;flex:none}.evB button{display:flex;align-items:center;gap:10px;min-height:72px;padding:0 26px;background:#fff;color:#23435a;font-size:23px;font-weight:700}.evB .m{background:#2f7d95;color:#fff}.evB .on{background:#b3403a;color:#fff}
+.evQ{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:18px;width:min(100%,860px);flex:none}.evQ button{height:clamp(150px,30vh,260px);padding:12px;border-radius:24px;background:#fff;box-shadow:0 0 0 4px #b5d3d9;display:grid;place-items:center;overflow:hidden}.evQ img{width:100%;height:100%;min-height:0;object-fit:contain}.evQ b{font-size:28px;overflow-wrap:anywhere}.evQ .e-no{opacity:.4}.evQ .e-ok{box-shadow:0 0 0 8px #3f9d63}
+@media(prefers-reduced-motion:reduce){.evP canvas{animation:none!important;}.evP.e-tap canvas{box-shadow:0 0 0 10px #e0a53a}}
 /*EHONCSSEND*/
 </style>
 </head>
@@ -3252,7 +3262,7 @@ $('#pzBack')?.addEventListener('click',()=>{renderGrid();view('home')});
 {const hold=el=>{let t;el.classList.add('pzHold');const off=()=>{clearTimeout(t);el.classList.remove('hold')},on=e=>{e.preventDefault();off();el.classList.add('hold');t=setTimeout(()=>{off();otn(pzParent)},3000)};
  el.addEventListener('touchstart',on,{passive:false});el.addEventListener('touchend',off);el.addEventListener('touchcancel',off);el.onpointerdown=e=>{if(e.pointerType!=='touch')on(e)};el.onpointerup=e=>{if(e.pointerType!=='touch')off()}};
  const c=$('#pzCorner');if(c){hold(c);const h=c.parentNode.querySelector('.ptitle');if(h)hold(h)}}
-const APP_VER='2026.12.24-3';// こうしん する たび に かえる（おや よう せってい に でる）
+const APP_VER='2026.12.24-4';// こうしん する たび に かえる（おや よう せってい に でる）
 function pzParent(){const cats=Object.keys(PZ.price),st=(k,v)=>`<span class="pzSt"><button data-a="${k}" data-d="-1">−</button><b>${v}</b><button data-a="${k}" data-d="1">＋</button></span>`;
  pzModal(`<h3>おや よう せってい</h3><div class="pzPar">
  <p>プリンセス <button data-a="all">ぜんいん よぶ</button><button data-a="none">さいしょに もどす</button></p>
@@ -6782,8 +6792,8 @@ function edit(){const n=B.spreads.length,un=B.photos.filter(i=>!slotOf(B,i)).len
   <div class="ehR"><button data-a="mv" data-d="-1"${i?'':' disabled'} aria-label="前へ動かす">←</button><button data-a="rot">右に回す</button><button data-a="mv" data-d="1"${i<B.photos.length-1?'':' disabled'} aria-label="後ろへ動かす">→</button></div>
   <select data-s="${id}" aria-label="${i+1}枚目の割り当て">${opt(id)}</select><div class="ehR"><button data-a="crop">切り抜く</button><button data-a="pdel">削除</button></div></div>`).join('')}</div></section>
  <section><h3>3. 台本の貼り付け（使わなくてもよい）</h3><label class="ehF">台本JSON<textarea id="ehJ" rows="4" placeholder='{"title":"…","lang":"en","spreads":[…]}'></textarea></label><button data-a="json">文章の欄に入れる</button></section>
- <section><h3>4. 文章とクイズ</h3><div class="ehV"><h4>表紙</h4><div class="ehO">${im(B.cover.photo,'表紙')}</div>${fld('読み上げ文','cover',B.cover.read,1)}</div>
- ${B.spreads.map((s,i)=>`<div class="ehV"><h4>見開き${i+1}<button data-a="sdel" data-i="${i}">この見開きを消す</button></h4><div class="ehO">${im(s.closed,'閉')}${im(s.open,'開')}</div>
+ <section><h3>4. 文章とクイズ</h3><button class="ehG" data-a="try" data-i="-1">最初から通して試す</button><div class="ehV"><h4>表紙</h4><div class="ehO">${im(B.cover.photo,'表紙')}</div>${fld('読み上げ文','cover',B.cover.read,1)}</div>
+ ${B.spreads.map((s,i)=>`<div class="ehV"><h4>見開き${i+1}<span class="ehR"><button data-a="try" data-i="${i}">この見開きを試す</button><button data-a="sdel" data-i="${i}">この見開きを消す</button></span></h4><div class="ehO">${im(s.closed,'閉')}${im(s.open,'開')}</div>
   ${fld('閉じた絵の読み上げ文',`${i}.readClosed`,s.readClosed,1)}${fld('開いた絵の読み上げ文',`${i}.readOpen`,s.readOpen,1)}
   <fieldset><legend>予想クイズ（正解に印を付ける）</legend><div class="ehQ">${s.quiz.choices.map((c,k)=>`<div><button data-a="pic" data-i="${i}" data-k="${k}" aria-label="選択肢${k+1}の絵を選ぶ">${pic(c.pic)?`<img src="${pic(c.pic).s}" alt="">`:'絵を選ぶ'}</button><input data-f="${i}.l.${k}" value="${esc(c.label)}" aria-label="選択肢${k+1}のことば" placeholder="ことば"><label><input type="radio" name="ehA${i}" data-f="${i}.ans" value="${k}"${s.quiz.answer===k?' checked':''}>正解</label></div>`).join('')}</div></fieldset>
   ${fld('まねっこフレーズ',`${i}.mimic`,s.mimic)}</div>`).join('')}<button data-a="sadd"${n<60?'':' disabled'}>見開きを追加</button></section>
@@ -6816,6 +6826,56 @@ function picker(i,k){const D=document.createElement('div');D.className='ehX ehK'
  const G=D.querySelector('.ehKg'),q=D.querySelector('input'),r=()=>{const v=q.value.trim().toLowerCase();G.innerHTML=cat().filter(c=>c.n.some(n=>n.toLowerCase().includes(v))).map(c=>`<button data-p="${c.k}"><img src="${c.s}" alt="" loading="lazy"><span>${esc([...new Set(c.n)].join('・'))}</span></button>`).join('')||'<p>見つかりません</p>'};q.oninput=r;r();
  D.onclick=e=>{e.stopPropagation();const b=e.target.closest('[data-p]');if(!b)return;const v=b.dataset.p;D.remove();if(v==='x')return;const c=B.spreads[i].quiz.choices[k],o=pic(c.pic);if(v&&(!c.label||o&&c.label===picLab(o,B.lang)))c.label=picLab(pic(v),B.lang);c.pic=v;put().then(edit,fail)}}
 
+// ---- 再生: 閉（よむ）→ 予想 → 絵を タップ → 開（こたえ）→ まねっこ → つぎ。play(本, Map(写真), {from:-1=表紙, to, end:おしまい画面, exit:もどるの文字, done})
+const UI={en:{again:'Listen again',guess:'Guess!',tap:'Tap the picture!',yes:'Yes!',no:'Good guess! Try again.',next:'Next',mim:'Your turn! Say it!',rec:'Record',stop:'Stop',mine:'Hear me',nomic:'Say it out loud!',end:'The end!',re:'Read again',fin:'Finish',start:'Start'},
+ ja:{again:'もういちど きく',guess:'よそう しよう',tap:'えを タップしてね',yes:'せいかい！',no:'いい よそうだね。もういちど えらんでね',next:'つぎへ',mim:'まねして いってみよう',rec:'ろくおん',stop:'とめる',mine:'じぶんの こえを きく',nomic:'こえに だして いってみよう',end:'おしまい！',re:'もういちど よむ',fin:'おわる',start:'はじめる'},
+ ko:{again:'다시 듣기',guess:'맞혀 보자!',tap:'그림을 눌러 봐!',yes:'맞았어!',no:'좋은 생각이야! 다시 골라 봐.',next:'다음',mim:'따라 말해 보자!',rec:'녹음',stop:'멈추기',mine:'내 목소리 듣기',nomic:'소리 내어 말해 보자!',end:'끝!',re:'다시 읽기',fin:'마치기',start:'시작'}};
+const IC=Object.fromEntries(Object.entries({spk:'<path d="M3 9v6h4l5 5V4L7 9z"/><path d="M16 8a6 6 0 0 1 0 8M18.5 5a10 10 0 0 1 0 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',mic:'<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',stop:'<rect x="5" y="5" width="14" height="14" rx="2"/>',next:'<path d="M7 4l12 8-12 8z"/>'}).map(([k,v])=>[k,`<svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true">${v}</svg>`]));
+const V=document.createElement('section');V.id='ehV';V.hidden=true;V.setAttribute('aria-label','写真絵本');document.body.append(V);
+let R=null,spT=0,utt=null;
+const vo=l=>{const q=v=>(/premium|enhanced|プレミアム|拡張/i.test(v.name)?3:0)+(/samantha|ava|allison|kyoko|o-ren|yuna|google/i.test(v.name)?2:0)+(v.lang.replace('_','-')==='en-US')-(/eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley/i.test(v.name)?4:0);return speechSynthesis.getVoices().filter(v=>v.lang.toLowerCase().startsWith(l)).sort((a,b)=>q(b)-q(a))[0]};
+const hush=()=>{clearTimeout(spT);try{speechSynthesis.cancel()}catch(e){}};
+function speak(t){hush();if(!t||!R)return;const l=R.b.lang;spT=setTimeout(()=>{try{utt=new SpeechSynthesisUtterance(t);utt.lang={en:'en-US',ja:'ja-JP',ko:'ko-KR'}[l];utt.rate=.85;const v=vo(l);if(v)utt.voice=v;speechSynthesis.speak(utt)}catch(e){}},80)}
+// 録音は この 変数の 中だけ。画面を かえたら けす（保存・送信 しない）
+let rc=null,clip=null;
+function recOff(){if(rc){const r=rc;rc=null;clearTimeout(r.t);r.m&&(r.m.ondataavailable=r.m.onstop=null);try{r.m?.state==='recording'&&r.m.stop()}catch(e){}r.s.getTracks().forEach(t=>t.stop())}if(clip){clip.pause();URL.revokeObjectURL(clip.src);clip=null}try{ac&&ac.state!=='running'&&ac.resume()}catch(e){}}
+async function record(){const k=R.k,T=UI[R.b.lang];if(rc){if(rc.m.state==='recording')rc.m.stop();return}if(R.ask)return;hush();recOff();R.ask=1;let s;
+ try{s=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){if(R?.k===k){R.ask=0;V.querySelector('.evT small').textContent=T.nomic;V.querySelector('[data-v="rec"]').hidden=true}return}
+ if(R?.k!==k)return s.getTracks().forEach(t=>t.stop());R.ask=0;const r=rc={s},D=[],bt=V.querySelector('[data-v="rec"]'),pl=V.querySelector('[data-v="mine"]');
+ try{r.m=new MediaRecorder(s);r.m.ondataavailable=e=>e.data.size&&D.push(e.data);r.m.onstop=()=>{if(rc!==r)return;const ty=r.m.mimeType;recOff();bt.classList.remove('on');bt.innerHTML=IC.mic+T.rec;if(D.length){clip=new Audio(URL.createObjectURL(new Blob(D,{type:ty})));pl.hidden=false}};r.m.start()}
+ catch(e){recOff();V.querySelector('.evT small').textContent=T.nomic;bt.hidden=true;return}
+ r.t=setTimeout(()=>rc===r&&r.m.state==='recording'&&r.m.stop(),8000);pl.hidden=true;bt.classList.add('on');bt.innerHTML=IC.stop+T.stop}
+const chs=s=>{const L=s.quiz.choices.map((c,i)=>({...c,i,s:pic(c.pic)?.s})).filter(c=>c.s||c.label);return L.length>1&&L.some(c=>c.i===s.quiz.answer)?L:null};
+function mix(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+function play(b,P,o){if(R)stop();R={b,P,i:o.from,k:0,bg:bgW,...o};V.hidden=false;try{A();bgm('off');const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}return turn()}
+function stop(){if(!R)return;const r=R;R=null;hush();recOff();V.hidden=true;V.innerHTML='';try{bgm(r.bg)}catch(e){}r.done?.()}
+// つぎの 見開き。写真は その 見開きの 2まい だけ ひらく
+async function turn(){const r=R,k=++r.k;hush();recOff();r.ask=0;r.c=r.o=null;const s=r.s=r.b.spreads[r.i];if(r.i>=r.to&&!r.end)return stop();
+ const g=async id=>{const p=r.P.get(id);try{return p?await draw(p,1600):null}catch(e){console.error(e);return null}},cover=r.i<0||r.i>=r.to,[c,o]=await Promise.all(cover?[g(r.b.cover.photo)]:[g(s.closed),g(s.open)]);
+ if(R!==r||r.k!==k)return;r.c=c;r.o=o||null;step(r.i<0?'cover':cover?'end':'read')}
+function step(st){const r=R,b=r.b,s=r.s,T=UI[b.lang],n=b.spreads.length;r.k++;recOff();r.st=st;
+ const B1=(v,i,t,m)=>`<button data-v="${v}"${m?' class="m"':''}>${i?IC[i]:''}${t}</button>`,ag=B1('again','spk',T.again);
+ let say='',tx='',mid='',bt='';const L=st==='read'||st==='quiz'?chs(s):null;
+ if(st==='cover'){say=b.cover.read||b.title;tx=say;bt=ag+B1('turn','next',n?T.start:T.fin,1)}
+ if(st==='read'){say=tx=s.readClosed;bt=(say?ag:'')+(L?B1('quiz','next',T.guess,1):B1('tap','next',T.next,1))}
+ if(st==='quiz'){say=T.guess;tx=s.readClosed;mid=`<div class="evQ">${mix(L).map(c=>`<button data-v="ch" data-i="${c.i}" aria-label="${esc(c.label||pic(c.pic)?.n[0])}">${c.s?`<img src="${c.s}" alt="">`:`<b>${esc(c.label)}</b>`}</button>`).join('')}</div>`}
+ if(st==='tap'){if(!r.o)return step('open');say=tx=T.tap}
+ if(st==='open'){say=tx=s.readOpen;if(!r.o&&!say)return step('mimic');bt=(say?ag:'')+B1('mimic','next',T.next,1)}
+ if(st==='mimic'){if(!s.mimic){r.i++;return turn()}say=s.mimic;tx=s.mimic;const ok=window.MediaRecorder&&navigator.mediaDevices?.getUserMedia;mid='';bt=ag+(ok?B1('rec','mic',T.rec)+`<button data-v="mine" hidden>${IC.spk}${T.mine}</button>`:'')+B1('turn','next',T.next,1)}
+ if(st==='end'){say=tx=T.end;bt=B1('re','',T.re)+B1('stop','next',T.fin,1)}
+ r.say=say;const cv=(st==='open'||st==='mimic')&&r.o||r.c;
+ V.innerHTML=`<div class="evH"><button data-v="stop">${esc(r.exit||T.fin)}</button><span aria-label="${Math.min(r.i+1,n)} / ${n}">${b.spreads.map((_,i)=>`<i class="${i<r.i?'e-d':i===r.i?'e-n':''}"></i>`).join('')}</span></div><div class="evP e-${st}"${st==='tap'?` data-v="opn" role="button" tabindex="0" aria-label="${T.tap}"`:''}></div>${tx?`<p class="evT" lang="${b.lang}">${esc(tx)}${st==='mimic'?`<small>${T.mim}</small>`:''}</p>`:''}${mid}${bt?`<div class="evB">${bt}</div>`:''}`;
+ if(cv)V.querySelector('.evP').append(cv);if(st==='end')try{fanfare()}catch(e){}speak(say)}
+V.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset.v==='opn'){e.preventDefault();e.target.click()}});
+V.addEventListener('click',e=>{const x=e.target.closest('[data-v]');if(!x||!R)return;const v=x.dataset.v,T=UI[R.b.lang];
+ if(v==='stop')stop();else if(v==='again'){if(rc)return;clip?.pause();speak(R.say)}else if(v==='turn'){R.i++;if(R.i>=R.to&&!R.end)return stop();x.disabled=true;turn()}else if(v==='re'){R.i=R.from;x.disabled=true;turn()}
+ else if(v==='rec')record();else if(v==='mine'){hush();if(clip){clip.currentTime=0;clip.play().catch(e=>console.error(e))}}
+ else if(v==='opn'){try{chime()}catch(e){}step('open')}
+ else if(v==='ch'){if(V.querySelector('.evQ .e-ok'))return;const i=+x.dataset.i;if(i!==R.s.quiz.answer){x.classList.add('e-no');return speak(T.no)}
+  x.classList.add('e-ok');try{chime()}catch(e){}speak(T.yes+' '+(R.s.quiz.choices[i].label||''));const r=R,k=r.k;setTimeout(()=>R===r&&r.k===k&&step('tap'),1800)}
+ else step(v)});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&R){hush();if(rc||clip||R.ask){const m=R.st==='mimic';recOff();if(m)step('mimic'),hush()}}});
+
 E.addEventListener('input',e=>{const f=e.target.dataset.f;if(!f||!B)return;const v=e.target.value,[i,k,n]=f.split('.');
  if(f==='title'||f==='lang')B[f]=v;else if(f==='cover')B.cover.read=v;else if(k==='l')B.spreads[i].quiz.choices[n].label=v;else if(k==='ans')B.spreads[i].quiz.answer=+v;else B.spreads[i][k]=v;
  clearTimeout(sv);sv=setTimeout(()=>put().catch(fail),300)});
@@ -6827,6 +6887,7 @@ E.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b|
  if(a==='new'){B={id:uid(),title:'',lang:'en',at:Date.now(),cover:{photo:null,read:''},photos:[],spreads:[]};P.clear();TH.clear();await put();E.scrollTop=0;return edit()}
  if(a==='edit'){busy=true;try{return await load(id)}finally{busy=false}}
  if(a==='del'){if(!arm(b,'本当に消す'))return;await tx('readwrite',t=>{t.objectStore('books').delete(id);t.objectStore('progress').delete(id);t.objectStore('photos').index('bookId').openCursor(IDBKeyRange.only(id)).onsuccess=x=>{const c=x.target.result;if(c){c.delete();c.continue()}}});return await list()}
+ if(a==='try'){const i=+b.dataset.i;await flush();return play(B,P,{from:i,to:i<0?B.spreads.length:i+1,end:i<0,exit:'プレビューを終わる'})}
  if(a==='crop')return await crop(id);if(a==='pic')return picker(+b.dataset.i,+b.dataset.k);
  if(a==='rot'){busy=true;try{const p=P.get(id);await savP(p,{rot:(p.rot+90)%360,crop:rotCrop(p.crop)})}finally{busy=false}return edit()}
  if(a==='mv'){const L=B.photos,i=L.indexOf(id),j=i+ +b.dataset.d;if(!(j in L))return;[L[i],L[j]]=[L[j],L[i]]}
@@ -6836,7 +6897,7 @@ E.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b|
  if(a==='json'){const r=parse($('#ehJ').value);if(hasText(B)&&!arm(b,'今の文章を上書きする'))return;merge(B,r);msg=`${r.spreads.length}見開きの文章を入れました`+(r.miss.length?`。絵が見つからない選択肢：${r.miss.join('、')}`:'')}
  await put();edit()}catch(x){fail(x)}});
 window.ehParent=()=>{$('#pzO').hidden=true;E.hidden=false;E.scrollTop=0;msg='';html(MS);list().catch(fail)};
-window.EH_T={parse,merge,assign,auto,rotCrop,spread,slotOf,draw,tx,cat};// ehon_src/test_ehon.js が つかう
+window.EH_T={play,stop,parse,merge,assign,auto,rotCrop,spread,slotOf,draw,tx,cat};// ehon_src/test_ehon.js が つかう
 }
 //EHONEND
 // まえ に いた 島 から はじめる（確認モード の あと は はいる まえ の がめん）
