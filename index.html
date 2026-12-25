@@ -3396,7 +3396,7 @@ $('#pzBack')?.addEventListener('click',()=>{renderGrid();view('home')});
 {const hold=el=>{let t;el.classList.add('pzHold');const off=()=>{clearTimeout(t);el.classList.remove('hold')},on=e=>{e.preventDefault();off();el.classList.add('hold');t=setTimeout(()=>{off();otn(pzParent)},3000)};
  el.addEventListener('touchstart',on,{passive:false});el.addEventListener('touchend',off);el.addEventListener('touchcancel',off);el.onpointerdown=e=>{if(e.pointerType!=='touch')on(e)};el.onpointerup=e=>{if(e.pointerType!=='touch')off()}};
  const c=$('#pzCorner');if(c){hold(c);const h=c.parentNode.querySelector('.ptitle');if(h)hold(h)}}
-const APP_VER='2026.12.26-1';// こうしん する たび に かえる（おや よう せってい に でる）
+const APP_VER='2026.12.26-2';// こうしん する たび に かえる（おや よう せってい に でる）
 function pzParent(){const cats=Object.keys(PZ.price),st=(k,v)=>`<span class="pzSt"><button data-a="${k}" data-d="-1">−</button><b>${v}</b><button data-a="${k}" data-d="1">＋</button></span>`;
  pzModal(`<h3>おや よう せってい</h3><div class="pzPar">
  <p>プリンセス <button data-a="all">ぜんいん よぶ</button><button data-a="none">さいしょに もどす</button></p>
@@ -4381,7 +4381,9 @@ function dwOpen(l){A();L=l;D=DW[l];const S=$('#dw');S.lang=l;S.dataset.l=l;view(
 window.dwOpen=dwOpen;
 function song(at,hi){const my=++tk;q=null;hush();$('#dwQ').hidden=true;$('#dwS').hidden=false;pzB($('#dwMer'),'mermaid');tabs();load(my,at||0,hi?Promise.race([sy('hi').then(d=>W(d*1000+300)),W(5000)]):null)}
 const ad=()=>{try{const d=yp.getVideoData(),n=yp.getDuration();return!!(d&&d.video_id&&d.video_id!==D.yt)||!!(on&&n>1&&Math.abs(n-D.dur)>2)}catch(e){return false}};// W&L と おなじ 見分けかた
-function load(my,at,vo){kill();cur=at;set('load');$('#dwYT').innerHTML='<div id="dwYi"></div>';
+// 本編まえの CM: 状態は -1（まだ）の まま、動画IDも 長さも 本編の まま、時刻だけ すすむ（2026-12-26 公開版で 実測）
+let pt=0,pa=0;const pre=()=>{try{const t=yp.getCurrentTime();if(yp.getPlayerState()!==-1)pa=0;else if(t>pt&&pt>0)pa=1;pt=t;return!!pa}catch(e){return false}};
+function load(my,at,vo){pt=pa=0;kill();cur=at;set('load');$('#dwYT').innerHTML='<div id="dwYi"></div>';
  const ng=()=>{if(my===tk){clearTimeout(to);kill();set('ng')}},to=setTimeout(()=>{if(!ready)ng()},12000);
  ytApi().then(()=>{if(my!==tk)return;yp=new YT.Player('dwYi',{videoId:D.yt,playerVars:{playsinline:1,controls:0,fs:0,disablekb:1,iv_load_policy:3,rel:0,autoplay:0,hl:L,...(L==='en'?{cc_load_policy:1,cc_lang_pref:'en'}:{}),start:Math.floor(at)},events:{
   onReady:async()=>{if(my!==tk)return;clearTimeout(to);ready=1;mon(my);if(vo)await vo;if(my===tk&&st==='load')set(TCH?'tap':'go')},
@@ -4391,8 +4393,8 @@ function load(my,at,vo){kill();cur=at;set('load');$('#dwYT').innerHTML='<div id=
    else if(s===2&&on&&st==='play')setTimeout(()=>{if(my===tk&&st==='play'&&yp&&yp.getPlayerState()===2)set('rest')},isAd||Date.now()-skT<1500?500:0)// とまった がめんの「その他の動画」を みせない
    else if(s===0&&!ad())quiz()}}})}).catch(ng)}
 // 0.1びょうごと: CM の あいだ だけ iframe を おせる（.ad）、いまの 時刻の 曜日を ひからせる、おわりの 1.5びょう前に とじて クイズへ
-function mon(my){clearInterval(iv);iv=setInterval(()=>{if(my!==tk||!yp||!yp.getCurrentTime)return;const a=ad()?1:0;
- if(a!==isAd){isAd=a;$('#dwYT').classList.toggle('ad',!!a);set(a?'play':st)}
+function mon(my){clearInterval(iv);iv=setInterval(()=>{if(my!==tk||!yp||!yp.getCurrentTime)return;const a=ad()||pre()?1:0;
+ if(a!==isAd){isAd=a;if(a)hush();$('#dwYT').classList.toggle('ad',!!a);set(a?'play':st)}
  if(a||st!=='play')return glow(-1);const n=yp.getCurrentTime();cur=n;if(n>=D.e-1.5)return quiz();
  const k=D.t.find(([x,y])=>n>=x&&n<y);glow(k&&yp.getPlayerState()===1?k[2]:-1)},100)}
 function pause(){if(st!=='play'||isAd)return;set('rest');try{yp.pauseVideo()}catch(e){}}
