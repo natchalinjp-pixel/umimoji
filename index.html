@@ -353,9 +353,7 @@ box-shadow:0 6px 0 var(--line),0 10px 30px #6a4fb422}
 @media(max-width:760px){.kst{grid-template-columns:1fr}.kstray{grid-template-columns:repeat(auto-fill,88px);justify-content:center}}
 /* ホームの ゲームカード */
 .gh{margin:14px 0 0;font-weight:900;font-size:22px}
-.gh.rw{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;color:#c98a00}.gh.rw::before{content:"🎁"}
-.games.lk .gc{filter:grayscale(.85);opacity:.6}
-.games.lk .gc .pic::after{content:"🔒";position:absolute;inset:0;display:grid;place-items:center;font-size:48px;background:#ffffff66}
+.gh.rw{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;color:#c98a00}
 #rwMsg.no{animation:shake .4s;color:var(--pink)}
 /* ことばと え */
 .ewq{width:min(100%,560px);margin:0 auto 22px;padding:26px 12px;background:var(--tile);border-radius:32px;box-shadow:0 6px 0 var(--line);text-align:center;font:900 clamp(44px,11vw,88px)/1.2 "Zen Maru Gothic";color:var(--pink);word-break:keep-all}
@@ -373,7 +371,6 @@ box-shadow:0 6px 0 var(--line),0 10px 30px #6a4fb422}
 .nbt>button.dr{position:fixed;z-index:50;pointer-events:none;transform:scale(1.1)}
 .ewb button.no{animation:shake .4s;opacity:.35}.ewb button.ok{transform:scale(1.15);box-shadow:0 0 0 6px var(--gold),0 5px 0 var(--line)}
 .gh span{font-size:15px;font-weight:700;color:var(--soft)}
-.games.rw{grid-template-columns:repeat(auto-fill,minmax(150px,220px));padding:14px;border-radius:28px;background:light-dark(#fff6dc,#3d3266);border:3px dashed var(--gold)}
 .games{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,220px));gap:16px 14px;margin:10px 0 18px}
 .gc{display:grid;justify-items:center;align-content:start;gap:2px;background:none;padding:0;border-radius:24px;min-height:0;text-align:center}
 .gc .pic{position:relative;width:100%;aspect-ratio:16/11;background:#fff;border:5px solid var(--c);border-radius:24px;box-shadow:0 5px 0 var(--c2);overflow:hidden;display:grid;place-items:center;margin-bottom:6px}
@@ -1153,8 +1150,37 @@ body:has(#home:not([hidden])) #wlt{background:linear-gradient(180deg,#fff,#fff0f
 .isn .hb{flex:0 0 58px;height:52px;font-size:30px;background:#fff;border-radius:18px;box-shadow:inset 0 0 0 3px #8fdbe8}.isn .rb{flex-basis:196px}
 .ilp{background:#ffffffb8;border-radius:32px;padding:12px 18px 6px;margin-bottom:16px;box-shadow:0 4px 14px #3b8fa830}
 #home .gc .pic{background:linear-gradient(180deg,#fff,#f6fbff)}#home .games:not(.rw){grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}#home[data-isl=num] .games{grid-template-columns:repeat(auto-fit,minmax(200px,320px));justify-content:center}
-#home .games.rw{background:none;border:0;padding:4px}
 #kiTab [data-m=a]{display:none}
+/* ごほうび（2026-12-25）: ボタンは .rwb の きょうつう ぶひん。だん（.rwr）の なかの こすう --n で 大きさが きまる（3こ＋4こ に しても そのまま つかえる） */
+#home .ilp[data-in=rw]{container-type:inline-size;padding:10px 18px 16px;margin-bottom:0;background:linear-gradient(180deg,#ffffff8c,#ffffff66)}
+#home .gh.rw{display:flex;flex-wrap:wrap;align-items:center;gap:0 12px;margin:0;font-size:38px;line-height:1.2;color:#54348c;text-shadow:0 0 5px #fff,0 0 5px #fff,0 0 8px #fff}
+.gh.rw svg{width:44px;height:44px}#home .gh.rw span{font-size:18px;color:#6a4b9c}
+#home .games.rw{--g:18px;--H:calc(100dvh - 252px - var(--pvh,0px));display:grid;grid-template-columns:100%;gap:var(--g);margin:8px 0 0}body.pv{--pvh:24px}
+.rwr{display:flex;justify-content:center;gap:var(--g);--n:3;--h:min((100cqw - (var(--n) - 1)*var(--g))/var(--n)/1.53,(var(--H) - var(--g))/2.12)}
+.rwr:has(>:nth-child(4)){--n:4}
+.rwr:first-child{--b:min((100cqw - 2*var(--g))/3/1.53,(var(--H) - var(--g))/2.12);--h:min(var(--b)*1.2,(100cqw - var(--g))/2/1.53,var(--H) - var(--g) - var(--b))}
+.rwr:first-child:has(>:nth-child(3)){--h:min((100cqw - 2*var(--g))/3/1.53,(var(--H) - var(--g))/2)}
+#home .rwb{position:relative;isolation:isolate;display:block;flex:none;height:var(--h);width:calc(var(--h)*1.53);--r:17% 17% 28px 28px/25% 25% 28px 28px;border-radius:var(--r);transition:transform .12s;-webkit-tap-highlight-color:transparent}
+.rwp{position:absolute;z-index:-2;inset:0;overflow:hidden;border-radius:var(--r);background:var(--c);border:7px solid var(--c);box-shadow:0 0 0 2px #fff,0 5px 0 2px var(--c2),0 12px 18px #5a3f8a4d}
+.rwp img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
+.rwp::after{content:"";position:absolute;inset:0;border-radius:inherit;border:3px solid #fffd;box-shadow:inset 0 10px 14px #ffffff59}
+#home .rwn{position:absolute;left:11%;right:11%;bottom:2%;height:22.5%;display:grid;align-content:center;justify-items:center;padding-left:9%;color:#4b2e83;background:linear-gradient(180deg,#fffffff2,color-mix(in srgb,var(--c) 16%,#fffffff0));border:2px solid color-mix(in srgb,var(--c) 70%,#fff);border-radius:14px;box-shadow:0 3px 8px #5a3f8a40}
+.rwn::before,.rwn::after{content:"";position:absolute;z-index:-1;top:22%;width:12%;height:88%;background:color-mix(in srgb,var(--c) 55%,#fff);clip-path:polygon(0 0,100% 0,100% 100%,0 100%,45% 50%)}
+.rwn::before{left:-7.5%}.rwn::after{right:-7.5%;scale:-1 1}
+.rwn>svg{position:absolute;left:3%;top:50%;translate:0 -50%;height:66%;aspect-ratio:1;fill:var(--c)}
+#home .rwn b{font-size:calc(var(--h)*.104);line-height:1.15;white-space:nowrap}
+#home .rwn>span{font-size:max(9px,calc(var(--h)*.056));font-weight:700;line-height:1.25;white-space:nowrap;color:#5f4594}
+.rwb::before{content:"";position:absolute;z-index:1;left:50%;top:-9px;width:46px;height:20px;translate:-50% 0;background:radial-gradient(circle at 40% 35%,#fff 15%,#fff2d8 45%,var(--c2) 72%,#0000 74%) 50% 0/20px 20px no-repeat,radial-gradient(circle at 40% 35%,#fff 20%,#fff2d8 50%,var(--c) 70%,#0000 74%) 0 6px/13px 13px no-repeat,radial-gradient(circle at 40% 35%,#fff 20%,#fff2d8 50%,var(--c) 70%,#0000 74%) 100% 6px/13px 13px no-repeat}
+.rwk{position:absolute;right:-2%;top:-4%;height:31%;aspect-ratio:108/98;filter:drop-shadow(0 3px 4px #5a3f8a55)}
+.rwk>svg{width:100%;height:100%;display:block}
+#home .rwk small{position:absolute;inset:4% 0 12%;display:grid;place-content:center;justify-items:center;padding:0;background:none;border-radius:0;color:#4b2e83;font-size:calc(var(--h)*.086);font-weight:900;line-height:1.1;white-space:nowrap}
+.rwk i{font-style:normal;font-size:.72em}.rwk .ci{margin-right:2px}
+#home #pzBadge{top:-6px;right:-2px}
+#home .rwb:active{transform:scale(.96)}
+.rwb::after{content:"";position:absolute;inset:-4%;pointer-events:none;opacity:0;background:#fff;clip-path:polygon(20% 14%,21.5% 22%,27% 25%,21.5% 28%,20% 36%,18.5% 28%,13% 25%,18.5% 22%,20% 14%,74% 40%,75.5% 48%,81% 51%,75.5% 54%,74% 62%,72.5% 54%,67% 51%,72.5% 48%,74% 40%,20% 14%)}
+.rwb:active::after{animation:rwTw .35s ease-out}@keyframes rwTw{40%{opacity:1}}
+.games.lk .rwb .rwp,.games.lk .rwb .rwk{filter:grayscale(.75) opacity(.75)}
+.games.lk .rwp::before{content:"";position:absolute;z-index:1;left:50%;top:40%;width:26%;aspect-ratio:1;translate:-50% -50%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='23' fill='%23fffe'/%3E%3Cpath d='M16 23v-6a8 8 0 0 1 16 0v6' fill='none' stroke='%238c6cd2' stroke-width='4'/%3E%3Crect x='12' y='21' width='24' height='17' rx='5' fill='%238c6cd2'/%3E%3Ccircle cx='24' cy='29' r='3' fill='%23fff'/%3E%3C/svg%3E") center/contain no-repeat}
 /* じゆうに れんしゅうする（ひらがな・カタカナ の ステージ の した） */#sgFree{margin-top:34px;padding:16px 22px}#sgFree>.gh{margin-top:4px}#sgFree .bar{margin:10px 0 14px}#sgFree .grid{max-width:760px!important}#sgFree .t{font-size:clamp(26px,5vw,48px)}#sgFree .ilp{background:none;box-shadow:none;padding:0;margin-top:22px}#sgFree .gc .pic{background:linear-gradient(180deg,#fff,#f6fbff)}#sgFree .games{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}#sgFree .gc b{word-break:keep-all}#home .gc b{word-break:keep-all}
 @media(orientation:portrait){#sea .cl,#sea .cr{display:block}#hm{--mw:min(56vw,calc((100dvh - 790px)*1.3))}.hmT{width:auto}#hm h1{font-size:clamp(38px,8.4vw,80px);margin:14px 0 18px}
  #mer{left:0;width:calc(100% - var(--mw));top:calc(min(9.6vw,92px)*2.24 + 170px)}.crt{--R:var(--mw)}.crt .sc{left:0;width:calc(100% - var(--mw));top:var(--py)}.fl{left:var(--pl);top:var(--py)}
@@ -1765,6 +1791,11 @@ body:has(#mi:not([hidden])){color-scheme:light;color:var(--ink)}main:has(>#mi:no
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="rwShell" viewBox="-4 -4 108 98"><path d="M40 84L8.3 68.6A14 14 0 0 1 4.4 44.0A14 14 0 0 1 15.1 21.3A14 14 0 0 1 37.0 7.8A14 14 0 0 1 63.0 7.8A14 14 0 0 1 84.9 21.3A14 14 0 0 1 95.6 44.0A14 14 0 0 1 91.7 68.6L60 84Q50 92 40 84z" fill="var(--bg)" stroke="var(--c)" stroke-width="5" stroke-linejoin="round"/><path d="M50 82L10.8 44.8M50 82L20.0 25.3M50 82L38.8 13.7M50 82L61.2 13.7M50 82L80.0 25.3M50 82L89.2 44.8" stroke="var(--c)" stroke-width="2" opacity=".3"/></symbol>
+ <symbol id="rwGift" viewBox="0 0 48 48"><path d="M24 14C10 14 8 3 15 3c6 0 9 11 9 11s3-11 9-11c7 0 5 11-9 11z" fill="#ffb3d4" stroke="#ef7fb0" stroke-width="2"/><rect x="7" y="22" width="34" height="23" rx="4" fill="#ffe7a8" stroke="#e9b94d" stroke-width="2"/><rect x="4" y="13" width="40" height="11" rx="4" fill="#fff0c4" stroke="#e9b94d" stroke-width="2"/><path d="M20 14h8v30h-8z" fill="#ff9cc7"/></symbol>
+ <symbol id="rwBow" viewBox="0 0 48 48"><path d="M22 27 13 44l6-2 3 5 5-18 5 18 3-5 6 2-10-17z" fill="#ff9cc7"/><path d="M24 22C16 8 4 8 4 14v14c0 6 12 5 20-6 8 11 20 12 20 6V14c0-6-12-6-20 8z" fill="#ffb3d4" stroke="#ef7fb0" stroke-width="2"/><circle cx="24" cy="22" r="5" fill="#ff8fc0" stroke="#ef7fb0" stroke-width="2"/></symbol>
+ <symbol id="rwCrown" viewBox="0 0 48 48"><path d="M7 39 4 15l12 10 8-17 8 17 12-10-3 24z" fill="#ffd970" stroke="#dba02e" stroke-width="2.5" stroke-linejoin="round"/><circle cx="24" cy="31" r="4" fill="#c39bf0"/><circle cx="13" cy="32" r="2.5" fill="#ff9cc7"/><circle cx="35" cy="32" r="2.5" fill="#ff9cc7"/></symbol>
+ <symbol id="rwPiece" viewBox="0 0 48 48"><path d="M7 15h10c-4-10 12-10 8 0h12v11c10-4 10 12 0 8v9H26c4-9-12-9-8 0H7z" fill="#ffb9d8" stroke="#ec86b4" stroke-width="2.5" stroke-linejoin="round"/></symbol>
  <symbol id="shell" viewBox="0 0 24 24"><path d="M12 2.5C5.5 2.5 1.8 8.5 3 15l9 6.5 9-6.5c1.2-6.5-2.5-12.5-9-12.5z"/><path d="M12 21V5M12 21 7 6.5M12 21l5-14.5M12 21 4 11M12 21l8-10" stroke="#fff8" stroke-width="1.2" fill="none"/></symbol>
  <symbol id="star" viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2l-6.1 3.4 1.4-6.8L2.2 9.1l6.9-.8z" stroke-linejoin="round"/><circle cx="9" cy="9" r="1.6" fill="#fff9"/></symbol>
  <symbol id="crown" viewBox="0 0 24 24"><path d="M2.5 18 3.5 7l5 5L12 4l3.5 8 5-5 1 11z" stroke-linejoin="round"/><rect x="2.5" y="18" width="19" height="3" rx="1"/><circle cx="12" cy="14" r="1.6" fill="#fff"/><circle cx="7" cy="15" r="1" fill="#fff9"/><circle cx="17" cy="15" r="1" fill="#fff9"/></symbol>
@@ -1932,25 +1963,22 @@ body:has(#mi:not([hidden])){color-scheme:light;color:var(--ink)}main:has(>#mi:no
     <button class="gc tc" id="kcb" style="--c:#f5c98a;--c2:#d69f52"><span class="pic" id="kcPic"></span>
       <span class="tcb"><b>貝殻コインのおみせ</b><span>ぴったり はらえるかな？</span></span></button>
  </div></div>
- <div class="ilp" data-in="rw"><h2 class="gh rw">ごほうび<span id="rwMsg">がくしゅうを がんばると もらえるよ</span></h2>
+ <div class="ilp" data-in="rw"><h2 class="gh rw"><svg aria-hidden="true"><use href="#rwGift"/></svg>ごほうび<span id="rwMsg">がくしゅうを がんばると もらえるよ</span></h2>
  <div class="games rw" id="rwBox">
-   <button class="gc" id="ksb" style="--c:#ffc23d;--c2:#d49a12"><span class="pic"><img id="ksImg" alt=""><small id="ksn"></small></span>
-   <b>きせかえ</b><span>おみせで かって きせよう</span></button>
-   <button class="gc" id="pzb" style="--c:#a98bff;--c2:#7f62d6"><span class="pic"><img id="pzImg" alt="" style="object-fit:contain;object-position:50% 50%"></span><i class="pzBadge" id="pzBadge" hidden>！</i>
-    <b>プリンセスずかん</b><span>コインで プリンセスを よぼう</span></button>
-   <button class="gc" id="shb" style="--c:#ff7eb9;--c2:#d9549a"><span class="pic"><img id="shImg" alt=""><small id="shn"></small></span>
-   <b>おみせ</b><span>コインで おかいもの</span></button>
-   <button class="gc" id="rmb" style="--c:#22bfcc;--c2:#139aa5"><span class="pic"><svg viewBox="0 0 160 110" aria-hidden="true"><rect width="160" height="70" fill="#bff0f3"/><rect y="70" width="160" height="40" fill="#ffd6ea"/><text x="80" y="84" font-size="60" text-anchor="middle">👑</text><text x="30" y="100" font-size="30" text-anchor="middle">⭐</text></svg></span>
-   <b>おへや</b><span>かった ものを かざろう</span></button>
-   <button class="gc" id="pzlb" style="--c:#ff7eb9;--c2:#d9549a"><span class="pic"><svg viewBox="0 0 160 110" aria-hidden="true">
-   <defs><linearGradient id="gsea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bff0f3"/><stop offset="1" stop-color="#a98bff"/></linearGradient></defs>
-   <rect x="10" y="12" width="140" height="86" rx="12" fill="url(#gsea)"/>
-   <path d="M10 76q18-8 35 0t35 0 35 0 35 0V86q0 12-12 12H22q-12 0-12-12z" fill="#22bfcc" opacity=".7"/>
-   <circle cx="40" cy="38" r="12" fill="#ffc23d"/>
-   <g fill="#ffe6f3" stroke="#fff" stroke-width="3"><rect x="66" y="12" width="28" height="43"/><rect x="122" y="12" width="28" height="43"/><rect x="94" y="55" width="28" height="43"/><rect x="122" y="55" width="28" height="43"/></g>
-   <g font-size="18" font-weight="900" fill="#bdb2ea" text-anchor="middle"><text x="80" y="40">？</text><text x="136" y="40">？</text><text x="108" y="83">？</text><text x="136" y="83">？</text></g>
-   <path d="M98 26l2 5 5 .5-4 3.5 1 5-4-2.5-4 2.5 1-5-4-3.5 5-.5z" fill="#ffc23d"/></svg><small id="pzn"></small></span>
-   <b>パズル ずかん</b><span>ゲームで ピースを あつめよう</span></button>
+  <div class="rwr">
+   <button class="gc rwb" id="ksb" style="--c:#ff9fc6;--c2:#e56f9f;--bg:#fff3f8"><span class="rwp"><img src="rw/reward-kisekae_v1_20261225.webp" alt=""></span>
+    <span class="rwn"><svg aria-hidden="true"><use href="#rwBow"/></svg><b>きせかえ</b><span>おみせで かって きせよう</span></span><span class="rwk"><svg aria-hidden="true"><use href="#rwShell"/></svg><small><span id="ksn"></span></small></span></button>
+   <button class="gc rwb" id="shb" style="--c:#ff9a8a;--c2:#e2705f;--bg:#fff4ee"><span class="rwp"><img src="rw/reward-omise_v1_20261225.webp" alt=""></span>
+    <span class="rwn"><svg aria-hidden="true"><use href="#coin"/></svg><b>おみせ</b><span>コインで おかいもの</span></span><span class="rwk"><svg aria-hidden="true"><use href="#rwShell"/></svg><small><i>コイン</i><span><svg class="ci" viewBox="0 0 24 24"><use href="#coin"/></svg><span id="shn"></span></span></small></span></button>
+  </div>
+  <div class="rwr">
+   <button class="gc rwb" id="pzb" style="--c:#b79bf0;--c2:#8c6cd2;--bg:#f8f3ff"><span class="rwp"><img src="rw/reward-zukan_v1_20261225.webp" alt=""></span>
+    <span class="rwn"><svg aria-hidden="true"><use href="#rwCrown"/></svg><b>プリンセスずかん</b><span>コインで プリンセスを よぼう</span></span><i class="pzBadge" id="pzBadge" hidden>！</i></button>
+   <button class="gc rwb" id="rmb" style="--c:#ffaccb;--c2:#e57fa6;--bg:#fff4f8"><span class="rwp"><img src="rw/reward-oheya_v1_20261225.webp" alt=""></span>
+    <span class="rwn"><svg aria-hidden="true"><use href="#shell"/></svg><b>おへや</b><span>かった ものを かざろう</span></span></button>
+   <button class="gc rwb" id="pzlb" style="--c:#74d3c6;--c2:#3fa99b;--bg:#effcf9"><span class="rwp"><img src="rw/reward-puzzle_v1_20261225.webp" alt=""></span>
+    <span class="rwn"><svg aria-hidden="true"><use href="#rwPiece"/></svg><b>パズルずかん</b><span>ゲームで ピースを あつめよう</span></span><span class="rwk"><svg aria-hidden="true"><use href="#rwShell"/></svg><small><span id="pzn"></span></small></span></button>
+  </div>
  </div></div>
  <i id="sgFreeAt" hidden></i>
  <div class="bar" data-in="jh jk en">
@@ -2303,7 +2331,7 @@ function renderGrid(){$('#rwBox').classList.toggle('lk',!PV&&got.ul!==today());i
   `<button class="t${c.length>1?' yo':''}${got[mode].includes(c)?' got':''}" data-c="${c}" aria-label="${disp(c)}">${disp(c)}${got[mode].includes(c)?stk(c,'mini'):''}</button>`).join('');
  document.querySelectorAll('#sec button').forEach((b,i)=>{b.hidden=!SS()[i];if(SS()[i])b.textContent=disp(SS()[i].l);b.setAttribute('aria-pressed',i===sec)});
  $('#cnt').textContent=items().filter(c=>got[mode].includes(c)).length;$('#tot').textContent=items().length;
- $('#pzn').textContent=`${got.pc} / 10`;$('#wltN').textContent=got.coin;if(typeof KSB!='undefined'&&!$('#ksImg').src)$('#ksImg').src=KSB;$('#shn').textContent='コイン '+got.coin;if(!$('#shImg').src)$('#shImg').src=PICS[0];$('#ksn').textContent=`${(got.ko||[]).length} / ${KS.length}`;
+ $('#pzn').textContent=`${got.pc} / 10`;$('#wltN').textContent=got.coin;$('#shn').textContent=got.coin;$('#ksn').textContent=`${(got.ko||[]).length} / ${KS.length}`;
 }
 // ひらがな・カタカナ（isl jh・jk）の「ホーム」は ステージ がめん。もじひょう から もどった とき は もじひょう の ところ へ
 function view(v){v=tmGo(miGo(v));let fr=0;if(v==='home'&&/^j[hk]$/.test(isl)){if(tmDue())goIsl('ja');else{fr=$('#practice').hidden?1:2;kiEn=0;sk=mode;renderStg();v='stg'}}for(const s of['nk','hello','home','mi','ng','practice','stg','puzzle','game','dsel','dplay','kise','ew','nb','mr','nmg','yb','ybg','ki','shop','room','pzg','en','du','hs','pz','fl','tk','wl','cm','kn','kz','sj','oy','ko','hn','kc','eh'])$('#'+s).hidden=v!==s;$(v==='ko'?'#ko':v==='mi'?'#mi':'#home').prepend($('#sea'));$('#wlt').hidden=$('#bgb').hidden=v==='nk'||v==='hello'||v==='ki'||v==='fl'||v==='tk'||v==='wl'||v==='cm'||v==='kn'||v==='kz'||v==='oy'||v==='ng'||/^(dplay|ew|nb|mr|nmg|hn|kc|eh)$/.test(v);scrollTo(0,0);if(fr>1)$('#sgFree').scrollIntoView();if(fr)stick();try{bgm({hello:'home',home:'home',mi:'home',kise:'kise',shop:'kise',room:'room',pz:'kise',wl:'off'}[v]||'game')}catch(e){}}
@@ -2753,7 +2781,7 @@ document.addEventListener('pointerup',kUp);document.addEventListener('pointercan
 $('#ksb').addEventListener('click',()=>{view('kise');ksShow();if(!$('#ksMain').hidden)say('k:hi')});
 $('#ksback').addEventListener('click',()=>{renderGrid();view('home')});
 $('#ksGo').addEventListener('click',()=>shOpen('k'));
-$('#rwBox').addEventListener('click',e=>{if(!$('#rwBox').classList.contains('lk'))return;e.stopPropagation();const m=$('#rwMsg');m.textContent='🔒 ゲームを ひとつ クリアしたら あくよ！';m.classList.remove('no');void m.offsetWidth;m.classList.add('no');try{tone(330,A().currentTime,.3,{f2:220,type:'triangle',vol:.3})}catch(_){}},true);
+$('#rwBox').addEventListener('click',e=>{if(!$('#rwBox').classList.contains('lk'))return;e.stopPropagation();const m=$('#rwMsg');m.textContent='ゲームを ひとつ クリアしたら あくよ！';m.classList.remove('no');void m.offsetWidth;m.classList.add('no');try{tone(330,A().currentTime,.3,{f2:220,type:'triangle',vol:.3})}catch(_){}},true);
 $('#dRows').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;const T=b.dataset.r.length>1?DT2:DT,R=Object.keys(T),i=R.indexOf(b.dataset.r);
   dq=[...R.slice(i),...R.slice(0,i)].flatMap(r=>T[r].map((_,j)=>[r,j])).slice(0,GN);dI=0;dRow='';view('dplay');dShow()});
 $('#dQ').addEventListener('click',()=>say('d:'+dRow[0]));
@@ -2851,7 +2879,7 @@ got.coin??=3;
 const CAP=15,CI='<svg class="ci" viewBox="0 0 24 24"><use href="#coin"/></svg>';
 function coin(n,free){if(MIR)return;// ミッション ちゅう は つうじょう の コイン なし（クリア の 20 だけ）
  const d=today();if(got.cd!==d){got.cd=d;got.cn=0}const g=free?n:Math.min(n,CAP-got.cn);if(!free)got.cn+=g;got.coin+=g;save();
- $('#wltN').textContent=got.coin;$('#shn').textContent='コイン '+got.coin;if(g>0)$('#wlt').animate([{transform:'scale(1.3)'},{transform:'scale(1)'}],{duration:450,easing:'ease-out'});// 2026-12-10: その ばで おさいふに はいる
+ $('#wltN').textContent=got.coin;$('#shn').textContent=got.coin;if(g>0)$('#wlt').animate([{transform:'scale(1.3)'},{transform:'scale(1)'}],{duration:450,easing:'ease-out'});// 2026-12-10: その ばで おさいふに はいる
 
  const t=$('#ctoast');t.innerHTML=g>0?`${CI}<b>+${g}</b>`:isEn()?'No more coins today':'きょうの コインは もう おしまい';t.hidden=false;t.style.animation='none';void t.offsetWidth;t.style.animation='';clearTimeout(t._h);t._h=setTimeout(()=>t.hidden=true,1800)}
 let shSel=-1,shT='k',shPg=0;const shL=()=>shT==='k'?KS:SHOP,shOwn=()=>(shT==='k'?got.ko:got.own)||[];
@@ -3312,7 +3340,7 @@ $('#pzO')?.addEventListener('click',e=>{if(e.target.closest('.pzX,.pzN')||e.targ
  const rn=e.target.closest('.pzR');if(rn)return pzRename(rn.dataset.k);const k=e.target.closest('.pzK');if(k){$('#pzO').hidden=true;pzKise(k.dataset.k)}if(e.target.closest('.pzZ')){$('#pzO').hidden=true;pzOpen()}});
 function pzSummon(id){if(pzBusy||pzHas(id))return;const pr=pzPrice();if(got.coin<pr)return;pzBusy=true;
  got.coin-=pr;got.pz=[...got.pz,id];got.pzNew=id;got.pzSel=id;save();// さきに ほぞん → それから えんしゅつ
- $('#wltN').textContent=got.coin;$('#shn').textContent='コイン '+got.coin;pzT=null;pzRender();pzArrive(id)}
+ $('#wltN').textContent=got.coin;$('#shn').textContent=got.coin;pzT=null;pzRender();pzArrive(id)}
 // おむかえ: くらく → シルエット＋きらきらが あつまる → カラーに → なまえ。タップで とばせる
 function pzArrive(id){const p=pzP(id),O=$('#pzO');O.className='wo pzO arr pa2';O.hidden=false;let done=false;
  $('#pzOV').innerHTML=`<div class="pzA"><img class="s" src="pz/${id}/sil.webp" alt=""><img class="c" src="pz/${id}/card.webp" alt=""></div><h3 class="pzNm" hidden${pzSeg(pzNm(id)).length>7?` style="font-size:clamp(22px,4vw,46px);text-wrap:balance"`:""}>${pzNm(id)}が きたよ！</h3><div class="row" hidden><button class="go pzK" data-k="${id}">👗 きせかえする</button><button class="go pzR" data-k="${id}">✏️🏷️ なまえをつける</button><button class="go pzZ">📖 ずかんをみる</button></div>`;
@@ -3324,8 +3352,7 @@ function pzKise(id){got.pzSel=id;save();view('kise');ksShow()}
 
 // ---- ホームの カード: よべる ときは「！」。とどいた ときに 1かいだけ「プリンセスを よべるよ！」
 function pzHome(note){const b=$('#pzBadge');if(!b)return;const can=pzLocked().length&&got.coin>=pzPrice();b.hidden=$('#rwBadge').hidden=!can;
- const L=pzLocked();$('#pzImg').src=L.length?`pz/${L[0].id}/sil.webp`:`pz/${got.pz[got.pz.length-1]}/card.webp`;
- if(note&&can&&got.pzNt!==got.pz.length&&!$('#home').hidden){got.pzNt=got.pz.length;save();const t=$('#ctoast');t.innerHTML='👑 プリンセスを よべるよ！';t.hidden=false;t.style.animation='none';void t.offsetWidth;t.style.animation='';clearTimeout(t._h);t._h=setTimeout(()=>t.hidden=true,2600);setTimeout(()=>pzSay('pz:can'),600)}}
+ if(note&&can&&got.pzNt!==got.pz.length&&!$('#home').hidden){got.pzNt=got.pz.length;save();const t=$('#ctoast');t.innerHTML='<svg class="ci" aria-hidden="true"><use href="#rwCrown"/></svg> プリンセスを よべるよ！';t.hidden=false;t.style.animation='none';void t.offsetWidth;t.style.animation='';clearTimeout(t._h);t._h=setTimeout(()=>t.hidden=true,2600);setTimeout(()=>pzSay('pz:can'),600)}}
 {const _rg=renderGrid;renderGrid=function(){_rg();pzHome()}}
 {const _v=view;view=function(v){_v(v);if(v==='home')setTimeout(()=>pzHome(true),300)}}
 setTimeout(()=>{if(!$('#home').hidden)pzHome(true)},800);
@@ -3336,7 +3363,7 @@ $('#pzBack')?.addEventListener('click',()=>{renderGrid();view('home')});
 {const hold=el=>{let t;el.classList.add('pzHold');const off=()=>{clearTimeout(t);el.classList.remove('hold')},on=e=>{e.preventDefault();off();el.classList.add('hold');t=setTimeout(()=>{off();otn(pzParent)},3000)};
  el.addEventListener('touchstart',on,{passive:false});el.addEventListener('touchend',off);el.addEventListener('touchcancel',off);el.onpointerdown=e=>{if(e.pointerType!=='touch')on(e)};el.onpointerup=e=>{if(e.pointerType!=='touch')off()}};
  const c=$('#pzCorner');if(c){hold(c);const h=c.parentNode.querySelector('.ptitle');if(h)hold(h)}}
-const APP_VER='2026.12.24-14';// こうしん する たび に かえる（おや よう せってい に でる）
+const APP_VER='2026.12.25-1';// こうしん する たび に かえる（おや よう せってい に でる）
 function pzParent(){const cats=Object.keys(PZ.price),st=(k,v)=>`<span class="pzSt"><button data-a="${k}" data-d="-1">−</button><b>${v}</b><button data-a="${k}" data-d="1">＋</button></span>`;
  pzModal(`<h3>おや よう せってい</h3><div class="pzPar">
  <p>プリンセス <button data-a="all">ぜんいん よぶ</button><button data-a="none">さいしょに もどす</button></p>
