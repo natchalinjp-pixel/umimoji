@@ -689,6 +689,32 @@ input,textarea{-webkit-touch-callout:default;-webkit-user-select:text;user-selec
  .tkp{align-self:center}.tkp3,.tkp5{flex-wrap:wrap;gap:3vh 3vw}.tkcb{flex-basis:min(44%,calc((100dvh - 470px)/2))}}
 
 
+/*DWCSS 英語・韓国語の 曜日ソング（2026-12-26） */
+.dwIn{background:linear-gradient(120deg,#e6dcff,#d3f1fb);box-shadow:0 6px 0 #bda9ee}.dwIn b{color:#6a55c4}.dwIn i{flex:none;width:96px;height:96px;padding:8px;border-radius:24px;background:#fff}.dwIn i svg,.dwp svg{width:100%;height:100%;display:block}
+.dwp{position:absolute;inset:0;display:block;padding:7%;border-radius:21%/18.7%;background:#fff}
+.hgtop.n4{--w:min(calc((100% - 66px)/4),calc((100dvh - 330px)*.8))}@media(orientation:portrait){.hgtop.n4{--w:min(calc(50% - 11px),calc((100dvh - 420px)*.42))}}
+#dw{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;overflow:hidden;background:linear-gradient(180deg,#dff3ff,#efe6ff 60%,#ffe6f1);-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+#dw[hidden],.dws[hidden],.dwq[hidden],#dwTap[hidden]{display:none}#dw .wlh b{color:#6a55c4}#dw .wlh span{width:110px;text-align:right;font-weight:900;color:#6a55c4}
+.dws,.dwq{flex:1;width:100%;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(14px,2.2vh,24px);padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+.dwfr{position:relative;width:min(92vw,calc((100dvh - 390px)*16/9));aspect-ratio:16/9;border-radius:24px;overflow:hidden;background:#000;box-shadow:0 0 0 7px #fff,0 9px 0 7px #c9b8f2}
+#dwYT,#dwYT iframe{position:absolute;inset:0;width:100%;height:100%;border:0}#dwYT iframe{pointer-events:none}
+#dwYT.ad iframe{pointer-events:auto}/* CM の あいだ だけ */
+#dwYT.tap iframe{pointer-events:auto;left:-25%;top:-25%;width:150%;height:150%}/* iPad: まんなかの ▶ だけ みせる（W&L と おなじ） */
+.dwfr .wlov{background:linear-gradient(180deg,#dff3ff,#f3e4ff)}.dwfr .wlov p{color:#6a55c4;box-shadow:0 6px 0 #c9b8f2}.dwfr .wlov img{max-width:44%;object-fit:contain;flex:0 1 auto}.dwfr .wlov p{word-break:keep-all}.dwfr .wlbig{flex:none;width:clamp(84px,10vw,120px);height:clamp(84px,10vw,120px)}.dwfr .wlbig[hidden]{display:none}
+#dwTabs{display:grid;grid-template-columns:repeat(7,1fr);gap:clamp(6px,.9vw,12px);width:min(96vw,1280px);padding-top:16px}
+.dwt{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;min-height:96px;padding:8px 2px;border:0;border-radius:24px;background:#fff;color:#43307a;box-shadow:0 7px 0 var(--c),inset 0 0 0 5px var(--c);transition:transform .12s,background .12s}
+.dwt b{font:900 clamp(16px,2.05vw,30px)/1.1 "Zen Maru Gothic",sans-serif}#dw[data-l=ko] .dwt b{font-family:inherit;font-size:clamp(20px,3vw,40px)}
+.dwt small{display:flex;gap:8px;font-size:clamp(15px,1.7vw,22px);font-weight:700;line-height:1;color:#5a4a86}.dwt small i{font-style:normal;padding:2px 7px;border-radius:8px;background:color-mix(in srgb,var(--c) 28%,#fff)}
+.dwt em{position:absolute;top:-17px;left:50%;transform:translateX(-50%);padding:5px 14px;border-radius:999px;background:#ff4f8b;color:#fff;font:900 clamp(14px,1.6vw,20px)/1.1 "Zen Maru Gothic",sans-serif;white-space:nowrap;box-shadow:0 3px 0 #c92e66}
+.dwt.today{box-shadow:0 7px 0 var(--c),inset 0 0 0 5px var(--c),0 0 0 5px #ff4f8b}
+.dwt.on{background:var(--c);color:#2b1c5c;transform:translateY(-8px) scale(1.06);z-index:1;box-shadow:0 9px 0 #ffffffb0,0 0 0 6px #ffe36e,0 0 34px 10px #ffd84d}
+.dwt:active,.dwt.tp{animation:dwTp .45s}@keyframes dwTp{40%{transform:scale(1.12)}}
+.dwt.off{opacity:.35}.dwt.hint{box-shadow:0 7px 0 var(--c),0 0 0 8px #ffe36e,0 0 30px #ffd84d}.dwt.ok{background:#fff6c4;box-shadow:0 7px 0 #f0c43a,0 0 0 8px #ffd84d}
+.dwb{position:relative;display:flex;gap:clamp(12px,2.4vw,28px)}.dwb button{min-height:84px;padding:0 24px}#dwQb{background:#00c96b;box-shadow:0 7px 0 #00a457}
+#dwTap{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;gap:12px;pointer-events:none;color:#ff4f8b;font:900 32px/1 "Zen Maru Gothic",sans-serif;animation:wlTap 1s ease-in-out infinite}#dwTap svg{width:64px;height:64px;fill:currentColor}#dwTap:not([hidden])~button{visibility:hidden}
+.dwq{gap:clamp(20px,4vh,40px)}.dwqh{display:flex;align-items:center;justify-content:center;gap:22px;max-width:96vw}.dwqh>img{height:clamp(150px,26vh,250px);width:auto}
+#dwNow:empty{display:none}#dwNow .dwt{min-width:clamp(150px,18vw,230px);padding:8px 16px;margin:16px auto 0}
+#dwC{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2.6vw,36px);width:min(94vw,1000px)}#dwC .dwt{min-height:clamp(130px,20vh,190px);border-radius:36px}#dwC .dwt b{font-size:clamp(26px,4vw,50px)}#dw[data-l=ko] #dwC .dwt b{font-size:clamp(34px,5vw,60px)}
 /*WLCSS Watch & Learn（2026-12-18） */
 .wlIn{background:linear-gradient(120deg,#fff1c9,#ffd9e6);box-shadow:0 6px 0 #f0c48a}.wlIn b{color:#d0622a}.wlIn span{color:#b4489a}
 .wlIn .wlA{flex:none;display:grid;place-items:center;width:96px;height:96px;border-radius:24px;background:#fff;font-size:58px;font-style:normal;box-shadow:0 0 0 5px #fff,0 4px 0 6px #f6cf9a}
@@ -2090,6 +2116,13 @@ body:has(#mi:not([hidden])){color-scheme:light;color:var(--ink)}main:has(>#mi:no
  <div class="flclr" id="flClr" hidden><div><img class="flpi" src="fl/mermaid.webp" alt=""><div class="flr" id="flR"></div><p class="kist"><span>⭐</span><span>⭐</span><span>⭐</span></p>
   <div class="flcb"><button id="flNx" aria-label="Next" style="--c:#00c96b;--c2:#00a457"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></button><button id="flSl" aria-label="Stages" style="--c:#7fa8ff;--c2:#5a84e0"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></button></div></div></div>
 </section>
+<section id="dw" hidden>
+ <div class="wlh"><button class="back" id="dwBack">Back</button><b id="dwT"></b><span></span></div>
+ <div class="dws" id="dwS"><div class="dwfr" id="dwFr"><div id="dwYT"></div><div class="wlov" id="dwOv"><img id="dwMer" alt=""><p id="dwP"></p><button class="wlbig" id="dwGo" hidden aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button></div></div>
+  <div id="dwTabs"></div>
+  <div class="wlct dwb"><div id="dwTap" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 10h-5v8H8v-8H3z"/></svg><b></b></div><button id="dwRe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3v16H5zM20 4v16L9 12z"/></svg><b></b></button><button id="dwPs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg><b></b></button><button id="dwQb"><b></b></button></div></div>
+ <div class="dwq" id="dwQ" hidden><div class="dwqh"><img id="dwQm" alt=""><div><button class="wlbb" id="dwSp" aria-label="Listen again"><span id="dwQt"></span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9zM16 8a5 5 0 0 1 0 8zM17 4a9 9 0 0 1 0 16v-2a7 7 0 0 0 0-12z"/></svg></i></button><div id="dwNow"></div></div></div><div id="dwC"></div><b id="dwN" class="gq"></b></div>
+</section>
 <section id="wl" hidden>
  <div class="wlh"><button class="back" id="wlBack">Back</button><b>Watch &amp; Learn</b><span style="width:110px"></span></div>
  <div class="wlpk" id="wlPk"></div>
@@ -2334,7 +2367,7 @@ function renderGrid(){$('#rwBox').classList.toggle('lk',!PV&&got.ul!==today());i
  $('#pzn').textContent=`${got.pc} / 10`;$('#wltN').textContent=got.coin;$('#shn').textContent=got.coin;$('#ksn').textContent=`${(got.ko||[]).length} / ${KS.length}`;
 }
 // ひらがな・カタカナ（isl jh・jk）の「ホーム」は ステージ がめん。もじひょう から もどった とき は もじひょう の ところ へ
-function view(v){v=tmGo(miGo(v));let fr=0;if(v==='home'&&/^j[hk]$/.test(isl)){if(tmDue())goIsl('ja');else{fr=$('#practice').hidden?1:2;kiEn=0;sk=mode;renderStg();v='stg'}}for(const s of['nk','hello','home','mi','ng','practice','stg','puzzle','game','dsel','dplay','kise','ew','nb','mr','nmg','yb','ybg','ki','shop','room','pzg','en','du','hs','pz','fl','tk','wl','cm','kn','kz','sj','oy','ko','hn','kc','eh'])$('#'+s).hidden=v!==s;$(v==='ko'?'#ko':v==='mi'?'#mi':'#home').prepend($('#sea'));$('#wlt').hidden=$('#bgb').hidden=v==='nk'||v==='hello'||v==='ki'||v==='fl'||v==='tk'||v==='wl'||v==='cm'||v==='kn'||v==='kz'||v==='oy'||v==='ng'||/^(dplay|ew|nb|mr|nmg|hn|kc|eh)$/.test(v);scrollTo(0,0);if(fr>1)$('#sgFree').scrollIntoView();if(fr)stick();try{bgm({hello:'home',home:'home',mi:'home',kise:'kise',shop:'kise',room:'room',pz:'kise',wl:'off'}[v]||'game')}catch(e){}}
+function view(v){v=tmGo(miGo(v));let fr=0;if(v==='home'&&/^j[hk]$/.test(isl)){if(tmDue())goIsl('ja');else{fr=$('#practice').hidden?1:2;kiEn=0;sk=mode;renderStg();v='stg'}}for(const s of['nk','hello','home','mi','ng','practice','stg','puzzle','game','dsel','dplay','kise','ew','nb','mr','nmg','yb','ybg','ki','shop','room','pzg','en','du','hs','pz','fl','tk','wl','dw','cm','kn','kz','sj','oy','ko','hn','kc','eh'])$('#'+s).hidden=v!==s;$(v==='ko'?'#ko':v==='mi'?'#mi':'#home').prepend($('#sea'));$('#wlt').hidden=$('#bgb').hidden=v==='nk'||v==='hello'||v==='ki'||v==='fl'||v==='tk'||v==='wl'||v==='dw'||v==='cm'||v==='kn'||v==='kz'||v==='oy'||v==='ng'||/^(dplay|ew|nb|mr|nmg|hn|kc|eh)$/.test(v);scrollTo(0,0);if(fr>1)$('#sgFree').scrollIntoView();if(fr)stick();try{bgm({hello:'home',home:'home',mi:'home',kise:'kise',shop:'kise',room:'room',pz:'kise',wl:'off',dw:'off'}[v]||'game')}catch(e){}}
 
 // パズル: なぞり成功10回でピース1まい、ピース10まいで え が かんせい
 // えは PUZ の じゅんばん（ぜんぶ かんせいしたら ピースは おしまい、リプレイ だけ）
@@ -2949,7 +2982,7 @@ const eSay=t=>say('e:'+t),B=$('#enB'),tk=()=>++etk,alive=k=>k===etk&&!$('#en').h
 const eDone=s=>{const a=got.en[eu]??=[];if(!a.includes(s)){a.push(s);save()}};
 function eYay(t){fanfare();coin(1);learned();$('#bigS').innerHTML='<use href="#star" fill="#ffc23d" stroke="#ffc23d"/>';$('#yayT').textContent=t;$('#yay').hidden=false;setTimeout(()=>{$('#yay').hidden=true;enUnit(eu)},2600)}
 function enList(q){tk();view('home');goIsl('en');const L=$('#enL');
- L.innerHTML='<button class="duIn" id="duIn"><img src="du/head/wavy-brown.webp" alt=""><div><b>Dress Up the Mermaid!</b><span>Listen and dress her up</span></div></button><button class="duIn hsIn" id="hsIn"><img src="hs/cover/present-box.webp" alt=""><div><b>Where Are You?</b><span>Listen and find it</span></div></button><button class="duIn abIn" id="abIn"><i class="abA">A<em>B</em><u>C</u></i><div><b>ABC Listen &amp; Choose</b><span>Listen and choose the letter</span></div></button>'+flCard()+wlCard()+'<div class="enu">'+EN.map((u,i)=>`<button data-u="${i}"><i>${u.e}</i><b>${u.t}</b><span>Book ${i+1}　${'★'.repeat((got.en[i]||[]).length)}${'☆'.repeat(5-(got.en[i]||[]).length)}</span>${i===NOW?'<small>Now</small>':''}</button>`).join('')+'</div>';
+ L.innerHTML='<button class="duIn" id="duIn"><img src="du/head/wavy-brown.webp" alt=""><div><b>Dress Up the Mermaid!</b><span>Listen and dress her up</span></div></button><button class="duIn hsIn" id="hsIn"><img src="hs/cover/present-box.webp" alt=""><div><b>Where Are You?</b><span>Listen and find it</span></div></button><button class="duIn abIn" id="abIn"><i class="abA">A<em>B</em><u>C</u></i><div><b>ABC Listen &amp; Choose</b><span>Listen and choose the letter</span></div></button>'+flCard()+wlCard()+dwCard()+'<div class="enu">'+EN.map((u,i)=>`<button data-u="${i}"><i>${u.e}</i><b>${u.t}</b><span>Book ${i+1}　${'★'.repeat((got.en[i]||[]).length)}${'☆'.repeat(5-(got.en[i]||[]).length)}</span>${i===NOW?'<small>Now</small>':''}</button>`).join('')+'</div>';
  L.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>enUnit(+b.dataset.u));if(q!==1)say('e:hi')}
 var enIsl=()=>enList(1);
 function enUnit(i){tk();eu=i;view('en');const u=EN[i],d=got.en[i]||[];$('#enT').textContent=`${u.e} ${u.t}`;$('#enProg').textContent='Book '+(i+1);$('#enback').onclick=enList;
@@ -3363,7 +3396,7 @@ $('#pzBack')?.addEventListener('click',()=>{renderGrid();view('home')});
 {const hold=el=>{let t;el.classList.add('pzHold');const off=()=>{clearTimeout(t);el.classList.remove('hold')},on=e=>{e.preventDefault();off();el.classList.add('hold');t=setTimeout(()=>{off();otn(pzParent)},3000)};
  el.addEventListener('touchstart',on,{passive:false});el.addEventListener('touchend',off);el.addEventListener('touchcancel',off);el.onpointerdown=e=>{if(e.pointerType!=='touch')on(e)};el.onpointerup=e=>{if(e.pointerType!=='touch')off()}};
  const c=$('#pzCorner');if(c){hold(c);const h=c.parentNode.querySelector('.ptitle');if(h)hold(h)}}
-const APP_VER='2026.12.25-1';// こうしん する たび に かえる（おや よう せってい に でる）
+const APP_VER='2026.12.26-1';// こうしん する たび に かえる（おや よう せってい に でる）
 function pzParent(){const cats=Object.keys(PZ.price),st=(k,v)=>`<span class="pzSt"><button data-a="${k}" data-d="-1">−</button><b>${v}</b><button data-a="${k}" data-d="1">＋</button></span>`;
  pzModal(`<h3>おや よう せってい</h3><div class="pzPar">
  <p>プリンセス <button data-a="all">ぜんいん よぶ</button><button data-a="none">さいしょに もどす</button></p>
@@ -4301,15 +4334,106 @@ var wlParent=async()=>{const T=await wd();pvKill();
  pzModal(`<h3>Watch &amp; Learn の どうが（ほんめい 10・よび 10）</h3><p><small>アプリ から YouTube へ とばない ように して います。かんぜん に こてい したい とき は iPad の「アクセスガイド」で この アプリ に こてい して ください。<br><b>CM中は スキップボタンだけ 押してください。</b>（CMの あいだだけ プレイヤーを タップできます。ほかの ところを 押すと 広告の ページが ひらく ことが あります）</small></p><div class="wlPv" id="wlPv"></div><p id="wlPvB" hidden style="text-align:center"><button data-n="s">いま を はじめ に</button><button data-n="e">いま を おわり に</button></p><div class="wlPar" id="wlPar"></div><div class="row"><button class="go" id="wlPb">もどる</button><button class="go pzX">とじる</button></div>`);
  const R=()=>{const g=G();$('#wlPar').innerHTML=T.map(t=>t.v.map((v,i)=>{const c=cf(v),u=ok(v,i),st=k=>`<button data-a="${k}" data-d="-5">−5</button><b>${mmss(c[k])}</b><button data-a="${k}" data-d="5">＋5</button>`;
   return`<div class="wlr${c.h?' off':''}" data-y="${v.yt}"><b>Book ${t.book} ${i?'よび':'ほんめい'}</b> ${v.title} <small>${v.ch}・${mmss(v.dur)}${!u&&!c.h?'・くぎり を きめる まで こども には でない':''}</small><br>
-  <button data-a="pv">▶ みる</button> はじめ ${st('s')} おわり ${st('e')} <button data-a="x">くぎり けす</button> <button data-a="p">${c.p?'📌 ピン ちゅう':'📌 ピン'}</button><button data-a="h">${c.h?'🙈 かくし ちゅう':'かくす'}</button></div>`}).join('')).join('')};
- R();let cur=null;const V=y=>T.flatMap(t=>t.v).find(v=>v.yt===y);
+  <button data-a="pv">▶ みる</button> はじめ ${st('s')} おわり ${st('e')} <button data-a="x">くぎり けす</button> <button data-a="p">${c.p?'📌 ピン ちゅう':'📌 ピン'}</button><button data-a="h">${c.h?'🙈 かくし ちゅう':'かくす'}</button></div>`}).join('')).join('')+DWV.map(v=>`<div class="wlr" data-y="${v.yt}"><b>ようびの うた</b> ${v.title} <small>${v.ch}・${mmss(v.dur)}</small><br><button data-a="pv">▶ みる</button></div>`).join('')};
+ R();let cur=null;const V=y=>T.flatMap(t=>t.v).concat(DWV).find(v=>v.yt===y);
  $('#wlPar').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const y=b.closest('.wlr').dataset.y,v=V(y),g=G(),c=g.c[y]=g.c[y]||{},a=b.dataset.a,d=+b.dataset.d||0;
-  if(a==='pv'){cur=v;pvKill();$('#wlPv').innerHTML='<div id="wlPvI"></div>';$('#wlPvB').hidden=false;const f=cf(v);
+  if(a==='pv'){cur=v;pvKill();$('#wlPv').innerHTML='<div id="wlPvI"></div>';$('#wlPvB').hidden=!!v.dw;const f=cf(v);
    ytApi().then(()=>{pv=new YT.Player('wlPvI',{videoId:y,playerVars:{playsinline:1,controls:1,rel:0,iv_load_policy:3,autoplay:1,cc_load_policy:1,cc_lang_pref:'en',hl:'en',...(f.s!=null?{start:f.s}:{}),...(f.e!=null?{end:f.e}:{})}})}).catch(()=>{$('#wlPv').textContent='よみこめません（オフライン？）'});return}
   if(a==='s'||a==='e'){const b0=c[a]??(a==='s'?0:v.dur??120);c[a]=Math.min(v.dur??1e4,Math.max(0,b0+d))}
   if(a==='x'){delete c.s;delete c.e}if(a==='p')c.p=c.p?0:1;if(a==='h')c.h=c.h?0:1;save();R()};
  $('#wlPvB').onclick=e=>{const b=e.target.closest('[data-n]');if(!b||!pv||!cur||!pv.getCurrentTime)return;const g=G(),c=g.c[cur.yt]=g.c[cur.yt]||{};c[b.dataset.n]=Math.round(pv.getCurrentTime()/5)*5;save();chime();R()};
  $('#wlPb').onclick=()=>{pvKill();pzParent()};$('#pzOV .pzX').addEventListener('click',pvKill)};
+}
+//DAYSONG 英語・韓国語の 曜日ソング（2026-12-26、指示書 ~/Downloads/韓国語英語_曜日ソング追加_Claude指示書_v1_20261225.md）。日本語の ようび（yb/ybg）とは べつ
+// DW[言語]: yt=ホワイトリスト（この 2本だけ）、e=うたの おわり（この 1.5びょう前に とじる。うしろは おすすめ・チャンネル登録の 画面）、o=タブの じゅんばん、t=ひかる 時刻 [はじめ,おわり,曜日]（曜日は 0=日…6=土）
+// 時刻: 英語＝動画の 字幕データ、韓国語＝画面の 歌詞を さいせい しながら 実測（1行に 2〜3曜日 ある ところは 行の なかを わりふり）
+{
+const seq=(a,step,ds)=>ds.map((d,i)=>[a+i*step,a+(i+1)*step,d]),M=[1,2,3,4,5,6,0];
+const K1=[[17.4,19.3,1],[19.3,21.2,2],[21.2,23.8,3],[24.5,26.5,4],[26.5,29.2,5],[29.2,31.2,6],[32.5,34.5,0],
+ [36.5,37.3,1],[37.3,38,2],[38,38.6,3],[38.6,39.2,4],[39.2,39.9,5],[39.9,40.8,6],[40.8,41.8,0],[44,44.9,1],[44.9,45.9,2],[45.9,46.3,3],[46.3,46.9,4],[46.9,47.9,5]];
+const DW={
+ en:{yt:'mXMofxtDPUQ',title:'Days of the Week Song',ch:'The Singing Walrus',dur:149,e:143.5,o:[0,1,2,3,4,5,6],n:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],
+  // ちゅうい: この うたは Monday から はじまる（22.9びょう〜）。タブは 指示書どおり Sunday から
+  t:[[22.92,24.28,1],[24.54,26.36,2],[26.68,27.96,3],[28.28,30.06,4],[30.28,31.58,5],[31.98,33.62,6],[34,35.5,0],
+   [45.1,46.74,1],[46.9,48.54,2],[48.8,50.4,3],[50.7,52.26,4],[52.44,53.94,5],[54.18,56.04,6],[56.2,57.86,0],
+   [66.96,69.02,1],[69.02,70.9,2],[70.9,72.68,3],[72.68,74.56,4],[74.56,76.4,5],[76.4,78.22,6],[78.22,79.98,0],
+   [89.42,91.28,1],[91.28,93.2,2],[93.2,95.02,3],[95.02,96.82,4],[96.82,98.76,5],[98.76,100.52,6],[100.52,102.3,0],
+   ...seq(111.68,.911,M),...seq(119.06,.917,M),...seq(126.42,.914,M),...seq(133.78,.926,M)],
+  x:{back:'Back',today:'Today',hi:"Let's sing!",re:'Start over',ps:'Pause',quiz:'Quiz!',t:'What day is it today?',n:'What day is tomorrow?',y:'What day was yesterday?',end:'Great job!',tap:'Tap here',ng:'This song can not play now.',s:'Sing and find the day!'}},
+ ko:{yt:'_SorVHuxz2U',title:'요일송',ch:'로티프렌즈',dur:96,e:92,o:M,n:['일요일','월요일','화요일','수요일','목요일','금요일','토요일'],
+  t:[[7.4,8.7,1],[8.7,9.9,2],[9.9,10.35,3],[10.35,10.8,4],[10.8,11.3,5],[11.3,12.3,6],[12.3,13.3,0],...K1,...K1.map(([a,b,d])=>[a+34.3,b+34.3,d])],
+  x:{back:'뒤로',today:'오늘',hi:'같이 불러요!',re:'처음부터',ps:'잠깐 멈춤',quiz:'퀴즈!',t:'오늘은 무슨 요일일까요?',n:'내일은 무슨 요일일까요?',y:'어제는 무슨 요일이었을까요?',end:'정말 잘했어요!',tap:'여기를 눌러요',ng:'지금은 노래를 볼 수 없어요.',s:''}}};
+const KAN='日月火水木金土',COL=['#ff8f9c','#b9a4f5','#ff9f6b','#5cbdf0','#66c98a','#f2b632','#6f9bf0'];
+const TCH=/iPad|iPhone|iPod/.test(navigator.userAgent)||/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1;
+let L='en',D=DW.en,yp=null,iv=0,tk=0,st='',ready=0,on=0,isAd=0,cur=0,skT=0,lit=-1,VJ=null,q=null;
+const W=ms=>new Promise(r=>setTimeout(r,ms)),now=()=>new Date().getDay(),up='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 10h-5v8H8v-8H3z"/></svg>',play='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>';
+async function sy(k){const t='dw:'+L+':'+k;try{if(!VB[t]){VJ??=fetch('dw/voice.json?v='+APP_VER).then(r=>r.json()).catch(()=>{VJ=null;return{}});const b=(await VJ)[L+':'+k];if(!b)return 1;VB[t]=await A().decodeAudioData(Uint8Array.from(atob(b),c=>c.charCodeAt(0)).buffer);VOX[t]=1}return(await say(t))||1}catch(e){return 1}}
+const hush=()=>{vt++;vStop();try{vsrc.stop()}catch(e){}};
+const tab=(d,c='')=>`<button class="dwt${c}" data-d="${d}" style="--c:${COL[d]}">${c.includes(' today')?`<em>${D.x.today}</em>`:''}<b>${D.n[d]}</b>${L==='ko'?`<small>${D.n[d][0]}<i>${KAN[d]}</i></small>`:''}</button>`;
+const tabs=()=>{lit=-1;$('#dwTabs').innerHTML=D.o.map(d=>tab(d,d===now()?' today':'')).join('')};
+function glow(d){if(d===lit)return;lit=d;document.querySelectorAll('#dwTabs .dwt').forEach(e=>e.classList.toggle('on',+e.dataset.d===d))}
+function kill(){clearInterval(iv);try{yp&&yp.destroy()}catch(e){}yp=null;ready=on=isAd=0;$('#dwYT').className='';$('#dwYT').innerHTML='';glow(-1)}
+// st: load（よみこみ）／go（▶ まち）／tap（iPad: iframe の ▶ を じかに タップ）／play／rest（やすみ）／ng（みられない）
+function set(s){st=s;const p=s==='play',o=$('#dwOv');o.hidden=p||s==='tap';$('#dwYT').classList.toggle('tap',s==='tap');$('#dwTap').hidden=s!=='tap';$('#dwP').textContent=s==='ng'?D.x.ng:D.x.hi;
+ $('#dwGo').hidden=!(s==='go'||s==='rest');$('#dwPs').disabled=!p||!!isAd;$('#dwRe').disabled=!(p&&!isAd||s==='rest');if(!p)glow(-1)}
+function dwOpen(l){A();L=l;D=DW[l];const S=$('#dw');S.lang=l;S.dataset.l=l;view('dw');if($('#dw').hidden)return;
+ $('#dwBack').textContent=D.x.back;$('#dwT').textContent=D.title;$('#dwRe b').textContent=D.x.re;$('#dwPs b').textContent=D.x.ps;$('#dwQb b').textContent=D.x.quiz;$('#dwTap b').textContent=D.x.tap;song(0,1)}
+window.dwOpen=dwOpen;
+function song(at,hi){const my=++tk;q=null;hush();$('#dwQ').hidden=true;$('#dwS').hidden=false;pzB($('#dwMer'),'mermaid');tabs();load(my,at||0,hi?Promise.race([sy('hi').then(d=>W(d*1000+300)),W(5000)]):null)}
+const ad=()=>{try{const d=yp.getVideoData(),n=yp.getDuration();return!!(d&&d.video_id&&d.video_id!==D.yt)||!!(on&&n>1&&Math.abs(n-D.dur)>2)}catch(e){return false}};// W&L と おなじ 見分けかた
+function load(my,at,vo){kill();cur=at;set('load');$('#dwYT').innerHTML='<div id="dwYi"></div>';
+ const ng=()=>{if(my===tk){clearTimeout(to);kill();set('ng')}},to=setTimeout(()=>{if(!ready)ng()},12000);
+ ytApi().then(()=>{if(my!==tk)return;yp=new YT.Player('dwYi',{videoId:D.yt,playerVars:{playsinline:1,controls:0,fs:0,disablekb:1,iv_load_policy:3,rel:0,autoplay:0,hl:L,...(L==='en'?{cc_load_policy:1,cc_lang_pref:'en'}:{}),start:Math.floor(at)},events:{
+  onReady:async()=>{if(my!==tk)return;clearTimeout(to);ready=1;mon(my);if(vo)await vo;if(my===tk&&st==='load')set(TCH?'tap':'go')},
+  onError:ng,// 埋め込み できない・消えた: ほかの 動画には かえない
+  onStateChange:e=>{if(my!==tk)return;const s=e.data;
+   if(s===1){on=1;hush();if(st!=='play')set('play');try{L==='en'?yp.setOption('captions','track',{languageCode:'en'}):(yp.setOption('captions','track',{}),yp.unloadModule('captions'))}catch(x){}}/* 韓国語は 歌詞が 画面に ある。自動字幕は かさなるので けす */
+   else if(s===2&&on&&st==='play')setTimeout(()=>{if(my===tk&&st==='play'&&yp&&yp.getPlayerState()===2)set('rest')},isAd||Date.now()-skT<1500?500:0)// とまった がめんの「その他の動画」を みせない
+   else if(s===0&&!ad())quiz()}}})}).catch(ng)}
+// 0.1びょうごと: CM の あいだ だけ iframe を おせる（.ad）、いまの 時刻の 曜日を ひからせる、おわりの 1.5びょう前に とじて クイズへ
+function mon(my){clearInterval(iv);iv=setInterval(()=>{if(my!==tk||!yp||!yp.getCurrentTime)return;const a=ad()?1:0;
+ if(a!==isAd){isAd=a;$('#dwYT').classList.toggle('ad',!!a);set(a?'play':st)}
+ if(a||st!=='play')return glow(-1);const n=yp.getCurrentTime();cur=n;if(n>=D.e-1.5)return quiz();
+ const k=D.t.find(([x,y])=>n>=x&&n<y);glow(k&&yp.getPlayerState()===1?k[2]:-1)},100)}
+function pause(){if(st!=='play'||isAd)return;set('rest');try{yp.pauseVideo()}catch(e){}}
+function resume(){const my=tk;if(!yp)return load(++tk,cur);hush();try{yp.playVideo()}catch(e){}
+ setTimeout(()=>{if(my===tk&&(st==='go'||st==='rest'))load(++tk,cur)},4000)}
+$('#dwGo').addEventListener('click',()=>{A();resume()});
+$('#dwPs').addEventListener('click',pause);
+$('#dwFr').addEventListener('click',e=>{if(!e.target.closest('button'))pause()});
+$('#dwRe').addEventListener('click',()=>{if(!yp||isAd)return;skT=Date.now();cur=0;glow(-1);yp.seekTo(0,true);if(st==='rest')resume()});
+$('#dwQb').addEventListener('click',()=>quiz());
+addEventListener('blur',()=>setTimeout(()=>{if(st==='tap'&&yp&&$('#dwYT').contains(document.activeElement))try{yp.playVideo()}catch(e){}},500));// タップが とどいたのに はじまらない とき
+// タブ: 日本語の ようびと おなじく、おしたら うたを とめて 曜日を よむ
+$('#dwTabs').addEventListener('click',e=>{const b=e.target.closest('.dwt');if(!b)return;A();pause();b.classList.remove('tp');void b.offsetWidth;b.classList.add('tp');sy(b.dataset.d)});
+document.addEventListener('visibilitychange',()=>{if($('#dw').hidden)return;if(document.hidden)pause();else if(!q)tabs()});// 日づけが かわっても 今日の しるしを あわせる
+// ---- クイズ 3もん: きょう → あした → きのう。こよみ どおり（タブの じゅんばんは かんけい ない）
+const DAY=(o,d=new Date())=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+o).getDay();
+window.dwDay=DAY;
+function quiz(){if(tmGate()){tk++;kill();return}tk++;kill();st='';$('#dwS').hidden=true;$('#dwQ').hidden=false;pzB($('#dwQm'),'mermaid');q={i:0};ask()}
+function ask(){const my=++tk,k='tny'[q.i],a=DAY({t:0,n:1,y:-1}[k]),t=now();Object.assign(q,{k,a,miss:0,busy:0});
+ const o=mix7([0,1,2,3,4,5,6].filter(d=>d!==a&&(k==='t'||d!==t))).slice(0,2);
+ $('#dwN').textContent=`${q.i+1} / 3`;$('#dwQt').textContent=D.x[k];$('#dwNow').innerHTML=k==='t'?'':tab(t,' today').replace('<button','<div').replace('</button>','</div>');
+ $('#dwC').innerHTML=mix7([a,...o]).map(d=>tab(d)).join('');setTimeout(()=>{if(my===tk)sy(k)},400)}
+const mix7=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+$('#dwSp').addEventListener('click',()=>{if(q&&!q.busy)sy(q.k)});
+$('#dwC').addEventListener('click',async e=>{const b=e.target.closest('.dwt');if(!b||!q||q.busy||b.disabled)return;const my=tk;
+ if(+b.dataset.d!==q.a){b.classList.add('off');b.disabled=true;try{const t=A().currentTime;tone(587,t,.18,{vol:.18});tone(494,t+.14,.25,{vol:.18})}catch(x){}
+  if(++q.miss>=2)$(`#dwC .dwt[data-d="${q.a}"]`).classList.add('hint');return sy('re')}
+ q.busy=1;b.classList.remove('hint');b.classList.add('ok');ybFx(b);chime();await W(600);if(my!==tk)return;await W(await sy('a'+q.a)*1000+600);if(my!==tk)return;
+ if(++q.i<3)return ask();
+ // おわり: ようびの ゲームと おなじ（ybEnd）: 学習の しるし・コイン GCOIN・パズルの しんちょく
+ const end=++tk;fanfare();learned();const pg=gameClear(true);save();setTimeout(()=>{if(end===tk)sy('end')},1700);
+ $('#bigS').innerHTML='<use href="#crown" fill="#ffc23d" stroke="#ffc23d"/>';$('#yayT').textContent=D.x.end;$('#yay').hidden=false;
+ setTimeout(()=>{$('#yay').hidden=true;if(end===tk)home();if(pg)pop(showPiece)},4200)});
+function home(){tk++;kill();hush();q=null;st='';L==='en'?enIsl():koIsl()}
+$('#dwBack').addEventListener('click',()=>{if(q)song(0);else home()});
+// ---- いりぐち・おとな・タイマー
+var dwCal=(a,b)=>`<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="12" y="18" width="76" height="70" rx="14" fill="#fff" stroke="#8f7ae6" stroke-width="5"/><path d="M12 40V32a14 14 0 0 1 14-14h48a14 14 0 0 1 14 14v8z" fill="#ff8fb8"/><path d="M32 10v16M68 10v16" stroke="#6a55c4" stroke-width="7" stroke-linecap="round"/><text x="50" y="75" text-anchor="middle" font-size="${b}" font-weight="900" fill="#6a55c4" font-family="Zen Maru Gothic,sans-serif">${a}</text></svg>`;
+var dwCard=()=>`<button class="duIn dwIn" id="dwIn"><i>${dwCal('Sun',30)}</i><div><b>${DW.en.title}</b><span>${DW.en.x.s}</span></div></button>`;
+var DWV=Object.values(DW).map(d=>({yt:d.yt,title:d.title,ch:d.ch,dur:d.dur,dw:1}));// おとな用の「▶ みる」
+document.addEventListener('click',e=>{if(e.target.closest('#dwIn'))dwOpen('en')});
+const s0=window.tmSong;window.tmSong=()=>s0()||!$('#dw').hidden&&st==='play';// うたの あいだは むそうさでも 学習時間に かぞえる
 }
 //TOKEI なんじかな？（2026-12-18、指示書 ~/Downloads/時計ゲーム_なんじかな_Claude指示書.md）。ちょうど 〇じ だけ（ふん・はん・デジタル は ださない）
 // ステージ: TB=[ラベル,{p:だんかい 1〜5,h:[じこく],r:ランダム,nx:[[いま,つぎ]],sc:[ばめん]}]、1ステージ 4もん。18 ぜんぶ クリア で「チャレンジ N」が 1つずつ ふえる（p:6=だんかい2〜4 まぜ）
@@ -5228,8 +5352,8 @@ function trace(L,n,end,bk){if(S.adv)advAt({n});const t=++S.tok,x=L[n],R=tRef(x.c
  an={};auto(say)}
 const ST5=[0,2,4,7,9];
 function koHome(){S.tok++;S.wait=null;S.adv=0;kStop();goIsl('');islSave('ko');view('ko');back(()=>{renderGrid();view('home')});prog('');const A=KD().adv,dn=A.paid===today();
- V.innerHTML=isNav('ko')+`<h2 class="ptitle">한글로 놀자</h2><div class="hgtop">${card('adv',kIm('menu-adventure','오늘의 모험'),'오늘의 모험','#ffc9b8','#ff9f8a',dn?'<em class="hgok">⭐</em>':'')+card('free',kIm('menu-freeplay','자유놀이'),'자유놀이','#dccbf7','#b497ea')+card('lib',kIm('menu-library','도서관'),'도서관','#b5e8dc','#6cc9b8')}</div>`;
- V.querySelectorAll('.hggc').forEach(b=>b.onclick=()=>{const k=b.dataset.k;openSay(b.querySelector('b').textContent,{adv:koAdv,free:koFree,lib:koLib}[k])})}
+ V.innerHTML=isNav('ko')+`<h2 class="ptitle">한글로 놀자</h2><div class="hgtop n4">${card('adv',kIm('menu-adventure','오늘의 모험'),'오늘의 모험','#ffc9b8','#ff9f8a',dn?'<em class="hgok">⭐</em>':'')+card('free',kIm('menu-freeplay','자유놀이'),'자유놀이','#dccbf7','#b497ea')+card('lib',kIm('menu-library','도서관'),'도서관','#b5e8dc','#6cc9b8')+card('days',`<span class="dwp">${dwCal('월',38)}</span>`,'요일송','#cfe0ff','#8aabf0')}</div>`;
+ V.querySelectorAll('.hggc').forEach(b=>b.onclick=()=>{const k=b.dataset.k;openSay(b.querySelector('b').textContent,{adv:koAdv,free:koFree,lib:koLib,days:()=>{kStop();dwOpen('ko')}}[k])})}
 function koFree(){S.tok++;mj();back(koHome);prog('');
  V.innerHTML=`<h2 class="ptitle">자유놀이</h2><div class="games hgmenu hgfree hgic">${card('write',gIm('write','글자 따라 쓰기'),'글자 따라 쓰기','#ff7eb9','#d9549a')+FREE.map(g=>gOpen(g)?card(g,gIm(g,KG[g].n),KG[g].n,KG[g].c,KG[g].c2):lkCard(g)).join('')}</div>`;
  V.querySelectorAll('.hggc').forEach(b=>b.onclick=()=>b.dataset.k==='write'?openSay('글자 따라 쓰기',trHome):gOpen(b.dataset.k)?openSay(KG[b.dataset.k].n,()=>koMap(b.dataset.k)):lkTap(b))}
