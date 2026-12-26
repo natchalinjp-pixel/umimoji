@@ -387,7 +387,7 @@ box-shadow:0 6px 0 var(--line),0 10px 30px #6a4fb422}
 .cal .f{color:var(--guide)}.cal .n{color:var(--pink);opacity:.55;text-decoration:underline 4px}.cal .d{color:var(--ink)}
 .cal .s{font-size:.6em}
 .calh{display:flex;justify-content:center;margin:0 0 10px}.calh .cal{background:var(--tile);padding:8px 22px;border-radius:24px;box-shadow:0 4px 0 var(--line)}
-.cp .word{display:none}
+.cp .word{display:none}.cp #next{display:none}/* ひづけ: なぞらずに とばせない ように ボタンは なし。かけたら じどうで つぎへ */
 .wlt{position:fixed;top:10px;right:10px;z-index:8;display:flex;align-items:center;gap:6px;font-weight:900;font-size:24px;color:#c98a00;background:#fff;padding:2px 16px 2px 8px;box-shadow:0 3px 0 #d49a12}.wlt .ci{width:34px;height:34px}
 .wlt span{font-size:13px;color:var(--soft)}
 .bgb{position:fixed;top:60px;right:10px;z-index:8;width:44px;height:44px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;color:#c98a00;background:#fff;box-shadow:0 3px 0 #d49a12}.bgb svg{width:26px;height:26px}.bgb .x{display:none}.bgb.off{color:#aaa;box-shadow:0 3px 0 #ccc}.bgb.off .x{display:inline}
@@ -2888,8 +2888,8 @@ $('#pgQ').addEventListener('click',()=>say('p:q'));
 // カレンダー: まいにち さいしょに ひづけを なぞる（すうじ と ようびの かんじ）
 const WD='日月火水木金土',RD={"c:m1": "いちがつ", "c:m2": "にがつ", "c:m3": "さんがつ", "c:m4": "しがつ", "c:m5": "ごがつ", "c:m6": "ろくがつ", "c:m7": "しちがつ", "c:m8": "はちがつ", "c:m9": "くがつ", "c:m10": "じゅうがつ", "c:m11": "じゅういちがつ", "c:m12": "じゅうにがつ", "c:d1": "ついたち", "c:d2": "ふつか", "c:d3": "みっか", "c:d4": "よっか", "c:d5": "いつか", "c:d6": "むいか", "c:d7": "なのか", "c:d8": "ようか", "c:d9": "ここのか", "c:d10": "とおか", "c:d11": "じゅういちにち", "c:d12": "じゅうににち", "c:d13": "じゅうさんにち", "c:d14": "じゅうよっか", "c:d15": "じゅうごにち", "c:d16": "じゅうろくにち", "c:d17": "じゅうしちにち", "c:d18": "じゅうはちにち", "c:d19": "じゅうくにち", "c:d20": "はつか", "c:d21": "にじゅういちにち", "c:d22": "にじゅうににち", "c:d23": "にじゅうさんにち", "c:d24": "にじゅうよっか", "c:d25": "にじゅうごにち", "c:d26": "にじゅうろくにち", "c:d27": "にじゅうしちにち", "c:d28": "にじゅうはちにち", "c:d29": "にじゅうくにち", "c:d30": "さんじゅうにち", "c:d31": "さんじゅういちにち", "c:w0": "にちようび", "c:w1": "げつようび", "c:w2": "かようび", "c:w3": "すいようび", "c:w4": "もくようび", "c:w5": "きんようび", "c:w6": "どようび"};
 let cal=false,calRead='';
-function calD(){const t=MIR?miDate(MIR.k):new Date(),m=t.getMonth()+1,d=t.getDate(),w=t.getDay(),a=[...String(m)],b=[...String(d)];
- return{m,d,w,ch:[...a,...b,WD[w]],at:[...a.map(()=>'c:m'+m),...b.map(()=>'c:d'+d),'c:w'+w]}}// なぞる もじ: 月の すうじ・日の すうじ・ようび の かんじ だけ（「月」「日」は みせる だけ）
+function calD(){const t=MIR?miDate(MIR.k):new Date(),m=t.getMonth()+1,d=t.getDate(),w=t.getDay();
+ return{m,d,w,ch:[String(m),String(d),WD[w]],at:['c:m'+m,'c:d'+d,'c:w'+w]}}// もんだいは いつも 3つ（月・日・ようび）。★2けたの すうじは 1マスで なぞる（ユーザー指示。1けたずつに わけない）
 function calSay(){const{m,d,w}=calD(),pa=MIR&&MIR.k!==tmKey();if(!pa)calRead=today();return sayParts([...(pa?[]:['c:kyo','_']),'c:m'+m,'c:d'+d,'c:w'+w])}
 function calWin(){chime();$('#calh').innerHTML=miCalH(qi+1);$('#next').classList.add('ready');
  setTimeout(()=>{if(!cal||$('#practice').hidden)return;if(qi+1<queue.length){qi++;show()}else calDone()},1200)}
@@ -3396,7 +3396,7 @@ $('#pzBack')?.addEventListener('click',()=>{renderGrid();view('home')});
 {const hold=el=>{let t;el.classList.add('pzHold');const off=()=>{clearTimeout(t);el.classList.remove('hold')},on=e=>{e.preventDefault();off();el.classList.add('hold');t=setTimeout(()=>{off();otn(pzParent)},3000)};
  el.addEventListener('touchstart',on,{passive:false});el.addEventListener('touchend',off);el.addEventListener('touchcancel',off);el.onpointerdown=e=>{if(e.pointerType!=='touch')on(e)};el.onpointerup=e=>{if(e.pointerType!=='touch')off()}};
  const c=$('#pzCorner');if(c){hold(c);const h=c.parentNode.querySelector('.ptitle');if(h)hold(h)}}
-const APP_VER='2026.12.27-1';// こうしん する たび に かえる（おや よう せってい に でる）
+const APP_VER='2026.12.27-2';// こうしん する たび に かえる（おや よう せってい に でる）
 function pzParent(){const cats=Object.keys(PZ.price),st=(k,v)=>`<span class="pzSt"><button data-a="${k}" data-d="-1">−</button><b>${v}</b><button data-a="${k}" data-d="1">＋</button></span>`;
  pzModal(`<h3>おや よう せってい</h3><div class="pzPar">
  <p>プリンセス <button data-a="all">ぜんいん よぶ</button><button data-a="none">さいしょに もどす</button></p>
@@ -7101,8 +7101,8 @@ function miGo(v){if(MIR){if(v===MIR.v)return v;MIR=null;miStop();v='mi'}
  if(v==='mi')miDraw();else if(v==='home')miHome();return v}
 function miOpen(k){MID=k||tmKey();MIP=0;MIL='';view('mi')}
 const miWd=d=>`<span class="${d.getDay()===6?'sa':d.getDay()?'wk':'su'}">（${WD[d.getDay()]}）</span>`,miTx=k=>{const d=miDate(k);return`${d.getMonth()+1}月${d.getDate()}日${miWd(d)}`};
-function miCalH(cur){const{m,d,w,ch}=calD(),a=String(m).length,s=ch.map((x,i)=>`<span class="${i<cur?'d':i===cur?'n':'f'}">${x}</span>`);
- return`<div class="cal"><ruby>${s.slice(0,a).join('')}月<rt>${RD['c:m'+m]}</rt></ruby><ruby>${s.slice(a,-1).join('')}日<rt>${RD['c:d'+d]}</rt></ruby><ruby>（${s[s.length-1]}）<rt>${RD['c:w'+w]}</rt></ruby></div>`}
+function miCalH(cur){const{m,d,w,ch}=calD(),s=ch.map((x,i)=>`<span class="${i<cur?'d':i===cur?'n':'f'}">${x}</span>`);
+ return`<div class="cal"><ruby>${s[0]}月<rt>${RD['c:m'+m]}</rt></ruby><ruby>${s[1]}日<rt>${RD['c:d'+d]}</rt></ruby><ruby>（${s[2]}）<rt>${RD['c:w'+w]}</rt></ruby></div>`}
 // ちず
 function miDraw(){if(!MID)MID=tmKey();const e=miDay(MID),n=e.n,P=innerHeight>innerWidth,X=P?[[170,150],[500,110],[830,190],[760,480],[430,520],[160,740]]:[[90,320],[245,120],[405,310],[560,120],[715,310],[870,125]],pr=MIP;MIP=0;
  $('#miT').innerHTML=miTx(MID)+' の ミッション';const H=P?900:470,pt=X.map(p=>p.join(' '));
