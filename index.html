@@ -2478,7 +2478,9 @@ const cv=$('#cv'),ctx=cv.getContext('2d'),U=109;
 const mp=document.createElementNS('http://www.w3.org/2000/svg','path');document.querySelector('svg').appendChild(mp);
 let ref=[],k=0,anim=null,raf=0,W=0;
 // 拗音は 大きい字を左に縮小、小さい ゃゅょ を右下に置いて 1マスにする
-const parts=s=>enW&&s===cur?enW.filter(o=>KVG[o.c]).map(o=>[o.c,o.z,o.dx,o.dy]):SW.has(s)?[...s].flatMap((c,i)=>cellP(c,i*U)):/^\d\d$/.test(s)?[[s[0],.7,-9.5,16],[s[1],.7,41.5,16]]:s.length>1?[[s[0],.62,2,20],[s[1],.5,52,46]]:[[s,1,0,0]];// 2けたの すうじは 1マスに ならべる
+// すうじ: かたちの まんなか（x・y）を マス（2けたは はんぶんずつ）の まんなかに あわせる
+function numP(c,z,x){let a=1e9,b=-1e9,e=1e9,f=-1e9;for(const d of KVG[c]){mp.setAttribute('d',d);const L=mp.getTotalLength();for(let i=0;i<=48;i++){const p=mp.getPointAtLength(L*i/48);a=Math.min(a,p.x);b=Math.max(b,p.x);e=Math.min(e,p.y);f=Math.max(f,p.y)}}return[c,z,x-z*(a+b)/2,U/2-z*(e+f)/2]}
+const parts=s=>enW&&s===cur?enW.filter(o=>KVG[o.c]).map(o=>[o.c,o.z,o.dx,o.dy]):SW.has(s)?[...s].flatMap((c,i)=>cellP(c,i*U)):/^\d\d?$/.test(s)?[...s].map((c,i)=>numP(c,s[1]?.7:1,s[1]?U*(1+2*i)/4:U/2)):s.length>1?[[s[0],.62,2,20],[s[1],.5,52,46]]:[[s,1,0,0]];// 2けたの すうじは 1マスに ならべる
 function prep(){ref=[];for(const[c,z,dx,dy]of parts(disp(cur)))for(const d of KVG[c]||[]){
  mp.setAttribute('d',d);const L=mp.getTotalLength(),s=[];
  for(let i=0;i<=24;i++){const p=mp.getPointAtLength(L*i/24);s.push([p.x*z+dx,p.y*z+dy])}
@@ -3396,7 +3398,7 @@ $('#pzBack')?.addEventListener('click',()=>{renderGrid();view('home')});
 {const hold=el=>{let t;el.classList.add('pzHold');const off=()=>{clearTimeout(t);el.classList.remove('hold')},on=e=>{e.preventDefault();off();el.classList.add('hold');t=setTimeout(()=>{off();otn(pzParent)},3000)};
  el.addEventListener('touchstart',on,{passive:false});el.addEventListener('touchend',off);el.addEventListener('touchcancel',off);el.onpointerdown=e=>{if(e.pointerType!=='touch')on(e)};el.onpointerup=e=>{if(e.pointerType!=='touch')off()}};
  const c=$('#pzCorner');if(c){hold(c);const h=c.parentNode.querySelector('.ptitle');if(h)hold(h)}}
-const APP_VER='2026.12.27-2';// こうしん する たび に かえる（おや よう せってい に でる）
+const APP_VER='2026.12.27-3';// こうしん する たび に かえる（おや よう せってい に でる）
 function pzParent(){const cats=Object.keys(PZ.price),st=(k,v)=>`<span class="pzSt"><button data-a="${k}" data-d="-1">−</button><b>${v}</b><button data-a="${k}" data-d="1">＋</button></span>`;
  pzModal(`<h3>おや よう せってい</h3><div class="pzPar">
  <p>プリンセス <button data-a="all">ぜんいん よぶ</button><button data-a="none">さいしょに もどす</button></p>
