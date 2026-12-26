@@ -1067,7 +1067,7 @@ body:has(#hs:not([hidden])) #wlt span{display:none}
 .hgsh button{display:grid;align-content:start;padding:0;background:none;box-shadow:none;border:0;border-radius:0;min-height:0;color:var(--ink);cursor:pointer}.hgsh .cv{display:grid;place-items:end center;box-sizing:content-box;height:clamp(125px,22dvh,230px);padding:0 9px;border-bottom:16px solid #d9a066;box-shadow:0 5px 0 #b57f49}
 .hgsh .cv>span{position:relative;display:block;line-height:0}.hgsh .hgbi{height:auto;width:auto;max-width:100%;max-height:clamp(120px,21dvh,225px);border-radius:10px 10px 3px 3px;filter:drop-shadow(0 2px 3px #0004)}.hgsh .hgok,.hgsh .hgbm{line-height:1}.hgsh .hgok{right:-6px;top:-10px;filter:drop-shadow(0 2px 3px #0003)}
 .hgsh .hgbm{position:absolute;left:4px;bottom:6px;font-style:normal;font-size:18px;background:#fffffff0;border-radius:999px;padding:4px 10px}.hgsh b{display:block;margin:12px 6px 0;font-weight:400;font-size:clamp(20px,2.3vw,28px);line-height:1.2;word-break:keep-all;text-wrap:balance}
-.hgbk2>div{display:grid;gap:12px}#ko .hgbk2 .hgbs{font-size:clamp(28px,3.7vw,44px);line-height:1.3}
+.hgbk2>div{display:grid;gap:12px}.hgln{justify-self:start;border-radius:24px;padding:10px 24px 14px;background:#fff6c9;color:#5a3a00;box-shadow:0 5px 0 #f0cf6a;font-size:clamp(32px,4.2vw,50px);font-weight:900;line-height:1.3;text-align:left;word-break:keep-all}.hgln small{display:block;font-size:20px;opacity:.75}#ko .hgbk2 .hgbs{font-size:clamp(28px,3.7vw,44px);line-height:1.3}
 @media(orientation:landscape){.hgbk2{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:28px}.hgbk2 .hgbs{justify-content:flex-start;text-align:left}}
 .hgdr>div{min-width:0}.hgrqA+.hgre{flex:none}.hgreq.hgrqA{white-space:normal;word-break:keep-all;text-wrap:balance;font-size:clamp(24px,3vw,34px);line-height:1.3}
 /* ぼうけん の ちず: 2288×1088 を そのまま（きらない・のばさない）。いち は ちず の % */
@@ -2013,7 +2013,7 @@ body:has(#mi:not([hidden])){color-scheme:light;color:var(--ink)}main:has(>#mi:no
  </div>
  <div class="grid" id="grid" data-in="jh jk en"></div>
  <div class="ilp" data-in="jk"><h2 class="gh">カタカナの ゲーム</h2><div class="games" id="jkG"></div></div>
- <div class="reset" data-in="jh jk en"><button id="rst">シールを ぜんぶ けす（おとなよう）</button>
+ <div class="reset" data-in="jh jk en"><button id="rst">きろくを ぜんぶ けす（おとなよう）</button>
   <p class="credit">書き順データ：<a href="https://kanjivg.tagaini.net">KanjiVG</a>（Ulrich Apel、CC BY-SA 3.0）</p></div>
 </section>
 
@@ -2613,8 +2613,8 @@ $('#erase').addEventListener('click',()=>{if(done)return;stopDemo();strokes=[];k
 $('#demo').addEventListener('click',()=>{if(KM){kmHint=true;demo(k,k+1)}else demo(0,ref.length)});
 $('#next').addEventListener('click',()=>{if(qi+1<queue.length){qi++;show()}else if(cal)calDone();else if(stgI>=0)stgEnd();else if($('#prog').dataset.l)gameEnd(()=>{renderGrid();view('home')});else{say('おしまい。よく がんばったね');learned();renderGrid();view('home')}});
 $('#back').addEventListener('click',()=>{cal=false;try{speechSynthesis.cancel()}catch(e){}renderGrid();if(stgI>=0){stgI=-1;renderStg();view('stg')}else view('home')});
-let armed=false;$('#rst').addEventListener('click',e=>{if(!armed){armed=true;e.target.textContent='ほんとうに けす？（もういちど おす）';return}
- armed=false;e.target.textContent='シールを ぜんぶ けす（おとなよう）';otn(()=>{got={h:[],k:[],a:[],n:0,coin:3,pc:0,pd:0,gc:0};save();renderGrid()})});
+let armed=false;$('#rst').addEventListener('click',e=>{if(!armed){armed=true;e.target.textContent='シールも コインも ぜんぶ きえます。けす？（もういちど おす）';return}
+ armed=false;e.target.textContent='きろくを ぜんぶ けす（おとなよう）';otn(()=>{try{localStorage.setItem(MV_BK,mvTxt())}catch(x){alert('ひかえを つくれなかったので、けしませんでした');return}got={h:[],k:[],a:[],n:0,coin:3,pc:0,pd:0,gc:0};save();location.reload()})});
 // もじパズル: もじの 1かしょを「？」で かくし、ピース2まい（せいかい／べつの もじの おなじ ばしょ）から えらぶ
 const GN=5,GB=40,GCOL=['#e8323c','#10a84a','#2f7be0','#ff8a1f'];let gq=[],gi=0,gAns=null,gd=null,gBusy=false;
 const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -3396,7 +3396,7 @@ $('#pzBack')?.addEventListener('click',()=>{renderGrid();view('home')});
 {const hold=el=>{let t;el.classList.add('pzHold');const off=()=>{clearTimeout(t);el.classList.remove('hold')},on=e=>{e.preventDefault();off();el.classList.add('hold');t=setTimeout(()=>{off();otn(pzParent)},3000)};
  el.addEventListener('touchstart',on,{passive:false});el.addEventListener('touchend',off);el.addEventListener('touchcancel',off);el.onpointerdown=e=>{if(e.pointerType!=='touch')on(e)};el.onpointerup=e=>{if(e.pointerType!=='touch')off()}};
  const c=$('#pzCorner');if(c){hold(c);const h=c.parentNode.querySelector('.ptitle');if(h)hold(h)}}
-const APP_VER='2026.12.26-2';// こうしん する たび に かえる（おや よう せってい に でる）
+const APP_VER='2026.12.26-3';// こうしん する たび に かえる（おや よう せってい に でる）
 function pzParent(){const cats=Object.keys(PZ.price),st=(k,v)=>`<span class="pzSt"><button data-a="${k}" data-d="-1">−</button><b>${v}</b><button data-a="${k}" data-d="1">＋</button></span>`;
  pzModal(`<h3>おや よう せってい</h3><div class="pzPar">
  <p>プリンセス <button data-a="all">ぜんいん よぶ</button><button data-a="none">さいしょに もどす</button></p>
@@ -3412,7 +3412,7 @@ function pzParent(){const cats=Object.keys(PZ.price),st=(k,v)=>`<span class="pzS
  <p>動画絵本 <button data-a="eh">📚 動画絵本の追加</button><small>登録した本は この iPad の中だけ。Safariの データを 消すと 登録した本も 消えます</small></p>
  <p>しんちょく <button data-a="mv">📦 しんちょくを うつす</button></p>
  <p>バージョン ${APP_VER} <span id="swU"></span></p></div><div class="row"><button class="go pzX">とじる</button></div>`);
- swDraw();window.swChk?.();$('#pzOV .pzPar').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,d=+b.dataset.d||0;if(a==='mv')return mvOpen();if(a==='eh')return ehParent();if(a==='upd'){b.textContent='こうしん しています…';return swGo()}if(a==='wl')return wlParent();if(a==='tm')return tmParent();if(a==='miK')return miAdult();if(a==='miL'||a==='miR')miSet(a);
+ swDraw();window.swChk?.();$('#pzOV .pzPar').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,d=+b.dataset.d||0;if(['none','nreset','inone'].includes(a)&&!b.dataset.ok){const o=b.textContent;b.dataset.ok=1;b.textContent='ほんとうに もどす？（もういちど おす）';setTimeout(()=>{delete b.dataset.ok;b.textContent=o},4000);return}if(a==='mv')return mvOpen();if(a==='eh')return ehParent();if(a==='upd'){b.textContent='こうしん しています…';return swGo()}if(a==='wl')return wlParent();if(a==='tm')return tmParent();if(a==='miK')return miAdult();if(a==='miL'||a==='miR')miSet(a);
   if(a==='all')got.pz=PZ.p.map(p=>p.id);if(a==='none'){got.pz=PZ.p.filter(p=>p.start).map(p=>p.id);got.pzSeen=[...got.pz];got.pzNt=null;delete got.pzNew}
   if(a==='c50'||a==='c100'){got.coin+=a==='c50'?50:100;$('#wltN').textContent=got.coin}
   if(a==='b')got.pzB=Math.max(0,(got.pzB??PZ.base)+d*10);
@@ -3454,7 +3454,7 @@ function mvOpen(msg){const t=mvTxt(),bk=localStorage.getItem(MV_BK);let bat=null
   if(m==='dl'){const fn=`umimoji-shinchoku-${new Date().toISOString().slice(0,10)}.json`;let dl=null;try{dl=window.claude&&await claude.use('downloads')}catch(x){}
    if(dl){try{await dl.save({filename:fn,data:t});chime()}catch(x){b.textContent='💾 ほぞん できなかった → コピーを つかってね'}}
    else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'application/json'}));a.download=fn;document.body.append(a);a.click();a.remove();chime()}}
-  if(m==='cp'){const o=$('#mvOut');try{await navigator.clipboard.writeText(t)}catch(x){o.focus();o.select();document.execCommand('copy')}b.textContent='📋 コピー しました';chime()}
+  if(m==='cp'){const o=$('#mvOut');let k=1;try{await navigator.clipboard.writeText(t)}catch(x){o.focus();o.select();k=document.execCommand('copy')}b.textContent=k?'📋 コピー しました':'📋 コピー できませんでした → ファイルに ほぞん してね';if(k)chime()}
   if(m==='chk')chk();
   if(m==='no'){mvPend=null;R.innerHTML=''}
   if(m==='ok'&&mvPend){const j=mvPend;mvPend=null;b.disabled=true;mvApply(j.data.umimoji,j.data.umimoji_me,R)}
@@ -5347,9 +5347,9 @@ function trace(L,n,end,bk){if(S.adv)advAt({n});const t=++S.tok,x=L[n],R=tRef(x.c
   if(p>=8&&dist(q,s[p])<TOL+6)return;// とちゅう で ゆび が はなれた: つづき から かける
   ghost={a:ink};ink=[];p=0;gl=performance.now()+2200};
  const say=()=>kSay(x.say);
- function win(){if(done)return;done=1;an=live=ghost=null;const K=KD();K.tr.d[x.id]=1;save();chime();koFx(cv.parentNode,20);N.textContent='다음';N.classList.add('ready');cv.parentNode.insertAdjacentHTML('beforeend','<em class="hgok pop">⭐</em>');S.wait=null;setTimeout(()=>t===S.tok&&done&&say(),450)}
+ function win(){if(done)return;done=1;an=live=ghost=null;const K=KD();K.tr.d[x.id]=1;(K.tr.ok??={})[x.id]=1;save();chime();koFx(cv.parentNode,20);N.textContent='다음';N.classList.add('ready');cv.parentNode.insertAdjacentHTML('beforeend','<em class="hgok pop">⭐</em>');S.wait=null;setTimeout(()=>t===S.tok&&done&&say(),450)}
  const nx=()=>{if(gone)return;gone=1;tPay(x.id.split(':')[0],()=>n+1<L.length?trace(L,n+1,end,bk):end())};
- N.onclick=()=>done?nx():win();$('#kRe').onclick=()=>{S.wait=null;say()};$('#trD').onclick=()=>{if(live)return;an={}};
+ N.onclick=()=>{if(done)return nx();if(!live)an={}};$('#kRe').onclick=()=>{S.wait=null;say()};$('#trD').onclick=()=>{if(live)return;an={}};
  $('#trE').onclick=()=>{if(gone)return;k=p=done=0;ink=[];live=an=ghost=null;N.textContent='다 했어요';N.classList.remove('ready');cv.parentNode.querySelector('.hgok')?.remove()};
  an={};auto(say)}
 const ST5=[0,2,4,7,9];
@@ -5542,6 +5542,8 @@ const BQ=[['토끼가 무엇을 먹었어요?','사과','토끼가 사과를 먹
 const bqV=x=>{const[p,n]=String(x).split('|');return`<image href="${n?p:'ko/kr-'+(+p?'book-ria-bunny-':/^book/.test(p)?'':'word-')+p}.webp" x="8" y="8" width="184" height="184"/>`};
 const bqN=x=>{const[p,n]=String(x).split('|');if(n)return n;const m=/^(book.+)-(\d)$/.exec(p);return m?BKS.find(b=>b.f===m[1]).p[m[2]-1][0]:+p?BK[p-1][0]:KX[p].w};
 BQ.forEach((b,i)=>MB['b:'+i]=['b'+i,b[0],b[1],b[2],b[3].map(bqV)]);
+// 自分で読む一行（設計書 P2 4-3）。この ページは よみおわっても ▶ を おすまで まつ
+const BKL=['분홍 토끼야, 안녕!', '비가 와요!', '버스다! 어서 가자!', '우유 마시고 코 자자!', '케이크 위에 사과!', '아빠, 기차 타자!', '토마토 따자!', '별아, 안녕? 잘 자!', '손 씻고 밥 먹자!', '눈사람 만들자!'];
 const bkIm=(b,j)=>`<img class="hgbi" src="ko/kr-${BKS[b].f}-${j+1}.webp" alt="${BKS[b].p[j][0]}">`;
 // よんだ きろく {n:よんだ かず, last, at:とちゅう の ページ}。1さつめ は まえ から の K.book、ほか は K.book.b[f]
 const bkR=b=>{const B=KD().book;return b?(B.b??={})[BKS[b].f]??={n:0}:B};
@@ -5551,13 +5553,13 @@ async function readPage(s,t){const sp=[...V.querySelectorAll('.hgbs span')],ws=s
  const p=kSay(s,ci=>{bd=1;let m=0;st.forEach((v,i)=>{if(ci>=v)m=i});on(m)}),est=s.replace(/[ .]/g,'').length*.26,t0=Date.now();
  let fin=0;(async()=>{for(let m=0;m<ws.length;m++){await W(Math.max(0,(.15+est*st[m]/a)*1000-(Date.now()-t0)));if(bd||fin||t!==S.tok)return;on(m)}})();
  await Promise.all([p,W(est*1000+500)]);fin=1;on(-1)}
-function koBook(B,a,b,end,adv,j=a){const P=BKS[B].p,tx=()=>P[j].join(' '),page=async()=>{if(adv)advAt({pg:j});const t=++S.tok;S.wait=null;const last=j===b-1;
+function koBook(B,a,b,end,adv,j=a){const P=BKS[B].p,tx=()=>P[j].join(' '),page=async()=>{if(adv)advAt({pg:j});const t=++S.tok;S.wait=null;const last=j===b-1,ln=j===P.length-1&&(B||!adv)?BKL[B]:'';
   prog((adv?advBar():'')+`<span class="hgpg">${j-a+1} / ${b-a}</span>`);
-  V.innerHTML=`<div class="hgbook pop hgbk2">${bkIm(B,j)}<div>${P[j].map(s=>`<p class="hgbs">${s.split(' ').map(w=>`<span>${w}</span>`).join('')}</p>`).join('')}</div></div><div class="ectl hgctl"><button id="kPv" ${j===a?'style="visibility:hidden"':''} aria-label="◀">◀</button><button id="kRp" aria-label="다시">🔊</button><button class="hot" id="kNx" aria-label="▶">▶</button></div>`;
+  V.innerHTML=`<div class="hgbook pop hgbk2">${bkIm(B,j)}<div>${P[j].map(s=>`<p class="hgbs">${s.split(' ').map(w=>`<span>${w}</span>`).join('')}</p>`).join('')}${ln?`<button class="hgln" id="kLn"><small>같이 읽어 봐요!</small>${ln}</button>`:''}</div></div><div class="ectl hgctl"><button id="kPv" ${j===a?'style="visibility:hidden"':''} aria-label="◀">◀</button><button id="kRp" aria-label="다시">🔊</button><button class="hot" id="kNx" aria-label="▶">▶</button></div>`;
   V.querySelectorAll('.hgbs span').forEach(e=>e.onclick=()=>{S.wait=null;kSay(e.textContent.replace(/[.,!?~]/g,''))});
-  $('#kRp').onclick=()=>{S.wait=null;readPage(tx(),++S.tok)};$('#kPv').onclick=()=>{j--;page()};$('#kNx').onclick=()=>{if(last)return fin();j++;page()};
+  if(ln)$('#kLn').onclick=()=>{S.wait=null;kSay(ln)};$('#kRp').onclick=()=>{S.wait=null;readPage(tx(),++S.tok)};$('#kPv').onclick=()=>{j--;page()};$('#kNx').onclick=()=>{if(last)return fin();j++;page()};
   const K=KD();if(!B)K.book.pg[j]=(K.book.pg[j]||0)+1;if(!adv)bkR(B).at=j;save();
-  auto(async()=>{await readPage(tx(),t);if(t===S.tok&&last)fin()})};
+  auto(async()=>{await readPage(tx(),t);if(t===S.tok&&last&&!ln)fin()})};
  let fd=0;const fin=async()=>{if(fd)return;fd=1;const t=++S.tok;if(!adv){const R=bkR(B);R.n=(R.n||0)+1;R.last=today();delete R.at;save()}
   koFx(V.querySelector('.hgbook')||V,18);chime();const p=PR[kPr++%PR.length];await Promise.all([kSay(p),W(700)]);await W(900);if(t===S.tok)end()};
  page()}
@@ -7232,11 +7234,14 @@ async function shrink(f){const u=URL.createObjectURL(f),im=new Image();try{im.sr
   const o={data:await b.arrayBuffer(),w:c.width,h:c.height};c.width=c.height=0;return o}finally{URL.revokeObjectURL(u)}}
 
 // ---- 単語絵: キー＝ファイル名（.webp なし）。絵文字の ものは 使わない
+// お話の 台本に でる ことばで、うえの 2つの 一覧に ない もの（눈 は 雪。目の 絵は ko/kr-word-nun）
+const PX={'우유':'ko/kr-word-uyu','토끼':'ko/kr-word-tokki','바나나':'ko/kr-word-banana','오이':'ja/jp-kyuuri','여우':'ja/jp-kitsune','오리':'ja/jp-ahiru','나비':'ja/jp-choucho','사자':'ja/jp-raion','우산':'ja/jp-kasa','케이크':'ja/jp-keeki','나뭇잎':'ja/jp-happa','눈':'ja/jp-yuki','모자':'wd/word-hat',hat:'wd/word-hat',cup:'wd/word-cup',ant:'ja/jp-ari',milk:'ko/kr-word-uyu',
+ '아야':'oh/oh-aya','장갑':'oh/oh-tebukuro','そり':'oh/oh-sori','いし':'oh/oh-ishi','どんぐり':'oh/oh-donguri','しっぽ':'oh/oh-shippo','いしの うえ':'oh/oh-ishinoue','きの うえ':'oh/oh-kinoue','いえの なか':'oh/oh-ienonaka','pan':'oh/oh-pan','pin':'oh/oh-pin','mat':'oh/oh-mat','big':'oh/oh-big','small':'oh/oh-small','hot':'oh/oh-hot','Good morning':'oh/oh-morning','Good night':'oh/oh-night','Hello':'oh/oh-hello','눈사람':'wl/img/wl-book09-snowman','비':'wl/img/wl-book07-rain','nose':'wd/word-nose'};
 let CAT=null;
 const cat=()=>{if(CAT)return CAT;const m=new Map(),add=(n,s)=>{if(!s||!s.endsWith('.webp'))return;const k=s.slice(0,-5);m.has(k)?m.get(k).n.push(n):m.set(k,{k,s,n:[n]})};
- Object.entries(J5P).forEach(([n,s])=>add(n,s));Object.values(window.hsEW||{}).forEach(e=>add(e.w,e.src));return CAT=[...m.values()]};
+ Object.entries(J5P).forEach(([n,s])=>add(n,s));Object.values(window.hsEW||{}).forEach(e=>add(e.w,e.src));Object.entries(PX).forEach(([n,s])=>add(n,s+'.webp'));return CAT=[...m.values()]};
 const pic=k=>cat().find(c=>c.k===k),picFind=v=>pic(v)||cat().find(c=>c.n.some(n=>n.toLowerCase()===v.toLowerCase()));
-const picLab=(c,l)=>l==='ko'?'':c.n.find(n=>/^[\x20-\x7e]+$/.test(n)===(l==='en'))||'';
+const picLab=(c,l)=>c.n.find(n=>vLang(n)===l)||'';
 
 // ---- 本
 const spread=()=>({closed:null,open:null,readClosed:'',readOpen:'',quiz:{choices:[0,1,2].map(()=>({pic:'',label:''})),answer:0},mimic:''});
@@ -7271,8 +7276,8 @@ const arm=(b,t)=>{if(b.dataset.ok)return true;const o=b.textContent;b.dataset.ok
 async function list(){B=null;P.clear();TH.clear();const L=await tx('readonly',t=>t.objectStore('books').getAll()),q=await navigator.storage?.estimate?.().catch(()=>0);L.sort((a,b)=>b.at-a.at);
  html(`<div class="ehT"><button data-a="close">閉じる</button><h2>動画絵本の追加</h2></div>${MS}
  <p class="ehN"><b>登録した本と表紙の写真は、このiPadの中だけに保存されます。</b>Safariの「履歴とWebサイトデータを消去」やアプリのアイコンの削除で、登録した本は消えます。進捗の書き出しにも入りません。<br>Safariとホーム画面のアプリは保存場所が別です。いつも使うほうで登録してください。</p>
- <button class="ehG" data-y="new">動画絵本を追加する</button>
- ${L.map(b=>b.kind==='video'?`<div class="ehB"><div><b>${esc(b.title)}</b><span>${LN[b.lang]}・${b.off?'公式':'非公式'}${b.ch?'・'+esc(b.ch):''}${b.dur?'・'+mmss(b.dur):''}</span>${b.ng?'<span class="ehZ">再生できません。URLを差し替えてください</span>':''}</div><button data-y="edit" data-id="${b.id}">${b.ng?'差し替え':'編集'}</button><button data-a="del" data-id="${b.id}">削除</button></div>`:b=>`<div class="ehB"><div><b>${esc(b.title)||'（題名なし）'}</b><span>${LN[b.lang]}・写真絵本・写真${b.photos.length}枚・見開き${b.spreads.length}</span></div><button data-a="edit" data-id="${b.id}">編集</button><button data-a="del" data-id="${b.id}">削除</button></div>`).join('')||'<p>まだ本がありません。</p>'}
+ <div class="ehR"><button class="ehG" data-y="new">動画絵本を追加する</button><button class="ehG" data-a="new">写真絵本を作る</button></div>
+ ${L.map(b=>b.kind==='video'?`<div class="ehB"><div><b>${esc(b.title)}</b><span>${LN[b.lang]}・${b.off?'公式':'非公式'}${b.ch?'・'+esc(b.ch):''}${b.dur?'・'+mmss(b.dur):''}</span>${b.ng?'<span class="ehZ">再生できません。URLを差し替えてください</span>':''}</div><button data-y="edit" data-id="${b.id}">${b.ng?'差し替え':'編集'}</button><button data-a="del" data-id="${b.id}">削除</button></div>`:`<div class="ehB"><div><b>${esc(b.title)||'（題名なし）'}</b><span>${LN[b.lang]}・写真絵本・写真${b.photos.length}枚・見開き${b.spreads.length}</span></div><button data-a="edit" data-id="${b.id}">編集</button><button data-a="del" data-id="${b.id}">削除</button></div>`).join('')||'<p>まだ本がありません。</p>'}
  ${q?.usage?`<p class="ehS">アプリ全体で使っている容量：約${Math.round(q.usage/1048576)}MB</p>`:''}`)}
 async function load(id){B=await tx('readonly',t=>t.objectStore('books').get(id));if(!B)throw '本が見つかりません';P=new Map((await tx('readonly',t=>t.objectStore('photos').index('bookId').getAll(id))).map(p=>[p.id,p]));B.photos=B.photos.filter(i=>P.has(i));TH.clear();for(const p of P.values())await thumb(p);E.scrollTop=0;edit()}
 const thumb=async p=>{const c=await draw(p,320);TH.set(p.id,c.toDataURL('image/jpeg',.8));c.width=c.height=0};
@@ -7374,7 +7379,7 @@ function step(st){const r=R,b=r.b,s=r.s,T=UI[b.lang],n=b.spreads.length;r.k++;re
  if(st==='cover'){say=b.cover.read||b.title;tx=say;bt=ag+B1('turn','next',n?T.start:T.fin,1)}
  if(st==='read'){say=tx=s.readClosed;bt=(say?ag:'')+(L?B1('quiz','next',T.guess,1):B1('tap','next',T.next,1))}
  if(st==='quiz'){say=T.guess;tx=s.readClosed;mid=`<div class="evQ">${mix(L).map(c=>`<button data-v="ch" data-i="${c.i}" aria-label="${esc(c.label||pic(c.pic)?.n[0])}">${c.s?`<img src="${c.s}" alt="">`:`<b>${esc(c.label)}</b>`}</button>`).join('')}</div>`}
- if(st==='tap'){if(!r.o)return step('open');say=tx=T.tap}
+ if(st==='tap'){if(!r.o||!r.c)return step('open');say=tx=T.tap}
  if(st==='open'){say=tx=s.readOpen;if(!r.o&&!say)return step('mimic');bt=(say?ag:'')+B1('mimic','next',T.next,1)}
  if(st==='mimic'){if(!s.mimic)return adv();say=s.mimic;tx=s.mimic;const ok=window.MediaRecorder&&navigator.mediaDevices?.getUserMedia;mid='';bt=ag+(ok?B1('rec','mic',T.rec)+`<button data-v="mine" hidden>${IC.spk}${T.mine}</button>`:'')+B1('turn','next',T.next,1)}
  if(st==='end'){say=tx=T.end;if(!r.exit){say+=' '+T.stamp;mid=`<div class="evS">${STAR}<b>${T.stamp}</b></div>`}bt=(items(b).length>1?B1('qz','',T.play):'')+B1('re','',T.re)+B1('stop','next',T.fin,1)}
