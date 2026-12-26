@@ -3398,7 +3398,7 @@ $('#pzBack')?.addEventListener('click',()=>{renderGrid();view('home')});
 {const hold=el=>{let t;el.classList.add('pzHold');const off=()=>{clearTimeout(t);el.classList.remove('hold')},on=e=>{e.preventDefault();off();el.classList.add('hold');t=setTimeout(()=>{off();otn(pzParent)},3000)};
  el.addEventListener('touchstart',on,{passive:false});el.addEventListener('touchend',off);el.addEventListener('touchcancel',off);el.onpointerdown=e=>{if(e.pointerType!=='touch')on(e)};el.onpointerup=e=>{if(e.pointerType!=='touch')off()}};
  const c=$('#pzCorner');if(c){hold(c);const h=c.parentNode.querySelector('.ptitle');if(h)hold(h)}}
-const APP_VER='2026.12.27-3';// こうしん する たび に かえる（おや よう せってい に でる）
+const APP_VER='2026.12.27-4';// こうしん する たび に かえる（おや よう せってい に でる）
 function pzParent(){const cats=Object.keys(PZ.price),st=(k,v)=>`<span class="pzSt"><button data-a="${k}" data-d="-1">−</button><b>${v}</b><button data-a="${k}" data-d="1">＋</button></span>`;
  pzModal(`<h3>おや よう せってい</h3><div class="pzPar">
  <p>プリンセス <button data-a="all">ぜんいん よぶ</button><button data-a="none">さいしょに もどす</button></p>
@@ -7372,9 +7372,11 @@ function note(r,ch){if(r.exit||PV)return;const id=r.b.id;tx('readwrite',t=>{cons
 // じかんぎれ の ときは いまの 見開きを おえてから しずかに とじる（done の tmGate が おしまい画面を だす）
 function adv(){const r=R;r.i++;if(r.i>=r.to){if(!r.end)return stop();note(r,p=>({at:0,stamps:p.stamps+1,lastRead:tmKey()}))}else{if(r.i)note(r,()=>({at:r.i}));if(!r.exit&&tmDue())return stop()}return turn()}
 // つぎの 見開き。写真は その 見開きの 2まい だけ ひらく
+// 「閉」の 写真が ない 見開きは「開」の 絵を ぼかして だす（こたえは まだ みせない）。表紙が なければ はじめの 絵を ぼかして、おしまいは さいごの 絵
+const veil=o=>{let c=o;for(const w of[400,100,25,12,24,48,96,192,384,o.width]){const n=document.createElement('canvas');n.width=w;n.height=Math.ceil(w*o.height/o.width);n.getContext('2d').drawImage(c,0,0,n.width,n.height);c=n}return c};
 async function turn(){const r=R,k=++r.k;hush();recOff();r.ask=0;r.c=r.o=null;const s=r.s=r.b.spreads[r.i];if(r.i>=r.to&&!r.end)return stop();
- const g=async id=>{const p=r.P.get(id);try{return p?await draw(p,1600):null}catch(e){console.error(e);return null}},cover=r.i<0||r.i>=r.to,[c,o]=await Promise.all(cover?[g(r.b.cover.photo)]:[g(s.closed),g(s.open)]);
- if(R!==r||r.k!==k)return;r.c=c;r.o=o||null;step(r.i<0?'cover':cover?'end':'read')}
+ const g=async id=>{const p=r.P.get(id);try{return p?await draw(p,1600):null}catch(e){console.error(e);return null}},cover=r.i<0||r.i>=r.to,cp=r.b.cover.photo,[c,o]=await Promise.all(cover?[g(cp),cp?null:g(r.b.spreads.at(r.i<0?0:-1)?.open)]:[g(s.closed),g(s.open)]);
+ if(R!==r||r.k!==k)return;r.c=c||(o&&(cover&&r.i>=0?o:veil(o)));r.o=o||null;step(r.i<0?'cover':cover?'end':'read')}
 function step(st){const r=R,b=r.b,s=r.s,T=UI[b.lang],n=b.spreads.length;r.k++;recOff();r.st=st;
  const B1=(v,i,t,m)=>`<button data-v="${v}"${m?' class="m"':''}>${i?IC[i]:''}${t}</button>`,ag=B1('again','spk',T.again);
  let say='',tx='',mid='',bt='';const L=st==='read'||st==='quiz'?chs(s):null;
