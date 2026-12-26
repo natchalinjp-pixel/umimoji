@@ -3427,7 +3427,7 @@ $('#pzBack')?.addEventListener('click',()=>{renderGrid();view('home')});
 {const hold=el=>{let t;el.classList.add('pzHold');const off=()=>{clearTimeout(t);el.classList.remove('hold')},on=e=>{e.preventDefault();off();el.classList.add('hold');t=setTimeout(()=>{off();otn(pzParent)},3000)};
  el.addEventListener('touchstart',on,{passive:false});el.addEventListener('touchend',off);el.addEventListener('touchcancel',off);el.onpointerdown=e=>{if(e.pointerType!=='touch')on(e)};el.onpointerup=e=>{if(e.pointerType!=='touch')off()}};
  const c=$('#pzCorner');if(c){hold(c);const h=c.parentNode.querySelector('.ptitle');if(h)hold(h)}}
-const APP_VER='2026.12.27-5';// こうしん する たび に かえる（おや よう せってい に でる）
+const APP_VER='2026.12.27-6';// こうしん する たび に かえる（おや よう せってい に でる）
 function pzParent(){const cats=Object.keys(PZ.price),st=(k,v)=>`<span class="pzSt"><button data-a="${k}" data-d="-1">−</button><b>${v}</b><button data-a="${k}" data-d="1">＋</button></span>`;
  pzModal(`<h3>おや よう せってい</h3><div class="pzPar">
  <p>プリンセス <button data-a="all">ぜんいん よぶ</button><button data-a="none">さいしょに もどす</button></p>
@@ -7298,6 +7298,7 @@ const picLab=(c,l)=>c.n.find(n=>vLang(n)===l)||'';
 
 // ---- 本
 const spread=()=>({closed:null,open:null,readClosed:'',readOpen:'',quiz:{choices:[0,1,2].map(()=>({pic:'',label:''})),answer:0},mimic:''});
+const book=()=>({id:uid(),title:'',lang:'en',at:Date.now(),cover:{photo:null,read:''},photos:[],spreads:[]});
 const slots=b=>[[b.cover,'photo','c'],...b.spreads.flatMap((s,i)=>[[s,'closed',i+'.closed'],[s,'open',i+'.open']])];
 const slotOf=(b,id)=>slots(b).find(([o,k])=>o[k]===id)?.[2]||'';
 function assign(b,id,to){slots(b).forEach(([o,k])=>{if(o[k]===id)o[k]=null});if(!to)return;const i=parseInt(to);while(to!=='c'&&b.spreads.length<=i)b.spreads.push(spread());const s=slots(b).find(x=>x[2]===to);s[0][s[1]]=id}
@@ -7329,7 +7330,7 @@ const arm=(b,t)=>{if(b.dataset.ok)return true;const o=b.textContent;b.dataset.ok
 async function list(){B=null;P.clear();TH.clear();const L=await tx('readonly',t=>t.objectStore('books').getAll()),q=await navigator.storage?.estimate?.().catch(()=>0);L.sort((a,b)=>b.at-a.at);
  html(`<div class="ehT"><button data-a="close">閉じる</button><h2>動画絵本の追加</h2></div>${MS}
  <p class="ehN"><b>登録した本と表紙の写真は、このiPadの中だけに保存されます。</b>Safariの「履歴とWebサイトデータを消去」やアプリのアイコンの削除で、登録した本は消えます。進捗の書き出しにも入りません。<br>Safariとホーム画面のアプリは保存場所が別です。いつも使うほうで登録してください。</p>
- <div class="ehR"><button class="ehG" data-y="new">動画絵本を追加する</button><button class="ehG" data-a="new">写真絵本を作る</button></div>
+ <div class="ehR"><button class="ehG" data-y="new">動画絵本を追加する</button><button class="ehG" data-a="new">写真絵本を作る</button><label class="ehG">お話のファイルを入れる<input type="file" id="ehF" accept=".json,application/json"></label></div>
  ${L.map(b=>b.kind==='video'?`<div class="ehB"><div><b>${esc(b.title)}</b><span>${LN[b.lang]}・${b.off?'公式':'非公式'}${b.ch?'・'+esc(b.ch):''}${b.dur?'・'+mmss(b.dur):''}</span>${b.ng?'<span class="ehZ">再生できません。URLを差し替えてください</span>':''}</div><button data-y="edit" data-id="${b.id}">${b.ng?'差し替え':'編集'}</button><button data-a="del" data-id="${b.id}">削除</button></div>`:`<div class="ehB"><div><b>${esc(b.title)||'（題名なし）'}</b><span>${LN[b.lang]}・写真絵本・写真${b.photos.length}枚・見開き${b.spreads.length}</span></div><button data-a="edit" data-id="${b.id}">編集</button><button data-a="del" data-id="${b.id}">削除</button></div>`).join('')||'<p>まだ本がありません。</p>'}
  ${q?.usage?`<p class="ehS">アプリ全体で使っている容量：約${Math.round(q.usage/1048576)}MB</p>`:''}`)}
 async function load(id){B=await tx('readonly',t=>t.objectStore('books').get(id));if(!B)throw '本が見つかりません';P=new Map((await tx('readonly',t=>t.objectStore('photos').index('bookId').getAll(id))).map(p=>[p.id,p]));B.photos=B.photos.filter(i=>P.has(i));TH.clear();for(const p of P.values())await thumb(p);E.scrollTop=0;edit()}
@@ -7358,6 +7359,15 @@ async function add(files){busy=true;const bad=[];let n=0;E.classList.add('bz');
    await tx('readwrite',t=>{t.objectStore('photos').put(p);t.objectStore('books').put(nb)});B.photos=nb.photos;P.set(p.id,p);await thumb(p)}
   msg=`${n-bad.length}枚を取り込みました`+(bad.length?`。${bad.join('・')}番目の写真は読めませんでした`:'')}
  catch(e){fail(e)}finally{busy=false;E.classList.remove('bz');edit()}}
+// お話のファイル {books:[{台本…,open:[jpg の base64,…]}]}（~/MojiApp/make_ohpack.py が つくる）。おなじ 題・言語の 本には 空いている「開」だけ 足す → 何回 入れても ふえない・なにも 消さない
+async function pack(f){busy=true;let n=0,k=0;E.classList.add('bz');
+ try{let j;try{j=JSON.parse(await f.text())}catch(e){}if(!Array.isArray(j?.books))throw 'お話のファイルではありません。別のファイルを選んでください';
+  const R=j.books.map(x=>[parse(JSON.stringify({...x,open:0})),x.open||[]]),L=await tx('readonly',t=>t.objectStore('books').getAll());
+  for(const[r,op]of R){say3(`入れています… ${++n} / ${R.length}`);const S=L.filter(b=>!b.kind&&b.title===r.title&&b.lang===r.lang);if(!S.length)merge(S[0]=book(),r);
+   for(const b of S){const ph=[];for(const[i,s]of b.spreads.entries())if(!s.open&&op[i]){const p={id:uid(),bookId:b.id,...await shrink(new Blob([Uint8Array.from(atob(op[i]),c=>c.charCodeAt())],{type:'image/jpeg'})),rot:0,crop:FULL()};ph.push(p);b.photos.push(p.id);s.open=p.id}
+    if(ph.length){await tx('readwrite',t=>{ph.forEach(p=>t.objectStore('photos').put(p));t.objectStore('books').put(b)});k++}}}
+  await list();say3(k?`${k}本を入れました`:'もう全部入っています')}
+ catch(e){await list().catch(()=>{});fail(e)}finally{busy=false;E.classList.remove('bz')}}
 const savP=async(p,ch)=>{const n={...p,...ch};await tx('readwrite',t=>{t.objectStore('photos').put(n)});Object.assign(p,ch);await thumb(p)};
 
 // 切り抜き: わくの 四隅を ひっぱる。なかを ひっぱると うごく
@@ -7455,12 +7465,12 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&R){hush();
 E.addEventListener('input',e=>{const f=e.target.dataset.f;if(!f||!B)return;const v=e.target.value,[i,k,n]=f.split('.');
  if(f==='title'||f==='lang')B[f]=v;else if(f==='cover')B.cover.read=v;else if(k==='l')B.spreads[i].quiz.choices[n].label=v;else if(k==='ans')B.spreads[i].quiz.answer=+v;else B.spreads[i][k]=v;
  clearTimeout(sv);sv=setTimeout(()=>put().catch(fail),300)});
-E.addEventListener('change',e=>{const t=e.target;if(t.id==='ehI'){const f=[...t.files];t.value='';if(f.length&&!busy)add(f)}else if(t.dataset.s){assign(B,t.dataset.s,t.value);msg='';put().then(edit,fail)}});
+E.addEventListener('change',e=>{const t=e.target;if(t.id==='ehI'){const f=[...t.files];t.value='';if(f.length&&!busy)add(f)}else if(t.id==='ehF'){const f=t.files[0];t.value='';if(f&&!busy)pack(f)}else if(t.dataset.s){assign(B,t.dataset.s,t.value);msg='';put().then(edit,fail)}});
 E.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b||busy)return;const a=b.dataset.a,id=b.dataset.id||b.closest('.ehC')?.dataset.id;
  try{if(a!=='json')msg='';
  if(a==='close'){E.hidden=true;return}
  if(a==='list'){await flush();return await list()}
- if(a==='new'){B={id:uid(),title:'',lang:'en',at:Date.now(),cover:{photo:null,read:''},photos:[],spreads:[]};P.clear();TH.clear();await put();E.scrollTop=0;return edit()}
+ if(a==='new'){B=book();P.clear();TH.clear();await put();E.scrollTop=0;return edit()}
  if(a==='edit'){busy=true;try{return await load(id)}finally{busy=false}}
  if(a==='del'){if(!arm(b,'本当に消す'))return;await tx('readwrite',t=>{t.objectStore('books').delete(id);t.objectStore('progress').delete(id);t.objectStore('photos').index('bookId').openCursor(IDBKeyRange.only(id)).onsuccess=x=>{const c=x.target.result;if(c){c.delete();c.continue()}}});return await list()}
  if(a==='try'){const i=+b.dataset.i;await flush();return play(B,P,{from:i,to:i<0?B.spreads.length:i+1,end:i<0,exit:'プレビューを終わる'})}
