@@ -23,7 +23,7 @@
    PICTURE: みずから のぞく にんぎょの しっぽと おしろ、ごじゅうおんの かいがら。
    COLOUR/TYPE: アクア×ラベンダーの うみ、ピンクの アクセント、きんいろの シール。Klee One(きょうかしょ たい) + Zen Maru Gothic。
    LAYOUT: うえに タイトル、したに 50おん。れんしゅうは おおきな マス ひとつ。 */
-:root{color-scheme:light dark;
+:root{color-scheme:light;/* いつも あかるい 配色。え・ふきだしの 地が あかるい ので、ダークだと 文字だけ しろく なって よめない */
 --sea1:light-dark(#bff0f3,#17204d);--sea2:light-dark(#e6dcff,#2b1f5e);
 --ink:light-dark(#43307a,#f4effe);--soft:light-dark(#7d6db3,#bdb2ea);
 --tile:light-dark(#fffaff,#352e70);--tile2:light-dark(#ffe6f3,#4a3a86);
@@ -3396,7 +3396,7 @@ $('#pzBack')?.addEventListener('click',()=>{renderGrid();view('home')});
 {const hold=el=>{let t;el.classList.add('pzHold');const off=()=>{clearTimeout(t);el.classList.remove('hold')},on=e=>{e.preventDefault();off();el.classList.add('hold');t=setTimeout(()=>{off();otn(pzParent)},3000)};
  el.addEventListener('touchstart',on,{passive:false});el.addEventListener('touchend',off);el.addEventListener('touchcancel',off);el.onpointerdown=e=>{if(e.pointerType!=='touch')on(e)};el.onpointerup=e=>{if(e.pointerType!=='touch')off()}};
  const c=$('#pzCorner');if(c){hold(c);const h=c.parentNode.querySelector('.ptitle');if(h)hold(h)}}
-const APP_VER='2026.12.26-3';// こうしん する たび に かえる（おや よう せってい に でる）
+const APP_VER='2026.12.27-1';// こうしん する たび に かえる（おや よう せってい に でる）
 function pzParent(){const cats=Object.keys(PZ.price),st=(k,v)=>`<span class="pzSt"><button data-a="${k}" data-d="-1">−</button><b>${v}</b><button data-a="${k}" data-d="1">＋</button></span>`;
  pzModal(`<h3>おや よう せってい</h3><div class="pzPar">
  <p>プリンセス <button data-a="all">ぜんいん よぶ</button><button data-a="none">さいしょに もどす</button></p>
