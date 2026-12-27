@@ -3432,7 +3432,7 @@ $('#pzBack')?.addEventListener('click',()=>{renderGrid();view('home')});
 {const hold=el=>{let t;el.classList.add('pzHold');const off=()=>{clearTimeout(t);el.classList.remove('hold')},on=e=>{e.preventDefault();off();el.classList.add('hold');t=setTimeout(()=>{off();otn(pzParent)},3000)};
  el.addEventListener('touchstart',on,{passive:false});el.addEventListener('touchend',off);el.addEventListener('touchcancel',off);el.onpointerdown=e=>{if(e.pointerType!=='touch')on(e)};el.onpointerup=e=>{if(e.pointerType!=='touch')off()}};
  const c=$('#pzCorner');if(c){hold(c);const h=c.parentNode.querySelector('.ptitle');if(h)hold(h)}}
-const APP_VER='2026.12.28-1';// こうしん する たび に かえる（おや よう せってい に でる）
+const APP_VER='2026.12.28-2';// こうしん する たび に かえる（おや よう せってい に でる）
 function pzParent(){const cats=Object.keys(PZ.price),st=(k,v)=>`<span class="pzSt"><button data-a="${k}" data-d="-1">−</button><b>${v}</b><button data-a="${k}" data-d="1">＋</button></span>`;
  pzModal(`<h3>おや よう せってい</h3><div class="pzPar">
  <p>プリンセス <button data-a="all">ぜんいん よぶ</button><button data-a="none">さいしょに もどす</button></p>
@@ -7456,11 +7456,10 @@ function write({w,L},n){const r=R,k=++r.k,l=r.b.lang,T=UI[l],c=L[n];hush();recOf
   const z=n+1>=L.length;speak(z?w:c);setTimeout(()=>on()&&(z?turn():write({w,L},n+1)),1900)});
  r.W.demo();speak(r.say)}
 // つぎの 見開き。写真は その 見開きの 2まい だけ ひらく
-// 「閉」の 写真が ない 見開きは「開」の 絵を ぼかして だす（こたえは まだ みせない）。表紙が なければ はじめの 絵を ぼかして、おしまいは さいごの 絵
-const veil=o=>{let c=o;for(const w of[400,100,25,12,24,48,96,192,384,o.width]){const n=document.createElement('canvas');n.width=w;n.height=Math.ceil(w*o.height/o.width);n.getContext('2d').drawImage(c,0,0,n.width,n.height);c=n}return c};
+// 「閉」の 写真が ない 見開きは「開」の 絵を はじめから だす（ぼかすと 問いに こたえにくい、2026-12-28）。表紙が なければ はじめの 絵、おしまいは さいごの 絵
 async function turn(){const r=R,k=++r.k;hush();recOff();r.ask=0;r.c=r.o=null;const s=r.s=r.b.spreads[r.i];if(r.i>=r.to&&!r.end)return stop();
  const g=async id=>{const p=r.P.get(id);try{return p?await draw(p,1600):null}catch(e){console.error(e);return null}},cover=r.i<0||r.i>=r.to,cp=r.b.cover.photo,[c,o]=await Promise.all(cover?[g(cp),cp?null:g(r.b.spreads.at(r.i<0?0:-1)?.open)]:[g(s.closed),g(s.open)]);
- if(R!==r||r.k!==k)return;r.c=c||(o&&(cover&&r.i>=0?o:veil(o)));r.o=o||null;step(r.i<0?'cover':cover?'end':'read')}
+ if(R!==r||r.k!==k)return;r.c=c||o||null;r.o=o||null;step(r.i<0?'cover':cover?'end':'read')}
 function step(st){const r=R,b=r.b,s=r.s,T=UI[b.lang],n=b.spreads.length;r.k++;recOff();r.st=st;
  const B1=(v,i,t,m)=>`<button data-v="${v}"${m?' class="m"':''}>${i?IC[i]:''}${t}</button>`,ag=B1('again','spk',T.again);
  let say='',tx='',mid='',bt='';const L=st==='read'||st==='quiz'?chs(s):null;
@@ -7601,8 +7600,10 @@ const H=$('#eh');let shN=0;
 async function shelf(l){const k=++shN,T=UI[l];A();view('eh');if(TMV!=='eh')return;H.lang=l;H.innerHTML=`<div class="top"><button class="back" data-h="back">${l==='en'?'Back':l==='ko'?'뒤로':'もどる'}</button></div><h2 class="ptitle">${T.shelf}</h2><div class="esL"></div>`;
  const G=H.querySelector('.esL');try{const[L,pr]=await Promise.all([tx('readonly',t=>t.objectStore('books').getAll()),tx('readonly',t=>t.objectStore('progress').getAll())]),M=new Map(pr.map(p=>[p.bookId,p]));
   const bs=L.filter(b=>b.lang===l&&(b.kind==='video'||b.spreads.length)).sort((a,b)=>a.at-b.at);if(k!==shN)return;if(!bs.length){G.innerHTML=`<p class="esN">${T.none}</p>`;return}
-  G.innerHTML=bs.map((b,i)=>{const p=M.get(b.id),n=b.spreads.length,at=p&&p.at<n?p.at:0;return`<div class="esB"><button data-h="read" data-id="${b.id}" data-at="${at||-1}"><span class="esC${b.cover.photo?'':' esT esT'+i%4}">${b.cover.photo?'':esc(b.title)||T.shelf}</span>${p?.stamps?`<span class="esS" aria-label="スタンプ ${p.stamps}">${STAR}<i>${p.stamps}</i></span>`:''}${b.cover.photo?`<b>${esc(b.title)||T.shelf}</b>`:''}${at?`<span class="esP"><i style="width:${at/n*100}%"></i></span><em>${T.cont}</em>`:''}</button>${at?`<button class="esZ" data-h="read" data-id="${b.id}" data-at="-1">${T.zero}</button>`:''}</div>`}).join('');
-  for(const[i,b]of bs.entries()){const p=b.cover.photo&&await tx('readonly',t=>t.objectStore('photos').get(b.cover.photo));if(k!==shN)return;const c=p&&await draw(p,500).catch(()=>null);if(k!==shN)return;if(c)G.children[i].querySelector('.esC').append(c)}
+  // 表紙の 写真が なければ はじめの 場面の 絵
+  const cv=b=>b.cover.photo||b.spreads[0]?.open;
+  G.innerHTML=bs.map((b,i)=>{const p=M.get(b.id),n=b.spreads.length,at=p&&p.at<n?p.at:0,c=cv(b);return`<div class="esB"><button data-h="read" data-id="${b.id}" data-at="${at||-1}"><span class="esC${c?'':' esT esT'+i%4}">${c?'':esc(b.title)||T.shelf}</span>${p?.stamps?`<span class="esS" aria-label="スタンプ ${p.stamps}">${STAR}<i>${p.stamps}</i></span>`:''}${c?`<b>${esc(b.title)||T.shelf}</b>`:''}${at?`<span class="esP"><i style="width:${at/n*100}%"></i></span><em>${T.cont}</em>`:''}</button>${at?`<button class="esZ" data-h="read" data-id="${b.id}" data-at="-1">${T.zero}</button>`:''}</div>`}).join('');
+  for(const[i,b]of bs.entries()){const p=cv(b)&&await tx('readonly',t=>t.objectStore('photos').get(cv(b)));if(k!==shN)return;const c=p&&await draw(p,500).catch(()=>null);if(k!==shN)return;if(c)G.children[i].querySelector('.esC').append(c)}
  }catch(e){console.error(e);if(k===shN)G.innerHTML=`<p class="esN">本を 読みこめませんでした。アプリを 閉じて、もういちど 開いてください</p>`}}
 let opn=0;
 H.addEventListener('click',async e=>{const x=e.target.closest('[data-h]');if(!x)return;const l=H.lang;if(x.dataset.h==='back'){shN++;return l==='en'?enIsl():l==='ko'?koLibV():view('home')}
