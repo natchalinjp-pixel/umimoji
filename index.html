@@ -1777,6 +1777,11 @@ body:has(#mi:not([hidden])){color-scheme:light;color:var(--ink)}main:has(>#mi:no
 .evC{display:grid;place-items:center;text-align:center;width:min(100%,560px);max-height:100%;aspect-ratio:16/9;padding:20px;border-radius:20px;background:#2f7d95;color:#fff;font-size:clamp(22px,3.4vw,36px);overflow:hidden;overflow-wrap:anywhere}
 .esC.esT{padding:14px;font-size:24px;font-weight:900;line-height:1.35;color:#fff;overflow-wrap:anywhere;text-align:center}.esT0{background:#2f7d95}.esT1{background:#7a5bb8}.esT2{background:#b3506f}.esT3{background:#3b7a57}
 .esK{display:flex;align-items:center;gap:12px;margin:0 auto 14px;padding:8px 26px 8px 14px;border-radius:24px;background:#fff;box-shadow:0 0 0 3px #6cc9b8,0 5px 0 3px #6cc9b8;color:var(--ink);font-size:24px;font-weight:900}.esK svg{width:86px;height:58px}
+.evW{flex:1 1 0;min-height:0;width:100%;display:flex;align-items:center;justify-content:center;gap:28px;container-type:size}
+.evWp{position:relative;flex:none;width:min(100cqh,58cqw);aspect-ratio:1;background:#fff;border-radius:36px;box-shadow:0 4px 16px #23435a33}.evWp canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;color:var(--guide)}.evWp svg{position:absolute;right:10px;top:10px;width:76px;height:76px;animation:evSt .6s ease-out}
+.evWs{flex:0 1 380px;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:center;gap:14px}.evWs .evP{flex:0 1 285px}.evWs b{text-align:center;font-size:64px;line-height:1.1;color:#8aa3b3}.evWs .on{color:#c92f7c}
+@media(orientation:portrait){.evW{flex-direction:column}.evWp{width:min(100cqw,64cqh)}.evWs{flex:1 1 0;min-height:0;width:100%;height:auto}}
+@media(prefers-reduced-motion:reduce){.evWp svg{animation:none}}
 /*EHONCSSEND*/
 
 /* ミニ問題 */
@@ -3427,7 +3432,7 @@ $('#pzBack')?.addEventListener('click',()=>{renderGrid();view('home')});
 {const hold=el=>{let t;el.classList.add('pzHold');const off=()=>{clearTimeout(t);el.classList.remove('hold')},on=e=>{e.preventDefault();off();el.classList.add('hold');t=setTimeout(()=>{off();otn(pzParent)},3000)};
  el.addEventListener('touchstart',on,{passive:false});el.addEventListener('touchend',off);el.addEventListener('touchcancel',off);el.onpointerdown=e=>{if(e.pointerType!=='touch')on(e)};el.onpointerup=e=>{if(e.pointerType!=='touch')off()}};
  const c=$('#pzCorner');if(c){hold(c);const h=c.parentNode.querySelector('.ptitle');if(h)hold(h)}}
-const APP_VER='2026.12.27-6';// こうしん する たび に かえる（おや よう せってい に でる）
+const APP_VER='2026.12.28-1';// こうしん する たび に かえる（おや よう せってい に でる）
 function pzParent(){const cats=Object.keys(PZ.price),st=(k,v)=>`<span class="pzSt"><button data-a="${k}" data-d="-1">−</button><b>${v}</b><button data-a="${k}" data-d="1">＋</button></span>`;
  pzModal(`<h3>おや よう せってい</h3><div class="pzPar">
  <p>プリンセス <button data-a="all">ぜんいん よぶ</button><button data-a="none">さいしょに もどす</button></p>
@@ -5359,7 +5364,7 @@ function trList(k){S.tok++;S.wait=null;back(trHome);prog('');const g=TGB[k],b=x=
 // もじ → かく ごと {P:せん, s:25てん, L:ながさ}（109 の ざひょう。ひらがな の なぞり と おなじ）
 Object.assign(JM,{ㅐ:['M24,6V94','M24,48H68','M68,4V96'],ㅔ:['M4,48H36','M36,6V94','M76,4V96'],ㅖ:['M4,34H36','M4,64H36','M36,6V94','M76,4V96']});
 const JB={ㅘ:'ㅗㅏ',ㅙ:'ㅗㅐ',ㅚ:'ㅗㅣ',ㅝ:'ㅜㅓ',ㅞ:'ㅜㅔ',ㅟ:'ㅜㅣ',ㅢ:'ㅡㅣ'},JD={ㄲ:'ㄱ',ㄸ:'ㄷ',ㅃ:'ㅂ',ㅆ:'ㅅ',ㅉ:'ㅈ'},JT=['','ㄱ','ㄲ','','ㄴ','','','ㄷ','ㄹ','','','','','','','','ㅁ','ㅂ','','ㅅ','ㅆ','ㅇ','ㅈ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
-function tRef(c){let a;if(JM[c]&&c!=='가')a=[[JM[c],14,14,81,81]];
+function tRef(c){let a;if(KVG[c])a=[[KVG[c],0,0,100,100]];else if(JM[c]&&c!=='가')a=[[JM[c],14,14,81,81]];
  else{const[h,v]=jm(c),lo='ㅗㅛㅜㅠㅡ'.includes(v),t=JT[(c.charCodeAt(0)-0xAC00)%28],mv=JB[v],cs=(h,x,y,w,hh,g)=>{const b=JD[h]||h,p=g&&b==='ㄱ'?JM.가:JM[b];return JD[h]?[[p,x,y,w*.48,hh],[p,x+w*.54,y,w*.48,hh]]:[[p,x,y,w,hh]]};
   if(!t&&!mv){const g=!lo&&/[ㄱㄲ]/.test(h)?JM.가:JM[h];
    a=[...(h==='ㄲ'&&!lo?[[g,8,24,23,56],[g,35,24,23,56]]:JD[h]?(lo?cs(h,22,8,66,42):cs(h,8,24,50,56)):[lo?[g,28,8,53,42]:[g,9,24,48,56]]),lo?[JM[v],7,50,95,50]:[JM[v],58,8,42,93]]}
@@ -5372,11 +5377,10 @@ const TOL=19,TOK=19;
 function tAdv(s,i,q){let b=i,m=dist(s[i],q);for(let j=i+1;j<=Math.min(24,i+6);j++){const d=dist(s[j],q);if(d<m){m=d;b=j}}return m<TOL?b:i}
 // かきはじめ: まる の ちかく。みじかい せん は おわり の ほう に ちかい と ぎゃくむき
 const tOk=(s,p,q)=>dist(q,s[p])<27&&(p>0||dist(q,s[0])<=dist(q,s[24])+1);
-function trace(L,n,end,bk){if(S.adv)advAt({n});const t=++S.tok,x=L[n],R=tRef(x.c),lw=x.c>='가'&&((x.c.charCodeAt(0)-0xAC00)%28||JB[jm(x.c)[1]])?7.5:R.length>3||x.c>='가'?9:11.5;let k=0,p=0,ink=[],live=null,ghost=null,done=0,an=null,gl=0,gone=0;S.wait=null;
- if(bk)back(bk);prog((S.adv?advBar():'')+(L.length>1?`<span class="hgpg">${n+1} / ${L.length}</span>`:''));
- V.innerHTML=`<div class="stage trS${x.w?' trWd':''}"><div class="pad"><canvas id="trC" aria-label="${x.c}"></canvas></div><div class="side"><button class="hgre" id="kRe" aria-label="다시 듣기">🔊</button><div class="trP">${tPic(x.p)}</div>${x.w?`<b class="trC">${L.filter((y,i)=>y.w===x.w&&Math.abs(i-n)<x.w.length).map(y=>`<span class="${y===x?'on':''}">${y.c}</span>`).join('')}</b>`:''}<div class="trB"><button id="trD">다시 보기</button><button id="trE">지우기</button><button id="trN">다 했어요</button></div></div></div>`;
- const cv=$('#trC'),g=cv.getContext('2d'),gc=getComputedStyle(cv).color,N=$('#trN'),ln=(a)=>{g.beginPath();a.forEach((q,i)=>i?g.lineTo(...q):g.moveTo(...q));if(a.length===1)g.lineTo(a[0][0]+.01,a[0][1]);g.stroke()};
- const draw=now=>{if(!cv.isConnected||t!==S.tok&&!done)return;requestAnimationFrame(draw);const w=cv.clientWidth,d=devicePixelRatio||1;if(!w)return;if(cv.width!==Math.round(w*d))cv.width=cv.height=Math.round(w*d);
+// なぞる キャンバス（韓国語の なぞり と お話の「書く」で つかう）。on()=まだ この がめん か、win()=ぜんぶ かけた。もどり: done・live・demo()・wipe()
+function trPad(cv,R,lw,on,win){let k=0,p=0,ink=[],live=null,ghost=null,done=0,an=null,gl=0;const g=cv.getContext('2d'),gc=getComputedStyle(cv).color,ln=(a)=>{g.beginPath();a.forEach((q,i)=>i?g.lineTo(...q):g.moveTo(...q));if(a.length===1)g.lineTo(a[0][0]+.01,a[0][1]);g.stroke()};
+ const fin=()=>{if(done)return;done=1;an=live=ghost=null;win()};
+ const draw=now=>{if(!cv.isConnected||!on()&&!done)return;requestAnimationFrame(draw);const w=cv.clientWidth,d=devicePixelRatio||1;if(!w)return;if(cv.width!==Math.round(w*d))cv.width=cv.height=Math.round(w*d);
   const z=cv.width/U;g.setTransform(z,0,0,z,0,0);g.clearRect(0,0,U,U);g.lineCap=g.lineJoin='round';g.globalAlpha=1;
   const G=g.createLinearGradient(10,10,100,100);G.addColorStop(0,'#ff7eb9');G.addColorStop(.5,'#a98bff');G.addColorStop(1,'#22bfcc');
   g.lineWidth=lw;g.strokeStyle=gc;R.forEach(r=>g.stroke(r.P));
@@ -5396,15 +5400,21 @@ function trace(L,n,end,bk){if(S.adv)advAt({n});const t=++S.tok,x=L[n],R=tRef(x.c
  cv.onpointerdown=e=>{e.preventDefault();if(done||live)return;an=ghost=null;gl=0;try{cv.setPointerCapture(e.pointerId)}catch(_){}const q=at(e);live={id:e.pointerId,a:[q],ok:tOk(R[k].s,p,q)};ink.push(live.a)};
  cv.onpointermove=e=>{if(!live||e.pointerId!==live.id)return;const v=e.getCoalescedEvents?.()||[];for(const c of v.length?v:[e])step(at(c));if(live.a.length%9===0)tone(520*2**(ST5[(live.a.length/9|0)%5]/12),A().currentTime+.01,.18,{type:'triangle',vol:.1})};
  cv.onpointerup=cv.onpointercancel=e=>{if(!live||e.pointerId!==live.id)return;const s=R[k].s,q=live.a[live.a.length-1];live=null;
-  if(p>=TOK){ink=[];p=0;tone(1047,A().currentTime+.01,.3,{type:'triangle',vol:.14});if(++k>=R.length)win();return}
+  if(p>=TOK){ink=[];p=0;tone(1047,A().currentTime+.01,.3,{type:'triangle',vol:.14});if(++k>=R.length)fin();return}
   if(p>=8&&dist(q,s[p])<TOL+6)return;// とちゅう で ゆび が はなれた: つづき から かける
   ghost={a:ink};ink=[];p=0;gl=performance.now()+2200};
+ return{get done(){return done},get live(){return live},demo(){an={}},wipe(){k=p=done=0;ink=[];live=an=ghost=null}}}
+const trOk=id=>{const K=KD();K.tr.d[id]=1;(K.tr.ok??={})[id]=1;save()};window.KOT={trPad,tRef,wL,trOk};
+function trace(L,n,end,bk){if(S.adv)advAt({n});const t=++S.tok,x=L[n],R=tRef(x.c),lw=x.c>='가'&&((x.c.charCodeAt(0)-0xAC00)%28||JB[jm(x.c)[1]])?7.5:R.length>3||x.c>='가'?9:11.5;let gone=0;S.wait=null;
+ if(bk)back(bk);prog((S.adv?advBar():'')+(L.length>1?`<span class="hgpg">${n+1} / ${L.length}</span>`:''));
+ V.innerHTML=`<div class="stage trS${x.w?' trWd':''}"><div class="pad"><canvas id="trC" aria-label="${x.c}"></canvas></div><div class="side"><button class="hgre" id="kRe" aria-label="다시 듣기">🔊</button><div class="trP">${tPic(x.p)}</div>${x.w?`<b class="trC">${L.filter((y,i)=>y.w===x.w&&Math.abs(i-n)<x.w.length).map(y=>`<span class="${y===x?'on':''}">${y.c}</span>`).join('')}</b>`:''}<div class="trB"><button id="trD">다시 보기</button><button id="trE">지우기</button><button id="trN">다 했어요</button></div></div></div>`;
+ const cv=$('#trC'),N=$('#trN'),T=trPad(cv,R,lw,()=>t===S.tok,win)
  const say=()=>kSay(x.say);
- function win(){if(done)return;done=1;an=live=ghost=null;const K=KD();K.tr.d[x.id]=1;(K.tr.ok??={})[x.id]=1;save();chime();koFx(cv.parentNode,20);N.textContent='다음';N.classList.add('ready');cv.parentNode.insertAdjacentHTML('beforeend','<em class="hgok pop">⭐</em>');S.wait=null;setTimeout(()=>t===S.tok&&done&&say(),450)}
+ function win(){trOk(x.id);chime();koFx(cv.parentNode,20);N.textContent='다음';N.classList.add('ready');cv.parentNode.insertAdjacentHTML('beforeend','<em class="hgok pop">⭐</em>');S.wait=null;setTimeout(()=>t===S.tok&&T.done&&say(),450)}
  const nx=()=>{if(gone)return;gone=1;tPay(x.id.split(':')[0],()=>n+1<L.length?trace(L,n+1,end,bk):end())};
- N.onclick=()=>{if(done)return nx();if(!live)an={}};$('#kRe').onclick=()=>{S.wait=null;say()};$('#trD').onclick=()=>{if(live)return;an={}};
- $('#trE').onclick=()=>{if(gone)return;k=p=done=0;ink=[];live=an=ghost=null;N.textContent='다 했어요';N.classList.remove('ready');cv.parentNode.querySelector('.hgok')?.remove()};
- an={};auto(say)}
+ N.onclick=()=>{if(T.done)return nx();if(!T.live)T.demo()};$('#kRe').onclick=()=>{S.wait=null;say()};$('#trD').onclick=()=>{if(!T.live)T.demo()};
+ $('#trE').onclick=()=>{if(gone)return;T.wipe();N.textContent='다 했어요';N.classList.remove('ready');cv.parentNode.querySelector('.hgok')?.remove()};
+ T.demo();auto(say)}
 const ST5=[0,2,4,7,9];
 function koHome(){S.tok++;S.wait=null;S.adv=0;kStop();goIsl('');islSave('ko');view('ko');back(()=>{renderGrid();view('home')});prog('');const A=KD().adv,dn=A.paid===today();
  V.innerHTML=isNav('ko')+`<h2 class="ptitle">한글로 놀자</h2><div class="hgtop n4">${card('adv',kIm('menu-adventure','오늘의 모험'),'오늘의 모험','#ffc9b8','#ff9f8a',dn?'<em class="hgok">⭐</em>':'')+card('free',kIm('menu-freeplay','자유놀이'),'자유놀이','#dccbf7','#b497ea')+card('lib',kIm('menu-library','도서관'),'도서관','#b5e8dc','#6cc9b8')+card('days',`<span class="dwp">${dwCal('월',38)}</span>`,'요일송','#cfe0ff','#8aabf0')}</div>`;
@@ -7390,9 +7400,9 @@ function picker(done){const D=document.createElement('div');D.className='ehX ehK
  D.onclick=e=>{e.stopPropagation();const b=e.target.closest('[data-p]');if(!b)return;const v=b.dataset.p;D.remove();if(v!=='x')done(v)}}
 
 // ---- 再生: 閉（よむ）→ 予想 → 絵を タップ → 開（こたえ）→ まねっこ → つぎ。play(本, Map(写真), {from:-1=表紙, to, end:おしまい画面, exit:もどるの文字, done})
-const UI={en:{again:'Listen again',guess:'Guess!',tap:'Tap the picture!',yes:'Yes!',no:'Good guess! Try again.',next:'Next',mim:'Your turn! Say it!',rec:'Record',stop:'Stop',mine:'Hear me',nomic:'Say it out loud!',end:'The end!',re:'Read again',fin:'Finish',start:'Start',shelf:'Picture Books',cont:'Continue',zero:'From the start',none:'No books yet!',stamp:'You got a stamp!',play:'Play a game!',who:'Who says this?',ord:'What came first? Tap in order!',good:'Great job!'},
- ja:{again:'もういちど きく',guess:'よそう しよう',tap:'えを タップしてね',yes:'せいかい！',no:'いい よそうだね。もういちど えらんでね',next:'つぎへ',mim:'まねして いってみよう',rec:'ろくおん',stop:'とめる',mine:'じぶんの こえを きく',nomic:'こえに だして いってみよう',end:'おしまい！',re:'もういちど よむ',fin:'おわる',start:'はじめる',shelf:'えほん',cont:'つづきから',zero:'はじめから',none:'まだ ほんが ないよ',stamp:'スタンプを もらったよ！',play:'ゲームで あそぶ',who:'この おとは どれかな？',ord:'でてきた じゅんばんに タップしてね',good:'よく できました！'},
- ko:{again:'다시 듣기',guess:'맞혀 보자!',tap:'그림을 눌러 봐!',yes:'맞았어!',no:'좋은 생각이야! 다시 골라 봐.',next:'다음',mim:'따라 말해 보자!',rec:'녹음',stop:'멈추기',mine:'내 목소리 듣기',nomic:'소리 내어 말해 보자!',end:'끝!',re:'다시 읽기',fin:'마치기',start:'시작',shelf:'그림책',cont:'이어서 읽기',zero:'처음부터',none:'아직 책이 없어요',stamp:'도장을 받았어!',play:'게임하기',who:'이 소리는 어느 것일까?',ord:'나온 순서대로 눌러 봐!',good:'참 잘했어!'}};
+const UI={en:{again:'Listen again',guess:'Guess!',tap:'Tap the picture!',yes:'Yes!',no:'Good guess! Try again.',next:'Next',mim:'Your turn! Say it!',rec:'Record',stop:'Stop',mine:'Hear me',nomic:'Say it out loud!',end:'The end!',re:'Read again',fin:'Finish',start:'Start',shelf:'Picture Books',cont:'Continue',zero:'From the start',none:'No books yet!',stamp:'You got a stamp!',play:'Play a game!',who:'Who says this?',ord:'What came first? Tap in order!',good:'Great job!',wr:(w,c)=>`Let's write ${c}!`,wd:'Show me',we:'Erase'},
+ ja:{again:'もういちど きく',guess:'よそう しよう',tap:'えを タップしてね',yes:'せいかい！',no:'いい よそうだね。もういちど えらんでね',next:'つぎへ',mim:'まねして いってみよう',rec:'ろくおん',stop:'とめる',mine:'じぶんの こえを きく',nomic:'こえに だして いってみよう',end:'おしまい！',re:'もういちど よむ',fin:'おわる',start:'はじめる',shelf:'えほん',cont:'つづきから',zero:'はじめから',none:'まだ ほんが ないよ',stamp:'スタンプを もらったよ！',play:'ゲームで あそぶ',who:'この おとは どれかな？',ord:'でてきた じゅんばんに タップしてね',good:'よく できました！',wr:w=>`「${w}」を かいて みよう！`,wd:'おてほん',we:'けす'},
+ ko:{again:'다시 듣기',guess:'맞혀 보자!',tap:'그림을 눌러 봐!',yes:'맞았어!',no:'좋은 생각이야! 다시 골라 봐.',next:'다음',mim:'따라 말해 보자!',rec:'녹음',stop:'멈추기',mine:'내 목소리 듣기',nomic:'소리 내어 말해 보자!',end:'끝!',re:'다시 읽기',fin:'마치기',start:'시작',shelf:'그림책',cont:'이어서 읽기',zero:'처음부터',none:'아직 책이 없어요',stamp:'도장을 받았어!',play:'게임하기',who:'이 소리는 어느 것일까?',ord:'나온 순서대로 눌러 봐!',good:'참 잘했어!',wr:w=>`「${w}」 써 보자!`,wd:'다시 보기',we:'지우기'}};
 const IC=Object.fromEntries(Object.entries({spk:'<path d="M3 9v6h4l5 5V4L7 9z"/><path d="M16 8a6 6 0 0 1 0 8M18.5 5a10 10 0 0 1 0 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',mic:'<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',pause:'<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>',stop:'<rect x="5" y="5" width="14" height="14" rx="2"/>',next:'<path d="M7 4l12 8-12 8z"/>'}).map(([k,v])=>[k,`<svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true">${v}</svg>`]));
 const V=document.createElement('section');V.id='ehV';V.hidden=true;V.setAttribute('aria-label','写真絵本');document.body.append(V);
 let R=null,spT=0,utt=null;
@@ -7431,7 +7441,20 @@ function stop(){if(!R)return;const r=R;R=null;hush();recOff();if(r.v)vKill();V.h
 // 読んだ記録 progress {bookId,at:つぎに 読む 見開き(0＝はじめ),stamps,lastRead}。プレビュー・動作確認モードでは 書かない
 function note(r,ch){if(r.exit||PV)return;const id=r.b.id;tx('readwrite',t=>{const o=t.objectStore('progress'),q=o.get(id);q.onsuccess=()=>{const p=q.result||{bookId:id,at:0,stamps:0,lastRead:''};o.put({...p,...ch(p)})}}).catch(e=>console.error(e))}
 // じかんぎれ の ときは いまの 見開きを おえてから しずかに とじる（done の tmGate が おしまい画面を だす）
-function adv(){const r=R;r.i++;if(r.i>=r.to){if(!r.end)return stop();note(r,p=>({at:0,stamps:p.stamps+1,lastRead:tmKey()}))}else{if(r.i)note(r,()=>({at:r.i}));if(!r.exit&&tmDue())return stop()}return turn()}
+function adv(){const r=R;r.i++;if(r.i>=r.to){if(!r.end)return stop();note(r,p=>({at:0,stamps:p.stamps+1,lastRead:tmKey()}));const w=!tmDue()&&wWord(r.b);if(w)return write(w,0)}else{if(r.i)note(r,()=>({at:r.i}));if(!r.exit&&tmDue())return stop()}return turn()}
+// お話の さいごに 書く: クイズの こたえ → まねっこ の じゅんで、1〜2かくの かな／받침の ない 모음の 字 だけで できた ことばを 1つ（1〜3字）。英語は まねっこの ことばの はじめの 大文字 1つ。なければ 書かずに おしまいへ
+// ponytail: 字は レベル1で きめうち。すすみ（koLv など）が できたら そこから えらぶ
+const WOK={ja:/^[いうくこしそつてとのひへりれろん]{1,3}$/,ko:/^[아야어여오요우유으이]{1,3}$/,en:/^[a-z]{3,}$/i};
+function wWord(b){const M=b.spreads.map(s=>s.mimic),A=b.spreads.map(s=>s.quiz?.choices?.[s.quiz.answer]?.label),w=(b.lang==='en'?M:[...A,...M]).flatMap(t=>String(t||'').split(/[^\p{L}ー]+/u)).find(w=>WOK[b.lang].test(w));
+ return w?{w,L:b.lang==='en'?[w[0].toUpperCase()]:[...w]}:null}
+// 書くまで つぎへ すすまない（しるしは もう ついて いるので「おわる」で とじても よい）。かけた 字は いつもの なぞりと おなじ ところに のこす
+function write({w,L},n){const r=R,k=++r.k,l=r.b.lang,T=UI[l],c=L[n];hush();recOff();r.st='write';r.say=n?c:T.wr(w,c)+(l==='en'?' '+w:'');
+ V.innerHTML=`<div class="evH"><button data-v="stop">${esc(r.exit||T.fin)}</button></div><p class="evT" lang="${l}">${esc(T.wr(w,c))}</p><div class="evW"><div class="evWp"><canvas aria-label="${c}"></canvas></div><div class="evWs"><div class="evP"></div><b lang="${l}">${(l==='en'?[c,w.slice(1)]:L).map((x,i)=>`<span class="${i===n?'on':''}">${x}</span>`).join('')}</b></div></div><div class="evB"><button data-v="again">${IC.spk}${T.again}</button><button data-v="wd">${T.wd}</button><button data-v="we">${T.we}</button></div>`;
+ if(r.o)V.querySelector('.evP').append(r.o);const S=KOT.tRef(c),on=()=>R===r&&r.k===k;
+ r.W=KOT.trPad(V.querySelector('.evWp canvas'),S,S.length>3?9:11.5,on,()=>{try{chime()}catch(e){}V.querySelector('.evWp').insertAdjacentHTML('beforeend',STAR);
+  if(!r.exit){if(l==='ko')KOT.trOk(KOT.wL(w)[n].id);else{const G=got[l==='ja'?'h':'a'];if(!G.includes(c))G.push(c);save()}}
+  const z=n+1>=L.length;speak(z?w:c);setTimeout(()=>on()&&(z?turn():write({w,L},n+1)),1900)});
+ r.W.demo();speak(r.say)}
 // つぎの 見開き。写真は その 見開きの 2まい だけ ひらく
 // 「閉」の 写真が ない 見開きは「開」の 絵を ぼかして だす（こたえは まだ みせない）。表紙が なければ はじめの 絵を ぼかして、おしまいは さいごの 絵
 const veil=o=>{let c=o;for(const w of[400,100,25,12,24,48,96,192,384,o.width]){const n=document.createElement('canvas');n.width=w;n.height=Math.ceil(w*o.height/o.width);n.getContext('2d').drawImage(c,0,0,n.width,n.height);c=n}return c};
@@ -7455,7 +7478,7 @@ V.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dat
 V.addEventListener('click',e=>{const x=e.target.closest('[data-v]');if(!x||!R)return;const v=x.dataset.v,T=UI[R.b.lang];
  if(v==='stop')stop();else if(v==='again'){if(rc)return;clip?.pause();speak(R.say)}else if(v==='turn'){x.disabled=true;adv()}else if(v==='re'){R.i=-1;x.disabled=true;turn()}
  else if(v==='qz')quizGo();else if(v==='qa')quizTap(x);else if(v==='vg')vGo(x);else if(v==='vs'){if(R.on)vRest();else if(R.pz)vShow()}else if(v==='vw')tmDue()?stop():vShow();
- else if(v==='rec')record();else if(v==='mine'){hush();if(clip){clip.currentTime=0;clip.play().catch(e=>console.error(e))}}
+ else if(v==='rec')record();else if(v==='wd'||v==='we'){const W=R.W;if(!W.live&&!W.done)v==='wd'?W.demo():W.wipe()}else if(v==='mine'){hush();if(clip){clip.currentTime=0;clip.play().catch(e=>console.error(e))}}
  else if(v==='opn'){try{chime()}catch(e){}step('open')}
  else if(v==='ch'){if(V.querySelector('.evQ .e-ok'))return;const i=+x.dataset.i;if(i!==R.s.quiz.answer){x.classList.add('e-no');return speak(T.no)}
   x.classList.add('e-ok');try{chime()}catch(e){}speak(T.yes+' '+(R.s.quiz.choices[i].label||''));const r=R,k=r.k;setTimeout(()=>R===r&&r.k===k&&step('tap'),1800)}
@@ -7587,7 +7610,7 @@ H.addEventListener('click',async e=>{const x=e.target.closest('[data-h]');if(!x)
   const go=()=>tmGate()||shelf(l),M=new Map(ps.map(p=>[p.id,p]));if(b&&!$('#eh').hidden)await(b.kind==='video'?vBook(b,M,go):play(b,M,{from:+x.dataset.at,to:b.spreads.length,end:true,done:go}))}catch(e){console.error(e)}finally{opn=0}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-eh]');if(b)shelf(b.dataset.eh)});
 window.ehParent=()=>{$('#pzO').hidden=true;E.hidden=false;E.scrollTop=0;msg='';html(MS);list().catch(fail)};
-window.EH_T={VD,picFind,vBook,now:()=>R,yp:()=>vp,ytId,vCheck,shelf,items,play,stop,parse,merge,assign,auto,rotCrop,spread,slotOf,draw,tx,cat};// ehon_src/test_ehon.js が つかう
+window.EH_T={VD,picFind,vBook,now:()=>R,yp:()=>vp,ytId,vCheck,shelf,items,wWord,play,stop,parse,merge,assign,auto,rotCrop,spread,slotOf,draw,tx,cat};// ehon_src/test_ehon.js が つかう
 }
 //EHONEND
 // まえ に いた 島 から はじめる（確認モード の あと は はいる まえ の がめん）
