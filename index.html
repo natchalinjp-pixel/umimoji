@@ -7487,6 +7487,8 @@ const vo=l=>{const q=v=>(/premium|enhanced|プレミアム|拡張/i.test(v.name)
 const hush=()=>{spN++;vStop();clearTimeout(spT);try{speechSynthesis.cancel()}catch(e){}};
 // こえ: お話の 文＝本の vo（お話のファイルが 入れる。公開しない）、画面の 文＝eh/voice.json。どちらも {文: mp3 の base64}（~/MojiApp/make_ohvoice.py）。録音が ない 文（おうちで 書いた 本・なおした 文）だけ たんまつの よみあげ
 const ev=()=>EV??=fetch('eh/voice.json?v='+APP_VER).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>{EV=null;return{}});
+// 絵本1回進行の 文と声（公開ずみ eh/kai.json、kai_src/pub_kai.py）。本が iPad に あれば、ひらく ときに つける（保存は しない）
+let EK=null;const ek=()=>EK??=fetch('eh/kai.json?v='+APP_VER).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>{EK=null;return{}});
 // ピンポン・ファンファーレと こえを かさねない: なりはじめから w ミリびょう あとに こえを 出す（アプリの ほかの ところと おなじ 間）
 const ding=(f=chime,w=350)=>{dg=performance.now()+w;try{f()}catch(e){}};
 // こえが おわるまでの びょうを かえす。たんまつの よみあげは 0
@@ -7695,7 +7697,7 @@ async function shelf(l){const k=++shN,T=UI[l];A();ev();view('eh');if(TMV!=='eh')
 let opn=0;
 H.addEventListener('click',async e=>{const x=e.target.closest('[data-h]');if(!x)return;const l=H.lang;if(x.dataset.h==='back'){shN++;return l==='en'?enIsl():l==='ko'?koLibV():view('home')}
  if(opn||R)return;opn=1;try{const id=x.dataset.id,[b,ps]=await Promise.all([tx('readonly',t=>t.objectStore('books').get(id)),tx('readonly',t=>t.objectStore('photos').index('bookId').getAll(id))]);
-  const go=()=>tmGate()||shelf(l),M=new Map(ps.map(p=>[p.id,p]));if(b&&!$('#eh').hidden)await(b.kind==='video'?vBook(b,M,go):b.kai?kChoose(b,M,{from:+x.dataset.at,to:b.spreads.length,end:true,done:go}):play(b,M,{from:+x.dataset.at,to:b.spreads.length,end:true,done:go}))}catch(e){console.error(e)}finally{opn=0}});
+  const go=()=>tmGate()||shelf(l),M=new Map(ps.map(p=>[p.id,p]));const a=b&&(await ek())[b.lang+'|'+b.title];if(a){b.kai=a.kai;b.vo={...b.vo,...a.voice}}if(b&&!$('#eh').hidden)await(b.kind==='video'?vBook(b,M,go):b.kai?kChoose(b,M,{from:+x.dataset.at,to:b.spreads.length,end:true,done:go}):play(b,M,{from:+x.dataset.at,to:b.spreads.length,end:true,done:go}))}catch(e){console.error(e)}finally{opn=0}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-eh]');if(b)shelf(b.dataset.eh)});
 // ---- 絵本1回進行（指示書 v4 2026-12-29）。台本・こえ・絵は お話のファイルが 本の レコードに 入れる（b.kai・b.vo）。ここには 本の 中身を 書かない
 // きろくは got.coachLog.ehon に 1かい 1こ（300こ まで）。こえの ない 文は たんまつの よみあげを しない
