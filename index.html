@@ -1784,6 +1784,16 @@ body:has(#mi:not([hidden])){color-scheme:light;color:var(--ink)}main:has(>#mi:no
 .evWs{flex:0 1 380px;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:center;gap:14px}.evWs .evP{flex:0 1 285px}.evWs b{text-align:center;font-size:64px;line-height:1.1;color:#8aa3b3}.evWs .on{color:#c92f7c}
 @media(orientation:portrait){.evW{flex-direction:column}.evWp{width:min(100cqw,64cqh)}.evWs{flex:1 1 0;min-height:0;width:100%;height:auto}}
 @media(prefers-reduced-motion:reduce){.evWp svg{animation:none}}
+/* 絵本1回進行 */
+.evP img{max-width:100%;max-height:100%;min-height:0;object-fit:contain;border-radius:14px;position:absolute;inset:0;margin:auto}
+#ehV .kN{margin:0;max-width:1000px;text-align:center;font-size:clamp(20px,2.6vw,28px);font-weight:700;line-height:1.5;flex:none;max-height:26vh;overflow:auto}#ehV .kQ{font-size:clamp(22px,3vw,32px)}
+.kW{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;flex:none}.kW button{display:flex;align-items:center;gap:6px;min-height:52px;padding:0 16px;background:#fff;font-size:20px;font-weight:700}.kW svg{width:22px;height:22px}
+.kR{margin:0;text-align:center;font-size:clamp(34px,5vw,52px);font-weight:900;color:#c92f7c;flex:none;line-height:1.2}.kR small{display:block;font-size:18px;color:#23435a}
+.kH{display:flex;gap:16px;justify-content:center;flex:none;width:min(100%,940px)}.kH>*{flex:1 1 0;min-width:0}.kH button{width:100%;min-height:84px;padding:8px;border-radius:20px;background:#fff;box-shadow:0 0 0 4px #b5d3d9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:21px}.kH img{height:clamp(70px,14vh,140px);max-width:100%;object-fit:contain}
+.kE>div{display:flex;flex-direction:column;gap:8px;align-items:center}.kH .kq{width:56px;min-height:56px;border-radius:50%;font-size:28px;font-weight:900;color:#2f7d95}.kE [aria-pressed=true]{box-shadow:0 0 0 8px #e0a53a;background:#fff6dc}
+.kA{margin:0;text-align:center;font-size:22px;font-weight:700;flex:none;max-width:900px}
+.kO{position:absolute;inset:0;background:#23435acc;display:grid;place-items:center;padding:24px;z-index:5}.kO>div{background:#fff;border-radius:28px;padding:24px;max-width:760px;max-height:100%;overflow:auto;display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center}.kO img{height:150px}.kO h3{margin:0;font-size:36px}.kO p{margin:0;font-size:24px;line-height:1.7}
+.kP{width:100%;display:flex;gap:8px;justify-content:center;align-items:center;font-size:14px;color:#5b7385}.evB .kP button{min-height:44px;font-size:15px;padding:0 14px}.evB .kP [aria-pressed=true]{background:#2f7d95;color:#fff}
 /*EHONCSSEND*/
 
 /* ミニ問題 */
@@ -3434,7 +3444,7 @@ $('#pzBack')?.addEventListener('click',()=>{renderGrid();view('home')});
 {const hold=el=>{let t;el.classList.add('pzHold');const off=()=>{clearTimeout(t);el.classList.remove('hold')},on=e=>{e.preventDefault();off();el.classList.add('hold');t=setTimeout(()=>{off();otn(pzParent)},3000)};
  el.addEventListener('touchstart',on,{passive:false});el.addEventListener('touchend',off);el.addEventListener('touchcancel',off);el.onpointerdown=e=>{if(e.pointerType!=='touch')on(e)};el.onpointerup=e=>{if(e.pointerType!=='touch')off()}};
  const c=$('#pzCorner');if(c){hold(c);const h=c.parentNode.querySelector('.ptitle');if(h)hold(h)}}
-const APP_VER='2026.12.29-2';// こうしん する たび に かえる（おや よう せってい に でる）
+const APP_VER='2026.12.29-3';// こうしん する たび に かえる（おや よう せってい に でる）
 function pzParent(){const cats=Object.keys(PZ.price),st=(k,v)=>`<span class="pzSt"><button data-a="${k}" data-d="-1">−</button><b>${v}</b><button data-a="${k}" data-d="1">＋</button></span>`;
  pzModal(`<h3>おや よう せってい</h3><div class="pzPar">${coHTML()}
  <p>プリンセス <button data-a="all">ぜんいん よぶ</button><button data-a="none">さいしょに もどす</button></p>
@@ -7418,11 +7428,11 @@ async function add(files){busy=true;const bad=[];let n=0;E.classList.add('bz');
 // お話のファイル {books:[{台本…,open:[jpg の base64,…]}]}（~/MojiApp/make_ohpack.py が つくる）。おなじ 題・言語の 本には 空いている「開」と こえ（voice）だけ 足す → 何回 入れても ふえない・なにも 消さない
 async function pack(f){busy=true;let n=0,k=0,w=0;E.classList.add('bz');
  try{let j;try{j=JSON.parse(await f.text())}catch(e){}if(!Array.isArray(j?.books))throw 'お話のファイルではありません。別のファイルを選んでください';
-  const R=j.books.map(x=>[parse(JSON.stringify({...x,open:0,voice:0})),x.open||[],x.voice]),L=await tx('readonly',t=>t.objectStore('books').getAll());
-  for(const[r,op,vo]of R){say3(`入れています… ${++n} / ${R.length}`);const S=L.filter(b=>!b.kind&&b.title===r.title&&b.lang===r.lang);if(!S.length)merge(S[0]=book(),r);
+  const R=j.books.map(x=>[parse(JSON.stringify({...x,open:0,voice:0,kai:0})),x.open||[],x.voice,x.kai]),L=await tx('readonly',t=>t.objectStore('books').getAll());
+  for(const[r,op,vo,kai]of R){say3(`入れています… ${++n} / ${R.length}`);const S=L.filter(b=>!b.kind&&b.title===r.title&&b.lang===r.lang);if(!S.length)merge(S[0]=book(),r);
    for(const b of S){const ph=[];for(const[i,s]of b.spreads.entries())if(!s.open&&op[i]){const p={id:uid(),bookId:b.id,...await shrink(new Blob([Uint8Array.from(atob(op[i]),c=>c.charCodeAt())],{type:'image/jpeg'})),rot:0,crop:FULL()};ph.push(p);b.photos.push(p.id);s.open=p.id}
-    const nv=vo&&JSON.stringify(vo)!==JSON.stringify(b.vo);if(nv)b.vo=vo;
-    if(ph.length||nv){await tx('readwrite',t=>{ph.forEach(p=>t.objectStore('photos').put(p));t.objectStore('books').put(b)});ph.length?k++:w++}}}
+    const mg=vo&&{...b.vo,...vo},nv=vo&&JSON.stringify(mg)!==JSON.stringify(b.vo),nk=kai&&JSON.stringify(kai)!==JSON.stringify(b.kai);if(nv)b.vo=mg;if(nk)b.kai=kai;
+    if(ph.length||nv||nk){await tx('readwrite',t=>{ph.forEach(p=>t.objectStore('photos').put(p));t.objectStore('books').put(b)});ph.length?k++:w++}}}
   await list();say3(k?`${k}本を入れました`:w?`${w}本に声を入れました`:'もう全部入っています')}
  catch(e){await list().catch(()=>{});fail(e)}finally{busy=false;E.classList.remove('bz')}}
 const savP=async(p,ch)=>{const n={...p,...ch};await tx('readwrite',t=>{t.objectStore('photos').put(n)});Object.assign(p,ch);await thumb(p)};
@@ -7462,6 +7472,7 @@ const ding=(f=chime,w=350)=>{dg=performance.now()+w;try{f()}catch(e){}};
 // こえが おわるまでの びょうを かえす。たんまつの よみあげは 0
 async function speak(t){hush();t=t?.trim();if(!t||!R)return 0;const l=R.b.lang,n=spN;
  try{const v=R.b.vo?.[t]||(await ev())[l]?.[t];if(v){const c=A(),d=await c.decodeAudioData(Uint8Array.from(atob(v),x=>x.charCodeAt(0)).buffer);if(n!==spN)return 0;const s=c.createBufferSource(),w=Math.max(0,dg-performance.now())/1e3;s.buffer=d;s.connect(c.destination);s.start(c.currentTime+w);vAll.push(s);return w+d.duration}}catch(e){console.error(e)}
+ if(R.kai)return 0;
  if(n===spN)spT=setTimeout(()=>{try{utt=new SpeechSynthesisUtterance(t);utt.lang={en:'en-US',ja:'ja-JP',ko:'ko-KR'}[l];utt.rate=.85;const v=vo(l);if(v)utt.voice=v;speechSynthesis.speak(utt)}catch(e){}},80);return 0}
 // せいかいの こえが おわってから つぎへ（みじかい こえ・たんまつの よみあげは 1.8びょう）
 const after=(p,f)=>{const r=R,k=r.k,go=()=>R===r&&r.k===k&&f(),z=setTimeout(go,1800);p.then(d=>{if(d>1.5){clearTimeout(z);setTimeout(go,d*1e3+300)}})};
@@ -7537,8 +7548,8 @@ V.addEventListener('click',e=>{const x=e.target.closest('[data-v]');if(!x||!R)re
  else if(v==='opn'){ding();step('open')}
  else if(v==='ch'){if(V.querySelector('.evQ .e-ok'))return;const i=+x.dataset.i;if(i!==R.s.quiz.answer){x.classList.add('e-no');return speak(T.no)}
   x.classList.add('e-ok');ding();after(speak(T.yes+' '+(R.s.quiz.choices[i].label||'')),()=>step('tap'))}
- else step(v)});
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&R){hush();if(rc||clip||R.ask){const m=R.st==='mimic';recOff();if(m)step('mimic'),hush()}}});
+ else if(v.startsWith('k-'))kTap(v,x);else step(v)});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&R){R.tk++;hush();if(rc||clip||R.ask){const m=R.st==='mimic';recOff();if(m)step('mimic'),hush()}}});
 
 E.addEventListener('input',e=>{const f=e.target.dataset.f;if(!f||!B)return;const v=e.target.value,[i,k,n]=f.split('.');
  if(f==='title'||f==='lang')B[f]=v;else if(f==='cover')B.cover.read=v;else if(k==='l')B.spreads[i].quiz.choices[n].label=v;else if(k==='ans')B.spreads[i].quiz.answer=+v;else B.spreads[i][k]=v;
@@ -7664,8 +7675,55 @@ async function shelf(l){const k=++shN,T=UI[l];A();ev();view('eh');if(TMV!=='eh')
 let opn=0;
 H.addEventListener('click',async e=>{const x=e.target.closest('[data-h]');if(!x)return;const l=H.lang;if(x.dataset.h==='back'){shN++;return l==='en'?enIsl():l==='ko'?koLibV():view('home')}
  if(opn||R)return;opn=1;try{const id=x.dataset.id,[b,ps]=await Promise.all([tx('readonly',t=>t.objectStore('books').get(id)),tx('readonly',t=>t.objectStore('photos').index('bookId').getAll(id))]);
-  const go=()=>tmGate()||shelf(l),M=new Map(ps.map(p=>[p.id,p]));if(b&&!$('#eh').hidden)await(b.kind==='video'?vBook(b,M,go):play(b,M,{from:+x.dataset.at,to:b.spreads.length,end:true,done:go}))}catch(e){console.error(e)}finally{opn=0}});
+  const go=()=>tmGate()||shelf(l),M=new Map(ps.map(p=>[p.id,p]));if(b&&!$('#eh').hidden)await(b.kind==='video'?vBook(b,M,go):b.kai?kChoose(b,M,{from:+x.dataset.at,to:b.spreads.length,end:true,done:go}):play(b,M,{from:+x.dataset.at,to:b.spreads.length,end:true,done:go}))}catch(e){console.error(e)}finally{opn=0}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-eh]');if(b)shelf(b.dataset.eh)});
+// ---- 絵本1回進行（指示書 v4 2026-12-29）。台本・こえ・絵は お話のファイルが 本の レコードに 入れる（b.kai・b.vo）。ここには 本の 中身を 書かない
+// きろくは got.coachLog.ehon に 1かい 1こ（300こ まで）。こえの ない 文は たんまつの よみあげを しない
+const kLog=()=>{const g=coLog();if(!Array.isArray(g.ehon))g.ehon=[];return g.ehon},kSv=r=>{if(!r.log)return;try{const L=kLog();if(!L.includes(r.log))L.push(r.log);if(L.length>300)L.splice(0,L.length-300);save()}catch(e){console.error(e)}};
+const kImg=(s,a='')=>s?`<img src="data:image/webp;base64,${s}" alt="${esc(a)}">`:'';
+function kChoose(b,P,o){begin({b,P,i:-1,kai:b.kai,...o});const r=R;r.k++;
+ V.innerHTML=`${vHead()}<div class="evP"></div><p class="evT">${esc(b.title)}</p><div class="evB"><button data-v="k-go" class="m">${IC.next}いっしょに あそぶ</button><button data-v="k-free">じゆうに よむ</button></div>`;
+ r.kFree=()=>{R=null;hush();play(b,P,o);R.bg=r.bg};
+ draw(P.get(b.cover.photo||b.spreads[0]?.open),1600).then(c=>R===r&&r.st==null&&V.querySelector('.evP')?.append(c)).catch(e=>console.error(e))}
+function kStart(){const r=R,K=r.kai;let L=[];try{L=kLog().filter(x=>x&&x.kai===K.id)}catch(e){}
+ const lv=[...L].reverse().find(x=>x.level)?.level||'ok',n=L.length,P=[[0,1],[2,0],[1,2]],N=K.after.length;
+ r.lv=lv;r.log=PV?null:{at:new Date().toISOString(),kai:K.id,book:r.b.id,lang:r.b.lang,answered:[],after:lv==='easy'?[0,1,2].map(i=>(i+n)%N):P[n%3],emo:[],help:[],write:{},stop:'cover',end:false,level:null};
+ const A=r.log?.after||(lv==='easy'?[0,1,2]:P[n%3]);
+ r.S=[['cover'],...K.scenes.flatMap((_,i)=>[['scene',i],['q',i]]),...A.map(i=>['after',i]),['emo'],...K.write.map((_,i)=>['write',i]),['end']];r.j=0;kShow()}
+function kNext(){const r=R;r.j++;if(tmDue()&&r.S[r.j]?.[0]!=='end')return stop();kShow()}
+// 文を じゅんに よむ。画面が かわったら とまる
+function kSay(list){const r=R,k=r.k,t=++r.tk;r.say=list;const go=async i=>{if(R!==r||r.k!==k||r.tk!==t||i>=list.length)return;const d=await speak(list[i]);if(R===r&&r.k===k&&r.tk===t)setTimeout(()=>go(i+1),d*1e3+450)};r.tk=t;hush();go(0)}
+async function kShow(){const r=R,K=r.kai,[st,i]=r.S[r.j],k=++r.k;r.tk??=0;r.tk++;hush();recOff();r.st='k';r.kst=st;if(r.log){r.log.stop=st+(i??'');kSv(r)}
+ const B1=(v,t,m,ic)=>`<button data-v="${v}"${m?' class="m"':''}>${ic?IC[ic]:''}${t}</button>`,ag=B1('k-again','もういちど きく',0,'spk');
+ const sc=st==='scene'||st==='q'?i:st==='after'||st==='emo'?K.scenes.length-1:null,pic=sc!=null&&(K.scenes[sc].img?kImg(K.scenes[sc].img):null);
+ const hints=H=>`<div class="kH">${H.map((h,n)=>`<button data-v="k-hint" data-i="${n}">${kImg(h.img)}<b>${esc(h.t)}</b></button>`).join('')}</div>`;
+ let top='<div class="evP"></div>',mid='',bt='',say=[];
+ if(st==='cover'){say=[r.b.title];mid=`<p class="evT">${esc(r.b.title)}</p>`;bt=ag+B1('k-next','はじめる',1,'next')}
+ else if(st==='scene'){const S=K.scenes[i];say=[S.n,S.r,K.say];mid=`<p class="kN">${esc(S.n)}</p><div class="kW">${S.kw.map(w=>`<button data-v="k-word" data-w="${esc(w)}">${IC.spk}${esc(w)}</button>`).join('')}</div><p class="kR">${esc(S.r)}<small>${esc(K.say)}</small></p>`;bt=ag+B1('k-next','つぎへ',1,'next')}
+ else if(st==='q'||st==='after'){const S=st==='q'?K.scenes[i]:K.after[i],H=S.h||[];r.Q=S;say=[S.q,...(r.lv==='hard'?H.map(h=>h.t):[])];
+  mid=`<p class="kN kQ">${esc(S.q)}</p>${H.length?(r.lv==='easy'?B1('k-show','ヒント'):hints(H)):''}<p class="kA" hidden></p>`;bt=ag+B1('k-said','いえた！',1)+B1('k-next','つぎへ',0,'next')}
+ else if(st==='emo'){const E=K.emo;say=[E.q];r.Q=E;mid=`<p class="kN kQ">${esc(E.q)}</p><div class="kH kE">${E.ids.map(id=>{const m=K.emotions[id];return`<div><button data-v="k-emo" data-id="${id}" aria-pressed="false">${kImg(m.face,m.ja)}<b>${esc(m.ja)}</b></button><button class="kq" data-v="k-help" data-id="${id}" aria-label="${esc(m.ja)}の いみ">？</button></div>`}).join('')}</div><p class="kA">${esc(K.own)}</p>`;say.push(K.own);bt=ag+B1('k-said','いえた！',1)+B1('k-next','つぎへ',0,'next')}
+ else if(st==='write')return kWrite(i);
+ else{if(r.log){r.log.end=true;kSv(r)}note(r,p=>({at:0,stamps:p.stamps+1,lastRead:tmKey()}));say=[K.end];
+  mid=`<div class="evS">${STAR}<b>${esc(K.end)}</b></div>`;bt=B1('k-redo','もういちど')+B1('stop','ほんだなへ もどる',1,'next')+(r.log?`<div class="kP">おうちの人へ：${[['easy','簡単'],['ok','ちょうど'],['hard','難しい']].map(([v,t])=>`<button data-v="k-lv" data-l="${v}">${t}</button>`).join('')}</div>`:'')}
+ V.innerHTML=`${vHead()}${top}${mid}<div class="evB">${bt}</div>`;if(st==='end')ding(fanfare,1200);
+ if(pic)V.querySelector('.evP').innerHTML=pic;else{const id=st==='cover'||st==='end'?r.b.cover.photo||r.b.spreads[0]?.open:r.b.spreads[sc]?.open,p=r.P.get(id),c=p&&await draw(p,1600).catch(()=>null);if(R!==r||r.k!==k)return;if(c)V.querySelector('.evP').append(c)}
+ kSay(say)}
+async function kWrite(n){const r=R,K=r.kai,k=r.k,{c,w,t,img}=K.write[n];r.say=[t,c];
+ V.innerHTML=`${vHead()}<p class="evT">${esc(t)}</p><div class="evW"><div class="evWp"><canvas aria-label="${c}"></canvas></div><div class="evWs"><div class="evP">${kImg(img,w)}</div><b>${[...w].map(x=>`<span class="${x===c?'on':''}">${x}</span>`).join('')}</b></div></div><div class="evB">${`<button data-v="k-again">${IC.spk}もういちど きく</button><button data-v="wd">${UI.ja.wd}</button><button data-v="we">${UI.ja.we}</button><button data-v="k-skip" class="m">${IC.next}とばす</button>`}</div>`;
+ const on=()=>R===r&&r.k===k,done=v=>{if(r.log){r.log.write[c]=v;kSv(r)}};
+ r.W=KOT.trPad(V.querySelector('.evWp canvas'),KOT.tRef(c),11.5,on,()=>{ding();V.querySelector('.evWp').insertAdjacentHTML('beforeend',STAR);done('done');if(!r.exit&&!got.h.includes(c)){got.h.push(c);save()}speak(c);setTimeout(()=>on()&&kNext(),1900)});
+ r.skip=()=>{done('skip');kNext()};r.W.demo();kSay(r.say)}
+function kTap(v,x){const r=R,K=r.kai,id=x.dataset.id,add=(a,y)=>{if(r.log&&!a.includes(y)){a.push(y);kSv(r)}};
+ if(v==='k-go')kStart();else if(v==='k-free')r.kFree();else if(v==='k-next')kNext();else if(v==='k-redo')kStart();
+ else if(v==='k-again')kSay(r.say);else if(v==='k-skip')r.skip();
+ else if(v==='k-word')kSay([x.dataset.w]);else if(v==='k-hint')kSay([r.Q.h[x.dataset.i].t]);
+ else if(v==='k-show'){x.outerHTML=`<div class="kH">${r.Q.h.map((h,n)=>`<button data-v="k-hint" data-i="${n}">${kImg(h.img)}<b>${esc(h.t)}</b></button>`).join('')}</div>`}
+ else if(v==='k-said'){const a=V.querySelector('.kA');add(r.log?.answered||[],r.log?.stop);if(r.kst!=='emo'){a.hidden=false;a.textContent=r.Q.m;kSay([r.Q.m])}else{a.textContent=K.praise;kSay([K.praise])}x.hidden=true}
+ else if(v==='k-emo'){const on=x.getAttribute('aria-pressed')!=='true';x.setAttribute('aria-pressed',on);if(on){add(r.log?.emo||[],id);const t=r.Q.back[id];V.querySelector('.kA').textContent=t;kSay([t])}else hush()}
+ else if(v==='k-help'){add(r.log?.help||[],id);const t=K.emotions[id].help;V.insertAdjacentHTML('beforeend',`<div class="kO" role="dialog"><div>${kImg(K.emotions[id].face)}<h3>${esc(K.emotions[id].ja)}</h3><p>${esc(t)}</p><div class="evB"><button data-v="k-re" data-id="${id}">${IC.spk}もういちど きく</button><button data-v="k-close" class="m">もどる</button></div></div></div>`);kSay([t]);r.say=[r.Q.q]}
+ else if(v==='k-re'){kSay([K.emotions[id].help]);r.say=[r.Q.q]}else if(v==='k-close'){r.tk++;hush();V.querySelector('.kO').remove()}
+ else if(v==='k-lv'){if(r.log){r.log.level=x.dataset.l;kSv(r)}for(const b of V.querySelectorAll('.kP button'))b.setAttribute('aria-pressed',b===x)}}
 window.ehParent=()=>{$('#pzO').hidden=true;E.hidden=false;E.scrollTop=0;msg='';html(MS);list().catch(fail)};
 window.EH_T={VD,picFind,vBook,now:()=>R,yp:()=>vp,ytId,vCheck,shelf,items,wWord,play,stop,parse,merge,assign,auto,rotCrop,spread,slotOf,draw,tx,cat};// ehon_src/test_ehon.js が つかう
 }
