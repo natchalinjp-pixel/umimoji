@@ -1731,6 +1731,55 @@ body:has(#mi:not([hidden])){color-scheme:light;color:var(--ink)}main:has(>#mi:no
 .miCo{position:absolute;left:50%;top:46%;width:52px;height:52px;margin:-26px}.miCo svg{width:100%;height:100%}.miF{position:absolute;top:-60px;font-style:normal;animation:tmFall 4s linear infinite;pointer-events:none}.miF.b{top:auto;bottom:-60px;animation-name:miUp}@keyframes miUp{to{transform:translateY(-120vh)}}
 @media(prefers-reduced-motion:reduce){.miB,.miS i{animation:none!important}.miF{display:none}}
 /*MICSSEND*/
+/*FYCSS*/
+#fy{position:fixed;inset:0;z-index:30;overflow:hidden;color:#16305f;font-weight:800}
+#fy[hidden]{display:none}
+#fy{background:#dfe8fb}.fyBg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 75%}
+.fyS{position:absolute;inset:0;pointer-events:none}
+.fyS i{position:absolute;top:-20px;width:var(--z);height:var(--z);border-radius:50%;background:#fff;opacity:.85;animation:fyFall var(--t) linear var(--d) infinite}
+@keyframes fyFall{to{transform:translate(30px,105vh)}}
+@media (prefers-reduced-motion:reduce){.fyS{display:none}.fyMic i{animation:none!important}}
+.fyT{position:absolute;top:max(10px,env(safe-area-inset-top));left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;z-index:2}
+.fyT>span{width:90px}
+.fyN,#fy .fyX{font:inherit;font-size:24px;border:4px solid #fff;border-radius:999px;padding:10px 26px;color:#fff;background:linear-gradient(#6db4ee,#3d7fc4);box-shadow:0 4px 0 #2b5c94}
+.fyN{background:linear-gradient(#e26a72,#b83a4a);box-shadow:0 4px 0 #84212f;align-self:center}
+.fyD{background:rgba(22,48,95,.55);border-radius:999px;padding:2px 14px}
+.fyD i{font-style:normal;font-size:30px;color:#fff;opacity:.55;margin:0 4px}.fyD .d{color:#ffd34d;opacity:1}.fyD .n{opacity:1;text-shadow:0 0 10px #2b5c94}
+.fyM{position:absolute;inset:70px 12px 0;display:flex;align-items:flex-end;gap:14px}
+#fy{--pw:min(26vw,36vh)}.fyP{width:var(--pw);height:auto;flex:none}.fyP[src*="kutsushita"],.fyP[src*="-zen"]{width:calc(var(--pw)*1.28)}
+.fyB{flex:1;min-width:0;max-height:100%;overflow:auto;display:flex;flex-direction:column;gap:14px;padding:16px;border-radius:30px;background:rgba(255,255,255,.74);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:3px solid #fff;box-shadow:0 8px 30px rgba(40,70,130,.2);align-self:center}
+.fyM.wide{--pw:min(17vw,24vh)}
+.fyB{word-break:keep-all;overflow-wrap:anywhere}
+.fyQ,.fyH{margin:0;text-align:center;font-size:clamp(28px,4vw,44px);line-height:1.45}
+.fyR{display:flex;flex-wrap:wrap;justify-content:center;gap:22px}
+.fyC{font:inherit;color:inherit;display:flex;flex-direction:column;align-items:center;gap:6px;width:min(200px,28vw);padding:12px 8px;border:5px solid #fff;border-radius:26px;background:linear-gradient(#fff,#e8f2ff);box-shadow:0 6px 0 #a9c4e6;font-size:clamp(18px,2.4vw,26px)}
+.fyC img{width:100%;height:min(150px,20vh);object-fit:contain}
+.fyC small{font-size:.75em;font-weight:700}
+.fyC.lit{border-color:#ffc23d;box-shadow:0 0 0 6px #ffe39a,0 6px 0 #a9c4e6;transform:translateY(-4px)}
+.fyC.ok{border-color:#ffb400;background:#fff6cf}
+.fyZ{width:min(320px,40vw)}.fyIn{display:flex;flex-wrap:wrap;gap:4px;min-height:52px}.fyIn img{width:48px;height:48px}
+.fyNow{display:flex;justify-content:center;align-items:center;gap:14px;font-size:30px}.fyNow img{height:min(150px,20vh)}
+.fyPic{position:relative;align-self:center;max-width:100%}.fyPic img{display:block;max-width:100%;max-height:52vh;border-radius:22px;border:5px solid #fff}
+.fyTwo{display:flex;gap:12px;justify-content:center}.fyTwo .fyPic{flex:1}.fyTwo img{width:100%}
+.fyHit{position:absolute;background:transparent;border:0;border-radius:24px}.fyHit.ok{border:6px solid #ffc23d;box-shadow:0 0 18px #ffe39a}
+.fyA{display:flex;flex-direction:column;align-items:center;gap:8px}
+.fyMic{position:relative;width:130px;height:130px;border-radius:50%;border:6px solid #fff;background:linear-gradient(#e26a72,#b83a4a);box-shadow:0 6px 0 #84212f}
+.fyMic svg{width:70px;height:70px}
+.fyMic i{position:absolute;inset:-6px;border-radius:50%;border:5px dotted #fff;opacity:0;pointer-events:none}
+.fyMic.on i{animation:fyRing 1.6s ease-out infinite}.fyMic.on i+i{animation-delay:.8s}
+@keyframes fyRing{from{transform:scale(1);opacity:1}to{transform:scale(1.7);opacity:0}}
+.fyHint{margin:0;font-size:22px}.fyHeard{text-align:center;min-height:0}
+.fyCh{display:inline-flex;align-items:center;gap:10px;padding:8px 22px;border-radius:999px;background:#fff;font-size:28px}.fyCh img{height:70px}
+.brr .fyP{animation:fyBrr .18s linear infinite}@keyframes fyBrr{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+.fyL{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;padding:6px}
+.fyL .fyK:nth-child(even){transform:translateY(16px)}
+.fyK{font:inherit;color:#3d7fc4;display:flex;flex-direction:column;align-items:center;min-height:96px;border:4px solid #fff;border-radius:50%/40%;background:#eef6ff;font-size:40px;line-height:1.1;padding:6px}
+.fyK b{font-size:18px;color:#16305f}.fyK small{font-size:13px;color:#16305f}
+.fyK.on{background:linear-gradient(#ffe9a0,#ffc23d);color:#fff;box-shadow:0 0 16px #ffd34d}.fyK:disabled{opacity:.45}
+.fyWin{font-size:110px;text-align:center;line-height:1;color:#ffc23d;text-shadow:0 0 30px #ffe39a}
+@media (orientation:portrait){.fyM{flex-direction:column-reverse;align-items:center}.fyB{align-self:stretch;flex:0 1 auto;margin-bottom:auto}.fyM{--pw:min(36vw,21vh)}.fyM.wide{--pw:min(28vw,15vh)}.fyL{grid-template-columns:repeat(3,1fr)}.fyTwo{flex-direction:column}}
+.fyPh{margin:0 auto;padding:12px 12px 4px;background:#fff;border:6px solid #c99a62;border-radius:14px;text-align:center}.fyPh img{border:0;border-radius:6px}.fyPh figcaption{font-size:22px}
+/*FYCSSEND*/
 /*EHONCSS*/
 #ehP{position:fixed;inset:0;z-index:63;overflow:auto;-webkit-overflow-scrolling:touch;background:#f3f6fa;color:#34435a;color-scheme:light;font-size:17px;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 #ehP .ehW{max-width:1000px;margin:0 auto;padding:12px 16px 80px}
@@ -2333,6 +2382,7 @@ body:has(#shop:not([hidden])) #bgb{right:18px;width:56px}
   <div id="koV"></div>
  </section>
 <section id="eh" class="wrap" hidden></section>
+<section id="fy" hidden></section>
 <section id="hs" class="wrap" hidden>
   <div class="top"><button class="back" id="hsBack">Back</button><div class="duP" id="hsD"></div><span style="width:150px"></span></div>
   <div id="hsV"></div>
@@ -2436,7 +2486,7 @@ function renderGrid(){$('#rwBox').classList.toggle('lk',!PV&&got.ul!==today());i
  $('#pzn').textContent=`${got.pc} / 10`;$('#wltN').textContent=got.coin;$('#shn').textContent=got.coin;$('#ksn').textContent=`${(got.ko||[]).length} / ${KS.length}`;
 }
 // ひらがな・カタカナ（isl jh・jk）の「ホーム」は ステージ がめん。もじひょう から もどった とき は もじひょう の ところ へ
-function view(v){v=tmGo(miGo(v));let fr=0;if(v==='home'&&/^j[hk]$/.test(isl)){if(tmDue())goIsl('ja');else{fr=$('#practice').hidden?1:2;kiEn=0;sk=mode;renderStg();v='stg'}}for(const s of['nk','hello','home','mi','ng','practice','stg','puzzle','game','dsel','dplay','kise','ew','nb','mr','nmg','yb','ybg','ki','shop','room','pzg','en','du','hs','pz','fl','tk','wl','dw','cm','kn','kz','sj','oy','ko','hn','kc','eh'])$('#'+s).hidden=v!==s;$(v==='ko'?'#ko':v==='mi'?'#mi':'#home').prepend($('#sea'));$('#wlt').hidden=$('#bgb').hidden=v==='nk'||v==='hello'||v==='ki'||v==='fl'||v==='tk'||v==='wl'||v==='dw'||v==='cm'||v==='kn'||v==='kz'||v==='oy'||v==='ng'||/^(dplay|ew|nb|mr|nmg|hn|kc|eh)$/.test(v);scrollTo(0,0);if(fr>1)$('#sgFree').scrollIntoView();if(fr)stick();try{bgm({hello:'home',home:'home',mi:'home',kise:'kise',shop:'kise',room:'room',pz:'kise',wl:'off',dw:'off'}[v]||'game')}catch(e){}}
+function view(v){v=tmGo(miGo(v));let fr=0;if(v==='home'&&/^j[hk]$/.test(isl)){if(tmDue())goIsl('ja');else{fr=$('#practice').hidden?1:2;kiEn=0;sk=mode;renderStg();v='stg'}}for(const s of['nk','hello','home','mi','ng','practice','stg','puzzle','game','dsel','dplay','kise','ew','nb','mr','nmg','yb','ybg','ki','shop','room','pzg','en','du','hs','pz','fl','tk','wl','dw','cm','kn','kz','sj','oy','ko','hn','kc','eh','fy'])$('#'+s).hidden=v!==s;$(v==='ko'?'#ko':v==='mi'?'#mi':'#home').prepend($('#sea'));$('#wlt').hidden=$('#bgb').hidden=v==='nk'||v==='hello'||v==='ki'||v==='fl'||v==='tk'||v==='wl'||v==='dw'||v==='cm'||v==='kn'||v==='kz'||v==='oy'||v==='ng'||/^(dplay|ew|nb|mr|nmg|hn|kc|eh)$/.test(v);scrollTo(0,0);if(fr>1)$('#sgFree').scrollIntoView();if(fr)stick();try{bgm({hello:'home',home:'home',mi:'home',kise:'kise',shop:'kise',room:'room',pz:'kise',wl:'off',dw:'off'}[v]||'game')}catch(e){}}
 
 // パズル: なぞり成功10回でピース1まい、ピース10まいで え が かんせい
 // えは PUZ の じゅんばん（ぜんぶ かんせいしたら ピースは おしまい、リプレイ だけ）
@@ -3443,7 +3493,7 @@ $('#pzBack')?.addEventListener('click',()=>{renderGrid();view('home')});
 {const hold=el=>{let t;el.classList.add('pzHold');const off=()=>{clearTimeout(t);el.classList.remove('hold')},on=e=>{e.preventDefault();off();el.classList.add('hold');t=setTimeout(()=>{off();otn(pzParent)},3000)};
  el.addEventListener('touchstart',on,{passive:false});el.addEventListener('touchend',off);el.addEventListener('touchcancel',off);el.onpointerdown=e=>{if(e.pointerType!=='touch')on(e)};el.onpointerup=e=>{if(e.pointerType!=='touch')off()}};
  const c=$('#pzCorner');if(c){hold(c);const h=c.parentNode.querySelector('.ptitle');if(h)hold(h)}}
-const APP_VER='2026.12.29-5';// こうしん する たび に かえる（おや よう せってい に でる）
+const APP_VER='2026.12.30-1';// こうしん する たび に かえる（おや よう せってい に でる）
 function pzParent(){const cats=Object.keys(PZ.price),st=(k,v)=>`<span class="pzSt"><button data-a="${k}" data-d="-1">−</button><b>${v}</b><button data-a="${k}" data-d="1">＋</button></span>`;
  pzModal(`<h3>おや よう せってい</h3><div class="pzPar">${coHTML()}
  <p>プリンセス <button data-a="all">ぜんいん よぶ</button><button data-a="none">さいしょに もどす</button></p>
@@ -3457,9 +3507,11 @@ function pzParent(){const cats=Object.keys(PZ.price),st=(k,v)=>`<span class="pzS
   <p>Watch &amp; Learn <button data-a="wl">🎬 どうが の せってい</button></p>
  ${(x=>`<p>English words found: ${x.n} / ${x.all}<br>にがて（weak）: ${x.weak.join(', ')||'なし'}</p>`)(hsStat())}
  <p>動画絵本 <button data-a="eh">📚 動画絵本の追加</button><small>登録した本は この iPad の中だけ。Safariの データを 消すと 登録した本も 消えます</small></p>
+ <details><summary>ふゆの 写真の出典（Wikimedia Commons・小さくして使用）</summary><small>かえる: Famartin, CC BY-SA 4.0／くま: ForestWander, CC BY-SA 3.0 US／てんとうむし: Gilles San Martin, CC BY-SA 2.0／小鳥（White-throated sparrow）: Rhododendrites, CC BY-SA 4.0／ペンギン: Mtpaley, CC BY-SA 4.0／シロクマ: Terry Debruyne, U.S. Fish and Wildlife Service, パブリックドメイン／アザラシ: NOAA, パブリックドメイン</small></details>
+ <p>マイク会話（ふゆ） <button data-a="fym">${got.fyMic===0?'切っています（押すと入れる）':'入っています（押すと切る）'}</button><button data-a="fyt">マイクのためし</button> <span id="fyTo">${(window.SpeechRecognition||window.webkitSpeechRecognition)?'この端末で使えます':'この端末では使えません'}${got.fyErr?'／前回のエラー：'+got.fyErr:''}</span><small>マイクを使うと、声はAppleなどの音声認識サービスに送られることがあります。アプリは声も聞き取った言葉も保存しません。切ると、絵を選ぶ形で同じ会話が進みます</small></p>
  <p>しんちょく <button data-a="mv">📦 しんちょくを うつす</button></p>
  <p>バージョン ${APP_VER} <span id="swU"></span></p></div><div class="row"><button class="go pzX">とじる</button></div>`);
- swDraw();window.swChk?.();$('#pzOV .pzPar').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,d=+b.dataset.d||0;if(['none','nreset','inone'].includes(a)&&!b.dataset.ok){const o=b.textContent;b.dataset.ok=1;b.textContent='ほんとうに もどす？（もういちど おす）';setTimeout(()=>{delete b.dataset.ok;b.textContent=o},4000);return}if(a==='mv')return mvOpen();if(a==='eh')return ehParent();if(a==='upd'){b.textContent='こうしん しています…';return swGo()}if(a==='wl')return wlParent();if(a==='tm')return tmParent();if(a==='miK')return miAdult();if(a==='miL'||a==='miR')miSet(a);
+ swDraw();window.swChk?.();$('#pzOV .pzPar').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,d=+b.dataset.d||0;if(['none','nreset','inone'].includes(a)&&!b.dataset.ok){const o=b.textContent;b.dataset.ok=1;b.textContent='ほんとうに もどす？（もういちど おす）';setTimeout(()=>{delete b.dataset.ok;b.textContent=o},4000);return}if(a==='fyt')return FY.test($('#fyTo'));if(a==='fym'){if(got.fyMic===0)delete got.fyMic;else got.fyMic=0;save();b.textContent=got.fyMic===0?'切っています（押すと入れる）':'入っています（押すと切る）';return}if(a==='mv')return mvOpen();if(a==='eh')return ehParent();if(a==='upd'){b.textContent='こうしん しています…';return swGo()}if(a==='wl')return wlParent();if(a==='tm')return tmParent();if(a==='miK')return miAdult();if(a==='miL'||a==='miR')miSet(a);
   if(a==='all')got.pz=PZ.p.map(p=>p.id);if(a==='none'){got.pz=PZ.p.filter(p=>p.start).map(p=>p.id);got.pzSeen=[...got.pz];got.pzNt=null;delete got.pzNew}
   if(a==='c50'||a==='c100'){got.coin+=a==='c50'?50:100;$('#wltN').textContent=got.coin}
   if(a==='b')got.pzB=Math.max(0,(got.pzB??PZ.base)+d*10);
@@ -7159,6 +7211,7 @@ var MGM={date:{n:'きょうの ひづけ',i:'📅',v:'practice',c:'#ffd0e4'},
  h:{l:'ja',n:'もじれんしゅう',i:'あ',v:'practice',tr:1,c:'#bfe6ff'},k:{l:'ja',n:'カタカナ れんしゅう',i:'ア',v:'practice',tr:1,c:'#bfe6ff'},ki:{l:'ja',n:'きいて えらぼう',i:'👂',v:'ki',ls:1,c:'#bfe6ff'},dt:{l:'ja',n:'てんつなぎ',i:'<img src="ja/jp-hoshi.webp" alt="" style="width:1.15em;height:1.15em;vertical-align:-.15em;object-fit:contain">',v:'dplay',c:'#bfe6ff'},mr:{l:'ja',n:'まるの もじ',i:'<img src="ja/jp-kujira.webp" alt="" style="width:1.15em;height:1.15em;vertical-align:-.15em;object-fit:contain">',v:'mr',c:'#bfe6ff'},ew:{l:'ja',n:'ことばと え',i:'<img src="ja/jp-saru.webp" alt="" style="width:1.15em;height:1.15em;vertical-align:-.15em;object-fit:contain">',v:'ew',c:'#bfe6ff'},nb:{l:'ja',n:'ことば ならべ',i:'<img src="ja/jp-kuma.webp" alt="" style="width:1.15em;height:1.15em;vertical-align:-.15em;object-fit:contain">',v:'nb',c:'#bfe6ff'},nm:{l:'ja',n:'にている もじ',i:'<img src="ko/kr-word-nun.webp" alt="" style="width:1.15em;height:1.15em;vertical-align:-.15em;object-fit:contain">',v:'nmg',c:'#bfe6ff'},yb:{l:'ja',n:'ようびの ゲーム',i:'🗓️',v:'ybg',ls:1,c:'#bfe6ff'},
  lt:{l:'en',n:'ABC なぞり',i:'Aa',v:'practice',tr:1,c:'#c8f1cf'},wt:{l:'en',n:'Word Tracing',i:'✏️',v:'practice',tr:1,c:'#c8f1cf'},kia:{l:'en',n:'ABC Listen & Choose',i:'🔤',v:'ki',ls:1,c:'#c8f1cf'},fl:{l:'en',n:'Find the Letters!',i:'🔎',v:'fl',ls:1,c:'#c8f1cf'},hs:{l:'en',n:'Where Are You?',i:'🎁',v:'hs',fun:1,c:'#c8f1cf'},du:{l:'en',n:'Dress Up!',i:'👗',v:'du',fun:1,c:'#c8f1cf'},
  listen:{l:'ko',n:'듣고 골라요',i:'🎧',v:'ko',ls:1,c:'#dccbf7'},same:{l:'ko',n:'같은 글자 찾기',i:'🔍',v:'ko',c:'#dccbf7'},piece:{l:'ko',n:'조각 맞추기',i:'🧩',v:'ko',c:'#dccbf7'},dress:{l:'ko',n:'프린세스 옷 입히기',i:'👑',v:'ko',fun:1,c:'#dccbf7'},sound:{l:'ko',n:'소리 놀이',i:'🔔',v:'ko',ls:1,c:'#dccbf7'},magic:{l:'ko',n:'글자 마법',i:'🪄',v:'ko',c:'#dccbf7'},write:{l:'ko',n:'글자 따라 쓰기',i:'✏️',v:'ko',tr:1,c:'#dccbf7'},mal:{l:'ko',n:'말놀이',i:'💬',v:'ko',ls:1,c:'#dccbf7'},
+ fy:{l:'fy',n:'ふゆ',i:'<img src="ja/jp-yuki.webp" alt="" style="width:1.3em;height:1.3em;vertical-align:-.25em">',v:'fy',c:'#dbeaff'},
  kn:{l:'n',n:'きいて すうじを えらぼう',i:'🔢',v:'kn',c:'#ffd0e4'},nk:{l:'n',n:'パターンネックレス',i:'<img src="nk/bead-heart_v1_20261223.webp" alt="" style="width:1.3em;height:1.3em;vertical-align:-.25em">',v:'nk',c:'#ffd9ea'},ng:{l:'n',n:'ながさと じゅんばん',i:'<img src="ng/length-ribbon_v1_20261223.webp" alt="" style="width:1.2em;height:1.2em;vertical-align:-.2em">',v:'ng',c:'#cfeef5'},hn:{l:'n',n:'かくれた かず',i:'<img src="hn/hidden-clam_v1_20261223.webp" alt="" style="width:1.2em;height:1.2em;vertical-align:-.2em">',v:'hn',c:'#cdeee9'},kc:{l:'n',n:'貝殻コインのおみせ',i:'<img src="kc/shop-coin5_v1_20261223.webp" alt="" style="width:1.2em;height:1.2em;vertical-align:-.2em">',v:'kc',c:'#ffe6b8'},kz:{l:'n',n:'かずの ほうせき',i:'💎',v:'kz',c:'#ffe7a8'},tk:{l:'n',n:'なんじかな？',i:'⏰',v:'tk',c:'#ffe7a8'},oy:{l:'n',n:'おやつを わけよう',i:'<img src="oy/snack-cake_v2_20261223.webp" alt="" style="width:1.15em;height:1.15em;vertical-align:-.15em">',v:'oy',c:'#ffd3c4'},cm:{l:'n',n:'どっちが おおい？',i:'<img src="cm/compare-shell_v1_20261223.webp" alt="" style="width:1.15em;height:1.15em;vertical-align:-.15em">',v:'cm',c:'#ffd0e4'}};
 function miDate(k){const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)}
 // 6枠 の ゲーム を きめる。hist[0]=まえの ひ, [1]=2にち まえ …（7にち ぶん の ゲーム キー の はいれつ）、ok(g)=いま あそべる か、r=らんすう
@@ -7182,7 +7235,10 @@ function miStage(g,r){const nx=k=>{const n=(got.sg||{})[k]||0,L=STG[k].filter(x=
  if(g==='date')return{g};if(g==='ki')return one(((got.sg||{}).kih||0)<STG.kih.length?['kih']:['kih','kik']);if(g==='yb')return one(['y1','y2','y3','y4']);
  if(g==='du')return{g,i:DUM.lv(r)};if(g==='hs')return{g,i:HSM.pick(r)};if(MGM[g].l==='ko')return g==='write'?{g,q:KOM.tr(r)}:{g,i:KOM.si(g,r)};if((g==='oy'||g==='cm'||g==='kn'||g==='nk'||g==='ng'||g==='hn'||g==='kc')&&nx(g).dn)return{g,sk:g,i:17,rv:1};return one([g])}// おやつ ぜんぶ クリア: にがて ちゅうしん の ふくしゅう（チャレンジ と おなじ つくりかた）
 function miGen(k,sal){const r=KOM.rng('mi'+k+(sal||'')),hist=[1,2,3,4,5,6,7].map(n=>((miE(miAdd(k,-n))||{}).s||[]).map(x=>x&&x.g)),
-  ok=g=>g==='sound'||g==='magic'?KOM.open(g):g==='hs'?HSM.pick(r)>=0:true;return miPlan(k,hist,ok,r).map(g=>miStage(g,r))}
+  fy=window.FY?FY.next():null,ok=g=>g==='sound'||g==='magic'?KOM.open(g):g==='hs'?HSM.pick(r)>=0:true;const p=miPlan(k,hist,ok,r);
+ // ふゆの テーマ学習が のこって いる ひ: 2ばんめ＝テーマ（にほんご ぶん）、3〜5＝韓・英・日
+ if(fy!=null){const L=p.slice(1,5),one=l=>L.find(g=>MGM[g].l===l),a=['ko','en','ja'].map(one).sort(()=>r()-.5);p.splice(1,4,'fy',...a)}
+ return p.map(g=>g==='fy'?{g,i:fy}:miStage(g,r))}
 // その ひ の もんだいしゅう。なければ つくって すぐ ほぞん（ひらきなおして も かわらない）
 function miDay(k){const D=MI().d,e=miE(k)||(D[k]={});if(!Array.isArray(e.s)||e.s.length!==6||!e.s.every(x=>x&&MGM[x.g])){e.s=miGen(k,e.r);e.n=0;
   const ks=Object.keys(D).sort();ks.slice(0,Math.max(0,ks.length-120)).forEach(x=>delete D[x]);save()}
@@ -7210,7 +7266,7 @@ function miDraw(){if(!MID)MID=tmKey();const e=miDay(MID),n=e.n,P=innerHeight>inn
 $('#mi').addEventListener('click',e=>{if(e.target.closest('#miBack'))return view('home');if(e.target.closest('.miS.nx,#miGo'))miRun()});
 const miIdle=()=>!$('#mi').hidden&&!MIR&&$('#miSay').hidden;
 // つぎの 枠 の まえ: ことば の こえかけ（はた＋もじ＋なんもんめ）。いい おわったら すぐ（ながくて 2びょう）、タップ で すぐ もんだい へ
-const MIC={date:['','まずは ひづけだよ！'],kz:['<b><span>1</span><span>2</span><span>3</span></b>','さいごは かずだよ！'],tk:['⏰','さいごは とけいだよ！'],ja:['🇯🇵','にほんごだよ！'],en:['🇺🇸','えいごだよ！'],ko:['🇰🇷','かんこくごだよ！']};
+const MIC={fy:['<img src="ja/jp-yuki.webp" alt="" style="width:1.4em">','ふゆだよ！'],date:['','まずは ひづけだよ！'],kz:['<b><span>1</span><span>2</span><span>3</span></b>','さいごは かずだよ！'],tk:['⏰','さいごは とけいだよ！'],ja:['🇯🇵','にほんごだよ！'],en:['🇺🇸','えいごだよ！'],ko:['🇰🇷','かんこくごだよ！']};
 function miRun(){if(!miIdle())return;if(!MID)MID=tmKey();const e=miDay(MID);if(tmDue())return view('mi');if(e.n>=6){e.n=0;save()}
  const i=e.n,g=/^(oy|cm|kn|nk|ng|hn|kc|ng)$/.test(e.s[i].g)?'kz':e.s[i].g,l=MGM[g].l,k=MIC[g]?g:l,mo=k===l&&l===MIL,[p,t]=MIC[k],C=$('#miSay');A();miStop();
  const D=miDate(MID),bb=(x,z,t,d)=>`<i class="bb up" style="left:${x}%;--z:${z}px;--t:${t}s;--d:-${d}s"></i>`;C.className='miSay '+k;
@@ -7229,6 +7285,7 @@ function miPlay(){const e=miDay(MID);if(tmDue())return view('mi');
   else if(M.l==='ko'&&g!=='write'&&(s.i|0)<((got.korean?.g||{})[g]||0)){const n=KOM.si(g,r);if(n!==s.i){s.i=n;delete s.q;save()}}
   const L=s.sk&&STG[s.sk],si=L?Math.min(s.i|0,L.length-1):s.i|0;mode=s.sk==='kik'||g==='k'?'k':g==='kia'||g==='fl'||IDS[g]?'a':'h';if(s.sk)sk=s.sk;
   if(g==='date')start(calD().ch,'',true);
+  else if(g==='fy')FY.go(s.i);
   else if(g==='h'||g==='k'){const a=L[si][1];start(shuf([...a]).slice(0,a[0].length>1?2:4),'s');stgI=si}
   else if(IDS[g]){const a=L[si][1];start(shuf([...a]).slice(0,g==='wt'?3:a[0].length>1?2:4),'s');stgI=si}// もじ 4・ペア 2・ことば 3
   else if(g==='du')DUM.go(si);else if(g==='hs')HSM.go(si);
@@ -7358,6 +7415,12 @@ const dbo=()=>db??=new Promise((ok,ng)=>{const r=indexedDB.open('umimoji_ehon',1
 // f(t) の request の けっか を かえす。iPad は うらに まわると つながりが 切れる ことが ある → 1かい だけ つなぎなおす
 const tx=async(mode,f,again)=>{try{const d=await dbo();return await new Promise((ok,ng)=>{const t=d.transaction(ST,mode);t.onabort=()=>ng(t.error||new Error('abort'));const r=f(t);t.oncomplete=()=>ok(r?.result)})}
  catch(e){if(!again&&/InvalidState|Unknown/.test(e?.name)){db=null;return tx(mode,f,1)}throw e}};
+
+// 2026-12-30: 日本語の絵本4冊は 本ごと けす（指示）。お話のファイルから もう一度 入っても 起動の たびに けす。コインなどは さわらない
+const DEL4=['うしの くつ','そりで しゅっぱつ','しろい いし','つの、だれの？'];
+async function del4(){try{for(const b of await tx('readonly',t=>t.objectStore('books').getAll())){if(b.lang!=='ja'||b.kind==='video'||!DEL4.includes(b.title))continue;
+  const ph=await tx('readonly',t=>t.objectStore('photos').index('bookId').getAllKeys(b.id));await tx('readwrite',t=>{t.objectStore('books').delete(b.id);t.objectStore('progress').delete(b.id);ph.forEach(k=>t.objectStore('photos').delete(k))})}}catch(e){console.error(e)}}
+del4();
 
 // ---- 絵: rot は 右まわり、crop は まわした あと の 0〜1
 const rotCrop=c=>({x:1-c.y-c.h,y:c.x,w:c.h,h:c.w});
@@ -7750,6 +7813,168 @@ window.ehParent=()=>{$('#pzO').hidden=true;E.hidden=false;E.scrollTop=0;msg='';h
 window.EH_T={VD,picFind,vBook,now:()=>R,yp:()=>vp,ytId,vCheck,shelf,items,wWord,play,stop,parse,merge,assign,auto,rotCrop,spread,slotOf,draw,tx,cat};// ehon_src/test_ehon.js が つかう
 }
 //EHONEND
+//FYCODE
+const FYREADY=[0, 1, 2, 3, 4, 5];
+// テーマ学習「ふゆ」の なかみ。文は '画面の文|読み（漢字まじり。こえ用）'。カタカナの言葉は（ひらがな）を つける
+// 絵の 名前: 'ja/…' などは アプリに もう ある絵、ほかは site/fy/<名前>.webp（たりなければ そのセットは 出ない）
+const FYP={ // プリンセス
+ cape:'p-full-tebukuro',zen:'p-full-zen',usu:'p-usu',coat:'p-coat',muffler:'p-muffler',boushi:'p-boushi',tebukuro:'p-tebukuro',kutsushita:'p-kutsushita',
+ coat_muffler:'p-coat-muffler',full:'p-full',coat_tebukuro:'p-coat-tebukuro',muffler_tebukuro:'p-muffler-tebukuro',boushi_tebukuro:'p-boushi-tebukuro',kutsushita_tebukuro:'p-kutsushita-tebukuro'};
+// ことば: k→[なまえ, 絵, 聞きとる形, きこえた ときの へんじ, 身につけるか]
+const FYW={
+ coat:['コート（こーと）|コート','coat',/コート|こーと|こうと|上着|うわぎ/,'コート（こーと）だね！ ぽかぽか してきたよ|コートだね！ぽかぽかしてきたよ',1],
+ muffler:['マフラー（まふらー）|マフラー','muffler',/マフラ|まふら/,'マフラー（まふらー）だね！ くびが あたたかいよ|マフラーだね！首があたたかいよ',1],
+ boushi:['ぼうし|帽子','boushi',/ぼうし|帽子|ぼーし|ボウシ|ぼし/,'ぼうしだね！ あたまが ぽかぽか|帽子だね！頭がぽかぽか',1],
+ tebukuro:['てぶくろ|手袋','tebukuro',/てぶくろ|手袋|テブクロ|てぶくお|でぶくろ/,'てぶくろだね！ ゆびが ぽかぽか|手袋だね！指がぽかぽか',1],
+ kutsushita:['くつした|靴下','kutsushita',/くつした|靴下|くつ下|くっした/,'くつしただね！ あしが あたたかいよ|靴下だね！足があたたかいよ',1],
+ yuki:['ゆき|雪','ja/jp-yuki',/ゆき|雪|ユキ/,'ゆき、つめたいね。てぶくろを はめよう|雪、冷たいね。手袋をはめよう'],
+ kotatsu:['こたつ','kotatsu',/こたつ|コタツ|炬燵/,'こたつ、ぬくぬく だね|こたつ、ぬくぬくだね'],
+ mikan:['みかん','mikan',/みかん|ミカン|蜜柑/,'みかん、あまくて おいしいね|みかん、甘くて美味しいね'],
+ samui:['さむい|寒い','kao-samui',/さむ|寒/,'さむいね。あたたかく しようね|寒いね。あたたかくしようね'],
+ attakai:['あたたかい','kao-attakai',/あたたか|あったか|暖か|温か|ぽかぽか/,'あたたかいね。よかった|あたたかいね。よかった']};
+const FYAGREE='ほんとだね|本当だね';
+// こたえ待ちの ことば。q=とう文、k=えで えらぶ 候補（FYW の キー）、また は c=[[キー, 絵, ことば, 聞きとる形, へんじ]]
+const fyT=(q,re,reply,label,pic)=>({q,c:[['ok',pic,label,re,reply]]});
+const FYS=[
+ {t:'ふゆの あさ|冬の朝',bg:'ie',steps:[
+  {type:'ask',q:'いまは あさ。そとは どんな ようすかな？|今は朝。外はどんな様子かな？',c:[['ゆきが ふって いる|雪が降っている','asa-1',1],['はなが さいて いる|花が咲いている','himawari',0]]},
+  {type:'story',p:[['ふゆの あさです。おひめさまが おきました。|冬の朝です。お姫様が起きました。','asa-1'],['まどの そとは ゆきの おか。はっぱの ない きが あります。|窓の外は雪の丘。葉っぱのない木があります。','asa-2'],['はあ。はく いきが しろいね。|はあ。吐く息が白いね。','asa-3']]},
+  {type:'find',bg:'asa-2',t:[['まどは どこかな？|窓はどこかな？','まど|窓',9,8,41,64],['ゆきは どこかな？|雪はどこかな？','ゆき|雪',10,50,35,18],['きは どこかな？|木はどこかな？','き|木',36,13,13,46]]},
+  {type:'words',w:[['ふゆ|冬','ゆきが ふる さむい きせつ|雪が降る寒い季節','asa-1'],['あさ|朝','おひさまが のぼる じかん|お日様が昇る時間','asa-2'],['はく いきが しろい|吐く息が白い','さむい ひは いきが しろく みえるよ|寒い日は息が白く見えるよ','asa-3']]},
+  {type:'ask',q:'おひめさまは どんな きもち かな？|お姫様はどんな気持ちかな？',c:[['さむい|寒い','kao-samui',1],['あたたかい','kao-attakai',0],['ねむい|眠い','kao-nemui',0]]},
+  {type:'talk',turns:[fyT('いって みよう。ふゆの あさは さむいね|言ってみよう。冬の朝は寒いね',/さむい|寒|ふゆ|冬/,'ほんとだね。あたたかく して でかけよう|本当だね。あたたかくして出かけよう','ふゆの あさは さむいね|冬の朝は寒いね','kao-samui'),{q:'なにを きて いく？|何を着ていく？',k:['coat','muffler','tebukuro']}]}]},
+ {t:'ふゆの ことば あつめ|冬の言葉集め',bg:'kyotsu',steps:[
+  {type:'ask',q:'ふゆに あるのは どれかな？|冬にあるのはどれかな？',c:[['ゆき|雪','ja/jp-yuki',1],['すいか','suika',0]]},
+  {type:'sort',q:'ふゆの ものと なつの ものに わけよう|冬の物と夏の物に分けよう',z:[['ふゆの バスケット（ばすけっと）|冬のバスケット','basket-fuyu'],['なつの バスケット（ばすけっと）|夏のバスケット','basket-natsu']],
+   i:[['ゆき|雪','ja/jp-yuki',0],['すいか','suika',1],['みかん','mikan',0],['うちわ','uchiwa',1],['こたつ','kotatsu',0],['うきわ|浮き輪','ukiwa',1],['てぶくろ|手袋','tebukuro',0],['ひまわり','himawari',1]]},
+  {type:'words',w:[['こおり|氷','みずが こおって かたく なる|水が凍って固くなる','koori'],['つめたい|冷たい','さわると ひやっと するよ|触るとひやっとするよ','tsumetai'],['なつ|夏','あつくて うみで あそぶ きせつ|暑くて海で遊ぶ季節','bg-natsu']]},
+  {type:'ask',q:'みかんは どうして ふゆの バスケット（ばすけっと）かな？|みかんはどうして冬のバスケットかな？',c:[['ふゆに あまく なるから|冬に甘くなるから','mikan-ki',1],['うきわで およぐから|浮き輪で泳ぐから','ukiwa',0]]},
+  {type:'talk',turns:[fyT('えらんで いってみよう。これは ふゆの ものだよ|選んで言ってみよう。これは冬の物だよ',/ふゆ|冬|もの|物/,'いいね！ ふゆの ものだね|いいね！冬の物だね','これは ふゆの ものだよ|これは冬の物だよ','basket-fuyu'),{q:'ふゆの ものを ひとつ おしえて？|冬の物をひとつ教えて？',k:['mikan','kotatsu','yuki','tebukuro']}]}]},
+ {t:'ふゆの おでかけ|冬のお出かけ',bg:'ie',steps:[
+  {type:'ask',q:'そとは さむいよ。どうする？|外は寒いよ。どうする？',c:[['あたたかく する|あたたかくする','p-full',1],['うすぎで いく|薄着で行く','p-usu',0]]},
+  {type:'dress',start:'usu',cold:'ひえるよ。なにか きよう|冷えるよ。何か着よう',o:[['coat','coat','coat'],['muffler','muffler','coat_muffler'],['boushi','boushi','full']]},
+  {type:'words',w:[['コート（こーと）|コート','いちばん そとに きる ふく|一番そとに着る服','coat'],['マフラー（まふらー）|マフラー','くびに まく あたたかい ぬの|首に巻くあたたかい布','muffler'],['ぼうし|帽子','あたまに かぶるよ|頭にかぶるよ','boushi']]},
+  {type:'ask',q:'てぶくろは どこに はめる？|手袋はどこにはめる？',c:[['て|手','ja/jp-te',1],['あし|足','ashi',0],['あたま|頭','atama',0]]},
+  {type:'talk',turns:[fyT('いって みよう。さむいから、コート（こーと）を きる|言ってみよう。寒いから、コートを着る',/コート|こーと|着る|きる/,'コート（こーと）を きると ぽかぽかだね|コートを着るとぽかぽかだね','コート（こーと）を きる|コートを着る','coat'),{q:'ほかには なにが いるかな？|ほかには何がいるかな？',k:['muffler','boushi','tebukuro']}]}]},
+ {t:'ふゆの けしき|冬の景色',bg:'kyotsu',steps:[
+  {type:'ask',q:'こおった いけは どれかな？|凍った池はどれかな？',c:[['こおった いけ|凍った池','bg-kyotsu',1],['なつの いけ|夏の池','bg-natsu',0]]},
+  {type:'diff',q:'なつと ふゆ、ちがう ところを おしてね|夏と冬、違うところを押してね',a:'bg-natsu',b:'bg-kyotsu',t:[['きに ゆきが ある|木に雪がある',1,28,22,36],['いけが こおって いる|池が凍っている',63,46,28,17],['じめんに ゆきが ある|地面に雪がある',24,66,48,30],['ゆきだるまが いる|雪だるまがいる',75,76,15,18]]},
+  {type:'words',w:[['はっぱ|葉っぱ','きに ついて いる みどりの は|木についている緑の葉','ja/jp-happa'],['こおる|凍る','みずが かたく なること|水が固くなること','koori'],['かぜ|風','そとで びゅうっと ふく|外でびゅうっと吹く','ja/jp-kaze']]},
+  {type:'ask',q:'ふゆの きには はっぱが あるかな？|冬の木には葉っぱがあるかな？',c:[['すくないよ|少ないよ','ki-hadaka',1],['いっぱい あるよ|いっぱいあるよ','ja/jp-mori',0]]},
+  {type:'talk',turns:[fyT('いって みよう。ふゆは ゆきが ふるね|言ってみよう。冬は雪が降るね',/ゆき|雪|ふる|降/,'ゆきが ふるね。きれいだね|雪が降るね。きれいだね','ふゆは ゆきが ふるね|冬は雪が降るね','bg-kyotsu'),{q:'ゆきの ひは どんな かんじ？|雪の日はどんな感じ？',k:['samui','attakai','yuki']}]}]},
+ {t:'ふゆの いきもの|冬の生き物',bg:'mori',steps:[
+  {type:'ask',q:'ねむって いるのは どれかな？|眠っているのはどれかな？',c:[['くま|熊','kuma',1],['すずめ|雀','suzume',0]]},
+  {type:'sort',q:'ねて いる こと おきて いる こに わけよう|寝ている子と起きている子に分けよう',z:[['ねて いる|寝ている','ja/jp-tsuki'],['おきて いる|起きている','ja/jp-taiyou']],
+   i:[['くま|熊','kuma',0],['かえる|蛙','dan-kaeru',0],['すずめ|雀','suzume',1],['てんとうむし','tentou-neru',0]]},
+  {type:'story',p:[['くまは さむい ふゆ、すあなの なかで ねむるよ|熊は寒い冬、巣穴の中で眠るよ','dan-kuma'],['ゆきの うえの すで ねむる くまも いるよ|雪の上の巣で眠る熊もいるよ','ph-kuma'],
+   ['かえるは つちの なかで ねむるよ|蛙は土の中で眠るよ','dan-kaeru'],['つちの なかで ねむって いた かえるだよ|土の中で眠っていた蛙だよ','ph-kaeru'],
+   ['あつまって ふゆを こす てんとうむしだよ|集まって冬を越すてんとう虫だよ','ph-tentou'],['ゆきの ひに はねを ふくらませた ことりだよ|雪の日に羽を膨らませた小鳥だよ','ph-suzume']]},
+  {type:'words',w:[['ふゆねむり|冬眠り','ふゆの あいだ ねむること|冬の間眠ること','kuma'],['つちの なか|土の中','じめんの したの ところ|地面の下のところ','dan-kaeru'],['おちばの した|落ち葉の下','おちた はっぱの かげ|落ちた葉っぱの陰','tentou-neru']]},
+  {type:'ask',q:'くまは ふゆに どうして ねむるのかな？|熊は冬にどうして眠るのかな？',c:[['たべものが すくないから|食べ物が少ないから','bg-mori',1],['うみで およぎたいから|海で泳ぎたいから','ukiwa',0]]},
+  {type:'talk',turns:[fyT('いって みよう。すずめは ふゆも とぶね|言ってみよう。雀は冬も飛ぶね',/すずめ|雀|とぶ|飛/,'すずめは げんきだね|雀は元気だね','すずめは ふゆも とぶね|雀は冬も飛ぶね','suzume'),{q:'そとに でる ときは なにを する？|外に出る時は何をする？',k:['coat','tebukuro','boushi']}]}]},
+ {t:'いって みよう|言ってみよう',bg:'ie',steps:[
+  {type:'ask',q:'さむい ひに きるのは どれ？|寒い日に着るのはどれ？',c:[['コート（こーと）|コート','coat',1],['うちわ','uchiwa',0]]},
+  {type:'talk',turns:[{q:'さむいね。なにを きる？|寒いね。何を着る？',k:['coat','muffler','boushi','tebukuro','kutsushita']},{q:'てぶくろも いるかな？|手袋もいるかな？',k:['tebukuro','muffler','boushi'],yes:1}]},
+  {type:'words',w:[['きる|着る','ふくは きる|服は着る','coat'],['はめる','てぶくろは はめる|手袋ははめる','tebukuro'],['まく|巻く','マフラー（まふらー）は まく|マフラーは巻く','muffler']]},
+  {type:'ask',q:'マフラー（まふらー）は どこに まく？|マフラーはどこに巻く？',c:[['くび|首','kubi',1],['て|手','ja/jp-te',0],['あし|足','ashi',0]]},
+  {type:'talk',turns:[fyT('いっしょに いおう。ふゆは さむいから、コート（こーと）を きる。|一緒に言おう。冬は寒いから、コートを着る。',/コート|こーと|さむ|寒|ふゆ|冬/,'じょうずに いえたね！|上手に言えたね！','ふゆは さむいから、コート（こーと）を きる。|冬は寒いから、コートを着る。','coat')]}]}];
+// 共通の せりふ（こえ）
+const FYL={go:'ふゆの せかいへ いこう|冬の世界へ行こう',next:'どれかな？|どれかな？',ok:'そうだね！|そうだね！',again:'もういちど みて みよう|もう一度見てみよう',mic:'マイク（まいく）を おして、おはなし してね|マイクを押して、お話してね',hear:'きいて いるよ|聞いているよ',retry:'もういちど きかせて？|もう一度聞かせて？',pick:'えを えらんでも いいよ|絵を選んでもいいよ',iru:'はい どうぞ！|はいどうぞ！',iranai:'わかったよ。じゃあ そのまま いこう|分かったよ。じゃあそのまま行こう',agree:'ほんとだね|本当だね',end:'できたね！ ゆきの けっしょうが ひかったよ|出来たね！雪の結晶が光ったよ',mi:'ふゆの おはなしの じかんだよ！|冬のお話の時間だよ！',yes:'いる|いる',no:'いらない|要らない'};
+{const F=$('#fy'),SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let tok=0,S=null,n=0,worn=[],rec=null,recT=0;
+const tx=s=>s.split('|')[0],src=p=>(p.includes('/')?p:'fy/'+p)+'.webp',im=(p,c='')=>`<img class="${c}" src="${src(p)}" alt="">`;
+const wait=ms=>new Promise(r=>setTimeout(r,ms)),live=t=>t===tok&&!F.hidden;
+let vox=null;const load=()=>vox??=fetch('fy/voice.json?v='+APP_VER).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>Object.assign(VOX,j)).catch(()=>{vox=null});
+async function sp(s){const d=tx(s),k='fy:'+d,t=tok;if(t!==tok)return;const sec=await say(VOX[k]?k:d.replace(/（[^）]*）/g,''));await wait(sec?sec*1000+150:600+d.length*130)}
+function stopRec(){clearTimeout(recT);const r=rec;rec=null;if(r){r.onresult=r.onerror=r.onend=null;try{r.abort()}catch(e){}}}
+function stop(){tok++;stopRec();vStop();if(vsrc)try{vsrc.stop()}catch(e){}}
+miX.push(stop);
+const DONE=()=>{const f=got.fy=got.fy&&typeof got.fy==='object'?got.fy:{};return f.done=f.done||{}};
+const next=()=>{const d=DONE();const i=FYREADY.find(i=>!d[i]);return i==null?null:i};
+const wearKey=()=>{const k=[...worn].sort().join('_');return!k?'usu':FYP[k]?k:worn.includes('tebukuro')?'cape':'full'};
+const prin=k=>{const p=F.querySelector('.fyP');if(p){const s=src(FYP[k]);if(p.getAttribute('src')!==s){p.src=s;p.animate?.([{transform:'scale(.92)'},{transform:'scale(1.05)'},{transform:'none'}],500)}}};
+// ---- 冬の世界（水彩の 背景画像）。先に 読みこんで ちらつきを ふせぐ
+const preload=()=>['kyotsu','ie','mori'].forEach(b=>new Image().src=`fy/bg-${b}.webp`);
+const SNOW=`<div class="fyS" aria-hidden="true">${[...Array(18)].map((_,i)=>`<i style="left:${(i*61)%100}%;--z:${6+i%3*3}px;--t:${11+i%5*2}s;--d:-${(i*1.7)%13}s"></i>`).join('')}</div>`;
+function frame(body,{bg='kyotsu',p,prog,cls=''}={}){F.innerHTML=`<img class="fyBg" src="fy/bg-${bg}.webp" alt="">`+SNOW+`<div class="fyT"><button class="fyX back" data-f="x">おわる</button>${prog?`<div class="fyD">${prog}</div>`:''}<span></span></div><div class="fyM ${cls}">${p?`<img class="fyP" src="${src(FYP[p])}" alt="">`:''}<div class="fyB">${body.replace(/（/g,'<wbr>（')}</div></div>`}
+// ---- 雪の小道
+function path(){stop();S=null;const d=DONE(),ok=i=>FYREADY.includes(i);
+ frame(`<h2 class="fyH">ふゆの こみち</h2><div class="fyL">${[...Array(18)].map((_,i)=>`<button class="fyK${d[i]?' on':''}" data-set="${i}" ${ok(i)?'':'disabled'} aria-label="${i+1}ばん">❄<b>${i+1}</b>${FYS[i]&&ok(i)?`<small>${tx(FYS[i].t)}</small>`:''}</button>`).join('')}</div>`,{cls:'wide'});sp(FYL.go)}
+function go(i){stop();A();n=0;S=FYS[i];S.i=i;worn=[];const t=tok;load().then(()=>live(t)&&step())}
+function step(){stop();const s=S.steps[n];if(!s)return end();const prog=S.steps.map((_,i)=>`<i class="${i<n?'d':i===n?'n':''}">❄</i>`).join('');({ask,story,find,words,talk,sort,dress,diff})[s.type](s,{bg:S.bg,prog})}
+const adv=()=>{n++;step()};
+const panel=t=>`<p class="fyQ">${tx(t)}</p>`;
+// 選ぶ: 1つずつ 光らせて 読んで から「どれかな？」。読み上げの とちゅうの タップも うける
+const card=(lab,pic,i,cls='')=>`<button class="fyC ${cls}" data-i="${i}">${im(pic)}<span>${tx(lab).replace(/（/g,'<wbr>（')}</span></button>`;
+let on=null;
+async function readAll(q,labs,sel){const t=tok;await sp(q);for(let i=0;i<labs.length;i++){if(!live(t))return;const e=F.querySelectorAll(sel)[i];e?.classList.add('lit');await sp(labs[i]);e?.classList.remove('lit')}if(live(t)&&labs.length>1)sp(FYL.next)}
+function ask(s,o){const ord=[...s.c.keys()].sort(()=>Math.random()-.5);
+ frame(panel(s.q)+`<div class="fyR">${ord.map(i=>card(s.c[i][0],s.c[i][1],i)).join('')}</div>`,{...o,p:'cape'});
+ on=async(b)=>{const i=+b.dataset.i,[lab,,ok]=s.c[i];stop();if(ok)on=null;const t=tok;b.classList.add(ok?'ok':'lit');await sp(lab);if(!live(t))return;b.classList.remove('lit');if(!ok)return sp(FYL.again);await sp(FYL.ok);if(live(t))adv()};
+ readAll(s.q,ord.map(i=>s.c[i][0]),'.fyC')}
+function story(s,o){let k=0;const show=()=>{stop();const[line,pic]=s.p[k];frame((pic.startsWith('ph-')?`<figure class="fyPic fyPh">${im(pic)}<figcaption>ほんもの</figcaption></figure>`:`<div class="fyPic">${im(pic)}</div>`)+panel(line)+`<button class="fyN" data-i="n">つぎへ</button>`,{...o,cls:'wide'});sp(line)};
+ on=b=>{if(b.dataset.i!=='n')return;if(++k<s.p.length)show();else adv()};show()}
+const spot=(t,i)=>`<button class="fyHit" data-i="${i}" aria-label="${tx(t[1])}" style="left:${t[2]}%;top:${t[3]}%;width:${t[4]}%;height:${t[5]}%"></button>`;
+function find(s,o){let k=0,busy=false;const show=()=>{stop();frame(panel(s.t[k][0])+`<div class="fyPic">${im(s.bg)}${s.t.map(spot).join('')}</div>`,{...o,cls:'wide'});F.querySelector(`.fyHit[data-i="${k}"]`).style.zIndex=1;sp(s.t[k][0])};
+ on=async b=>{if(busy)return;const i=+b.dataset.i;stop();const t=tok,hit=i===k;if(hit){busy=true;if(++k===s.t.length)on=null}b.classList.add('ok');await sp(s.t[i][1]);if(!live(t))return;if(!hit){b.classList.remove('ok');return sp(s.t[k][0])}busy=false;if(k<s.t.length)show();else adv()};show()}
+function diff(s,o){const got_=new Set();frame(panel(s.q)+`<div class="fyTwo"><div class="fyPic">${im(s.a)}</div><div class="fyPic">${im(s.b)}${s.t.map((t,i)=>spot([0,...t],i)).join('')}</div></div>`,{...o,cls:'wide'});
+ on=async b=>{const i=+b.dataset.i;stop();const t=tok;got_.add(i);if(got_.size===s.t.length)on=null;b.classList.add('ok');await sp(s.t[i][0]);if(live(t)&&got_.size===s.t.length){await sp(FYL.ok);if(live(t))adv()}};sp(s.q)}
+function words(s,o){const heard=new Set();frame(`<div class="fyR">${s.w.map((w,i)=>`<button class="fyC" data-i="${i}">${im(w[2])}<span>${tx(w[0])}</span><small>${tx(w[1])}</small></button>`).join('')}</div><button class="fyN" data-i="n">つぎへ</button>`,{...o,p:'cape',cls:'wide'});
+ on=async b=>{if(b.dataset.i==='n')return adv();stop();const t=tok,w=s.w[+b.dataset.i];b.classList.add('lit');await sp(w[0]);if(live(t))await sp(w[1]);b.classList.remove('lit')};
+ (async()=>{const t=tok;for(let i=0;i<s.w.length&&live(t);i++){const e=F.querySelectorAll('.fyC')[i];e.classList.add('lit');await sp(s.w[i][0]);if(live(t))await sp(s.w[i][1]);e.classList.remove('lit')}})()}
+function sort(s,o){let k=0;const put=[[],[]];const show=()=>{stop();const x=s.i[k];frame(panel(s.q)+(x?`<div class="fyNow">${im(x[1])}<span>${tx(x[0])}</span></div>`:'')+`<div class="fyR">${s.z.map((z,j)=>`<button class="fyC fyZ" data-i="${j}">${im(z[1])}<span>${tx(z[0])}</span><div class="fyIn">${put[j].map(p=>im(p)).join('')}</div></button>`).join('')}</div>`,{...o,cls:'wide'})};
+ on=async b=>{const j=+b.dataset.i,x=s.i[k];if(!x)return;stop();const t=tok;if(j!==x[2]){await sp(x[0]);if(live(t))sp(FYL.again);return}put[j].push(x[1]);k++;show();const u=tok;await sp(x[0]);if(!live(u))return;if(k===s.i.length){await sp(FYL.ok);if(live(u))adv()}else sp(s.i[k][0])};
+ show();(async()=>{const t=tok;await sp(s.q);if(live(t))sp(s.i[k][0])})()}
+function dress(s,o){let k=0;const show=()=>{const x=s.o[k];stop();frame(panel(s.cold)+`<div class="fyR">${s.o.map((y,i)=>i<k?'':card(FYW[y[0]][0],y[1],i)).join('')}</div>`,{...o,p:k?wearKey():s.start,cls:k?'':'brr'});readAll(k?'ほかにも きよう|ほかにも着よう':s.cold,s.o.slice(k).map(y=>FYW[y[0]][0]),'.fyC')};
+ on=async b=>{const x=s.o[+b.dataset.i];stop();if(s.o.every(y=>y===x||worn.includes(y[0])))on=null;const t=tok;worn.push(x[0]);F.querySelector('.fyM').classList.remove('brr');prin(wearKey());await sp(FYW[x[0]][3]);if(!live(t))return;k=s.o.findIndex(y=>!worn.includes(y[0]));if(k<0)adv();else show()};show()}
+// ---- おはなし（マイク）
+const micOK=()=>!!SR&&got.fyMic!==0;
+function talk(s,o){let j=0,miss=0,busy=true,T=null;
+ const turn=()=>{stop();miss=0;busy=true;let q=s.turns[j];
+  if(q.yes&&worn.includes(q.k[0]))q={q:'マフラー（まふらー）も いるかな？|マフラーもいるかな？',k:['muffler'],yes:1};T=q;
+  frame(panel(q.q)+`<div class="fyHeard"></div><div class="fyA"></div>`,{...o,p:worn.length||(q.k||[]).some(k=>FYW[k][4])?wearKey():'cape'});
+  const t=tok;(async()=>{await sp(q.q);if(!live(t))return;busy=false;micOK()?mic():choices()})()};
+ const A_=()=>F.querySelector('.fyA');
+ const mic=()=>{A_().innerHTML=`<button class="fyMic" data-i="mic" aria-label="マイク"><i></i><i></i><svg viewBox="0 0 48 48"><rect x="17" y="5" width="14" height="24" rx="7" fill="#fff"/><path d="M10 22a14 14 0 0028 0M24 36v7M16 43h16" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg></button><p class="fyHint">${tx(FYL.mic)}</p>`};
+ const choices=async(line)=>{const c=T.c?T.c.map((x,i)=>card(x[2],x[1],i)):T.k.map((k,i)=>card(FYW[k][0],FYW[k][1],i));if(T.yes)c.push(card(FYL.no,'kao-samui','no'));A_().innerHTML=`<div class="fyR">${c.join('')}</div>`;
+  const t=tok;if(line)await sp(line);if(live(t))readAll(FYL.pick,T.c?T.c.map(x=>x[2]):T.k.map(k=>FYW[k][0]),'.fyC')};
+ const react=async(key)=>{if(busy)return;busy=true;stop();const t=tok,h=F.querySelector('.fyHeard');let reply;
+  A_().innerHTML='';
+  if(key==='no')reply=FYL.iranai;
+  else if(key.c){h.innerHTML=chip(key.c[1],key.c[2]);reply=key.c[4];if(T.c&&worn.length===0&&FYW[key.c[1]]?.[4])worn.push(key.c[1])}
+  else{const w=FYW[key.w];h.innerHTML=chip(w[1],w[0]);reply=w[3];if(w[4]&&!worn.includes(key.w))worn.push(key.w)}
+  if(worn.length)prin(wearKey());await sp(reply);if(!live(t))return;await wait(400);if(!live(t))return;if(++j<s.turns.length)turn();else adv()};
+ const chip=(p,l)=>`<span class="fyCh">${im(p)}${tx(l)}</span>`;
+ // きこえた ことばは 保存しない・がめんに そのまま 出さない
+ const judge=alts=>{const a=alts.join(' ');
+  if(T.c){const c=T.c.find(x=>x[3].test(a));if(c)return{c}}
+  const ks=[...(T.k||[]),...Object.keys(FYW)],w=ks.find(k=>FYW[k][2].test(a));if(w)return{w};
+  if(T.yes){if(/いらない|いいえ|ううん|やだ/.test(a))return'no';if(/いる|うん|はい|ほし|いいよ/.test(a))return{w:T.k[0]}}return null};
+ const fail=async()=>{const t=tok;if(++miss<2){mic();busy=true;await sp(FYL.retry);if(live(t))busy=false}else{choices()}};
+ const listen=()=>{if(busy||rec)return;stop();const t=tok,b=F.querySelector('.fyMic');let done=false;
+  const end=(alts,err)=>{if(done||!live(t))return;done=true;stopRec();b?.classList.remove('on');
+   if(err&&err!=='no-speech'&&err!=='aborted'){got.fyErr=err;save();return choices()}
+   const r=alts&&judge(alts);if(r)react(r);else fail()};
+  try{rec=new SR();rec.lang='ja-JP';rec.continuous=false;rec.interimResults=false;rec.maxAlternatives=3;
+   rec.onresult=e=>end([...e.results[0]].map(x=>x.transcript));rec.onerror=e=>end(null,e.error);rec.onend=()=>end(null);rec.start();
+   if(got.fyErr){delete got.fyErr;save()}b.classList.add('on');F.querySelector('.fyHint').textContent=tx(FYL.hear);recT=setTimeout(()=>end(null),9000)}catch(e){end(null,e.name||'start')}};
+ on=b=>{if(b.dataset.i==='mic')return listen();if(busy)return;const i=b.dataset.i;
+  react(i==='no'?'no':T.c?{c:T.c[+i]}:{w:T.k[+i]})};
+ turn()}
+async function end(){stop();const i=S.i,t=tok;if(!PV){DONE()[i]=1;save()}
+ frame(`<div class="fyWin">❄</div><p class="fyQ">${tx(FYL.end)}</p><button class="fyN" data-i="n">つぎへ</button>`,{bg:S.bg,p:worn.length?wearKey():'zen',cls:'wide'});
+ on=()=>{if(MIR&&MIR.v==='fy')miDone();else path()};fanfare();await wait(1200);if(live(t))sp(FYL.end)}
+F.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.f==='x'){stop();if(MIR)return view('home');if(S)return path();return view('home')}
+ if(b.dataset.set!=null)return go(+b.dataset.set);if(on&&b.dataset.i!=null)on(b)});
+window.FY={next,go:i=>{view('fy');go(i)},open:()=>{view('fy');load().then(path)},ready:()=>FYREADY.length,mic:micOK,
+ // おとな用: マイクの ためし（きこえた ことばは この画面に 出すだけ）
+ test(out){if(!SR){out.textContent='この環境では音声認識が使えません（絵を選ぶ形で進みます）';return}let r;try{r=new SR();r.lang='ja-JP';r.maxAlternatives=3;
+  r.onresult=e=>out.textContent='聞き取れました：'+e.results[0][0].transcript;r.onerror=e=>{out.textContent='エラー：'+e.error;got.fyErr=e.error;save()};r.onend=()=>{if(out.textContent==='聞いています…')out.textContent='何も聞き取れませんでした'};r.start();out.textContent='聞いています…'}catch(e){out.textContent='エラー：'+(e.name||e)}}};
+if(FYREADY.length){load();preload()}
+if(FYREADY.length)$('#ehj')?.insertAdjacentHTML('afterend','<button class="gc" id="fyb" style="--c:#7fa9e8;--c2:#5c82c4"><span class="pic"><img src="ja/jp-yuki.webp" alt="" style="height:100%;object-fit:contain"></span><b>ふゆ</b><span>ゆきの こみちで あそぼう</span></button>');
+$('#fyb')?.addEventListener('click',()=>{A();FY.open()});}
+//FYCODEEND
 // まえ に いた 島 から はじめる（確認モード の あと は はいる まえ の がめん）
 {let k='',p=null;try{k=localStorage.getItem('umimoji_isl')||'';p=JSON.parse(sessionStorage.getItem('umimoji_pv'));sessionStorage.removeItem('umimoji_pv')}catch(e){}if(p)k=p.i;if(tmDue()||miLocked())k='';k==='en'?enIsl():k==='ko'?koIsl():goIsl(p||k==='ja'||k==='num'?k:'');
  if(p&&p.e&&tmDue())tmEnd(p.ko,1);else if(p&&p.g&&miLocked())miGuide(1)}
