@@ -3434,7 +3434,7 @@ $('#pzBack')?.addEventListener('click',()=>{renderGrid();view('home')});
 {const hold=el=>{let t;el.classList.add('pzHold');const off=()=>{clearTimeout(t);el.classList.remove('hold')},on=e=>{e.preventDefault();off();el.classList.add('hold');t=setTimeout(()=>{off();otn(pzParent)},3000)};
  el.addEventListener('touchstart',on,{passive:false});el.addEventListener('touchend',off);el.addEventListener('touchcancel',off);el.onpointerdown=e=>{if(e.pointerType!=='touch')on(e)};el.onpointerup=e=>{if(e.pointerType!=='touch')off()}};
  const c=$('#pzCorner');if(c){hold(c);const h=c.parentNode.querySelector('.ptitle');if(h)hold(h)}}
-const APP_VER='2026.12.29-1';// こうしん する たび に かえる（おや よう せってい に でる）
+const APP_VER='2026.12.29-2';// こうしん する たび に かえる（おや よう せってい に でる）
 function pzParent(){const cats=Object.keys(PZ.price),st=(k,v)=>`<span class="pzSt"><button data-a="${k}" data-d="-1">−</button><b>${v}</b><button data-a="${k}" data-d="1">＋</button></span>`;
  pzModal(`<h3>おや よう せってい</h3><div class="pzPar">${coHTML()}
  <p>プリンセス <button data-a="all">ぜんいん よぶ</button><button data-a="none">さいしょに もどす</button></p>
@@ -7415,14 +7415,15 @@ async function add(files){busy=true;const bad=[];let n=0;E.classList.add('bz');
    await tx('readwrite',t=>{t.objectStore('photos').put(p);t.objectStore('books').put(nb)});B.photos=nb.photos;P.set(p.id,p);await thumb(p)}
   msg=`${n-bad.length}枚を取り込みました`+(bad.length?`。${bad.join('・')}番目の写真は読めませんでした`:'')}
  catch(e){fail(e)}finally{busy=false;E.classList.remove('bz');edit()}}
-// お話のファイル {books:[{台本…,open:[jpg の base64,…]}]}（~/MojiApp/make_ohpack.py が つくる）。おなじ 題・言語の 本には 空いている「開」だけ 足す → 何回 入れても ふえない・なにも 消さない
-async function pack(f){busy=true;let n=0,k=0;E.classList.add('bz');
+// お話のファイル {books:[{台本…,open:[jpg の base64,…]}]}（~/MojiApp/make_ohpack.py が つくる）。おなじ 題・言語の 本には 空いている「開」と こえ（voice）だけ 足す → 何回 入れても ふえない・なにも 消さない
+async function pack(f){busy=true;let n=0,k=0,w=0;E.classList.add('bz');
  try{let j;try{j=JSON.parse(await f.text())}catch(e){}if(!Array.isArray(j?.books))throw 'お話のファイルではありません。別のファイルを選んでください';
-  const R=j.books.map(x=>[parse(JSON.stringify({...x,open:0})),x.open||[]]),L=await tx('readonly',t=>t.objectStore('books').getAll());
-  for(const[r,op]of R){say3(`入れています… ${++n} / ${R.length}`);const S=L.filter(b=>!b.kind&&b.title===r.title&&b.lang===r.lang);if(!S.length)merge(S[0]=book(),r);
+  const R=j.books.map(x=>[parse(JSON.stringify({...x,open:0,voice:0})),x.open||[],x.voice]),L=await tx('readonly',t=>t.objectStore('books').getAll());
+  for(const[r,op,vo]of R){say3(`入れています… ${++n} / ${R.length}`);const S=L.filter(b=>!b.kind&&b.title===r.title&&b.lang===r.lang);if(!S.length)merge(S[0]=book(),r);
    for(const b of S){const ph=[];for(const[i,s]of b.spreads.entries())if(!s.open&&op[i]){const p={id:uid(),bookId:b.id,...await shrink(new Blob([Uint8Array.from(atob(op[i]),c=>c.charCodeAt())],{type:'image/jpeg'})),rot:0,crop:FULL()};ph.push(p);b.photos.push(p.id);s.open=p.id}
-    if(ph.length){await tx('readwrite',t=>{ph.forEach(p=>t.objectStore('photos').put(p));t.objectStore('books').put(b)});k++}}}
-  await list();say3(k?`${k}本を入れました`:'もう全部入っています')}
+    const nv=vo&&JSON.stringify(vo)!==JSON.stringify(b.vo);if(nv)b.vo=vo;
+    if(ph.length||nv){await tx('readwrite',t=>{ph.forEach(p=>t.objectStore('photos').put(p));t.objectStore('books').put(b)});ph.length?k++:w++}}}
+  await list();say3(k?`${k}本を入れました`:w?`${w}本に声を入れました`:'もう全部入っています')}
  catch(e){await list().catch(()=>{});fail(e)}finally{busy=false;E.classList.remove('bz')}}
 const savP=async(p,ch)=>{const n={...p,...ch};await tx('readwrite',t=>{t.objectStore('photos').put(n)});Object.assign(p,ch);await thumb(p)};
 
@@ -7451,10 +7452,19 @@ const UI={en:{again:'Listen again',guess:'Guess!',tap:'Tap the picture!',yes:'Ye
  ko:{again:'다시 듣기',guess:'맞혀 보자!',tap:'그림을 눌러 봐!',yes:'맞았어!',no:'좋은 생각이야! 다시 골라 봐.',next:'다음',mim:'따라 말해 보자!',rec:'녹음',stop:'멈추기',mine:'내 목소리 듣기',nomic:'소리 내어 말해 보자!',end:'끝!',re:'다시 읽기',fin:'마치기',start:'시작',shelf:'그림책',cont:'이어서 읽기',zero:'처음부터',none:'아직 책이 없어요',stamp:'도장을 받았어!',play:'게임하기',who:'이 소리는 어느 것일까?',ord:'나온 순서대로 눌러 봐!',good:'참 잘했어!',wr:w=>`「${w}」 써 보자!`,wd:'다시 보기',we:'지우기'}};
 const IC=Object.fromEntries(Object.entries({spk:'<path d="M3 9v6h4l5 5V4L7 9z"/><path d="M16 8a6 6 0 0 1 0 8M18.5 5a10 10 0 0 1 0 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',mic:'<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',pause:'<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>',stop:'<rect x="5" y="5" width="14" height="14" rx="2"/>',next:'<path d="M7 4l12 8-12 8z"/>'}).map(([k,v])=>[k,`<svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true">${v}</svg>`]));
 const V=document.createElement('section');V.id='ehV';V.hidden=true;V.setAttribute('aria-label','写真絵本');document.body.append(V);
-let R=null,spT=0,utt=null;
+let R=null,spT=0,spN=0,utt=null,EV=null,dg=0;
 const vo=l=>{const q=v=>(/premium|enhanced|プレミアム|拡張/i.test(v.name)?3:0)+(/samantha|ava|allison|kyoko|o-ren|yuna|google/i.test(v.name)?2:0)+(v.lang.replace('_','-')==='en-US')-(/eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley/i.test(v.name)?4:0);return speechSynthesis.getVoices().filter(v=>v.lang.toLowerCase().startsWith(l)).sort((a,b)=>q(b)-q(a))[0]};
-const hush=()=>{clearTimeout(spT);try{speechSynthesis.cancel()}catch(e){}};
-function speak(t){hush();if(!t||!R)return;const l=R.b.lang;spT=setTimeout(()=>{try{utt=new SpeechSynthesisUtterance(t);utt.lang={en:'en-US',ja:'ja-JP',ko:'ko-KR'}[l];utt.rate=.85;const v=vo(l);if(v)utt.voice=v;speechSynthesis.speak(utt)}catch(e){}},80)}
+const hush=()=>{spN++;vStop();clearTimeout(spT);try{speechSynthesis.cancel()}catch(e){}};
+// こえ: お話の 文＝本の vo（お話のファイルが 入れる。公開しない）、画面の 文＝eh/voice.json。どちらも {文: mp3 の base64}（~/MojiApp/make_ohvoice.py）。録音が ない 文（おうちで 書いた 本・なおした 文）だけ たんまつの よみあげ
+const ev=()=>EV??=fetch('eh/voice.json?v='+APP_VER).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>{EV=null;return{}});
+// ピンポン・ファンファーレと こえを かさねない: なりはじめから w ミリびょう あとに こえを 出す（アプリの ほかの ところと おなじ 間）
+const ding=(f=chime,w=350)=>{dg=performance.now()+w;try{f()}catch(e){}};
+// こえが おわるまでの びょうを かえす。たんまつの よみあげは 0
+async function speak(t){hush();t=t?.trim();if(!t||!R)return 0;const l=R.b.lang,n=spN;
+ try{const v=R.b.vo?.[t]||(await ev())[l]?.[t];if(v){const c=A(),d=await c.decodeAudioData(Uint8Array.from(atob(v),x=>x.charCodeAt(0)).buffer);if(n!==spN)return 0;const s=c.createBufferSource(),w=Math.max(0,dg-performance.now())/1e3;s.buffer=d;s.connect(c.destination);s.start(c.currentTime+w);vAll.push(s);return w+d.duration}}catch(e){console.error(e)}
+ if(n===spN)spT=setTimeout(()=>{try{utt=new SpeechSynthesisUtterance(t);utt.lang={en:'en-US',ja:'ja-JP',ko:'ko-KR'}[l];utt.rate=.85;const v=vo(l);if(v)utt.voice=v;speechSynthesis.speak(utt)}catch(e){}},80);return 0}
+// せいかいの こえが おわってから つぎへ（みじかい こえ・たんまつの よみあげは 1.8びょう）
+const after=(p,f)=>{const r=R,k=r.k,go=()=>R===r&&r.k===k&&f(),z=setTimeout(go,1800);p.then(d=>{if(d>1.5){clearTimeout(z);setTimeout(go,d*1e3+300)}})};
 // 録音は この 変数の 中だけ。画面を かえたら けす（保存・送信 しない）
 let rc=null,clip=null;
 function recOff(){if(rc){const r=rc;rc=null;clearTimeout(r.t);r.m&&(r.m.ondataavailable=r.m.onstop=null);try{r.m?.state==='recording'&&r.m.stop()}catch(e){}r.s.getTracks().forEach(t=>t.stop())}if(clip){clip.pause();URL.revokeObjectURL(clip.src);clip=null}try{ac&&ac.state!=='running'&&ac.resume()}catch(e){}}
@@ -7472,13 +7482,13 @@ function quizGo(){const L=items(R.b);R.Q={L,q:mix(L).slice(0,6),n:0,o:null};quiz
 function quizShow(){const r=R,Q=r.Q,T=UI[r.b.lang];r.k++;recOff();Q.w=0;let tx,mid,ag='';
  if(Q.n<Q.q.length){const a=Q.q[Q.n];Q.c=mix([a,...mix(Q.L.filter(x=>x!==a)).slice(0,2)]);r.say=a.m;tx=esc(a.m)+`<small>${Q.wh||T.who}</small>`}
  else if(!Q.o&&!Q.nx){const p=new Set(mix(Q.L).slice(0,4));Q.o=Q.L.filter(x=>p.has(x));Q.t=0;Q.c=mix(Q.o);r.say=T.ord;tx=T.ord}
- else{if(r.v)return vEnd();V.innerHTML=`<div class="evP evG">${STAR}</div><p class="evT">${T.good}</p><div class="evB"><button data-v="stop" class="m">${IC.next}${T.fin}</button></div>`;try{fanfare()}catch(e){}return speak(T.good)}
+ else{if(r.v)return vEnd();V.innerHTML=`<div class="evP evG">${STAR}</div><p class="evT">${T.good}</p><div class="evB"><button data-v="stop" class="m">${IC.next}${T.fin}</button></div>`;ding(fanfare,1200);return speak(T.good)}
  V.innerHTML=`<div class="evH"><button data-v="stop">${esc(r.exit||T.fin)}</button></div><p class="evT evM" lang="${r.b.lang}">${tx}</p><div class="evQ evL">${Q.c.map(card).join('')}</div><div class="evB"><button data-v="again">${IC.spk}${T.again}</button></div>`;speak(r.say)}
 function quizTap(x){const r=R,Q=r.Q,T=UI[r.b.lang],c=Q.c[+x.dataset.i];if(Q.w||x.classList.contains('e-ok'))return;
  if(Q.o){if(c!==Q.o[Q.t]){x.classList.add('e-no');setTimeout(()=>x.classList.remove('e-no'),900);return speak(T.no)}
-  x.classList.add('e-ok');x.insertAdjacentHTML('beforeend',`<i>${++Q.t}</i>`);try{chime()}catch(e){}if(Q.t<Q.o.length)return speak(c.label);Q.w=1}
- else{if(c!==Q.q[Q.n]){x.classList.add('e-no');return speak(T.no)}x.classList.add('e-ok');Q.w=1;Q.n++;try{chime()}catch(e){}speak(T.yes+' '+c.label)}
- const k=r.k;setTimeout(()=>R===r&&r.k===k&&quizShow(),1800)}
+  x.classList.add('e-ok');x.insertAdjacentHTML('beforeend',`<i>${++Q.t}</i>`);ding();if(Q.t<Q.o.length)return speak(c.label);Q.w=1}
+ else{if(c!==Q.q[Q.n]){x.classList.add('e-no');return speak(T.no)}x.classList.add('e-ok');Q.w=1;Q.n++;ding();return after(speak(T.yes+' '+c.label),quizShow)}
+ after(Promise.resolve(0),quizShow)}
 const chs=s=>{const L=s.quiz.choices.map((c,i)=>({...c,i,s:pic(c.pic)?.s})).filter(c=>c.s||c.label);return L.length>1&&L.some(c=>c.i===s.quiz.answer)?L:null};
 function mix(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
 function begin(o){if(R)stop();R={k:0,bg:bgW,...o};V.hidden=false;try{A();bgm('off');const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}}
@@ -7497,7 +7507,7 @@ function wWord(b){const M=b.spreads.map(s=>s.mimic),A=b.spreads.map(s=>s.quiz?.c
 function write({w,L},n){const r=R,k=++r.k,l=r.b.lang,T=UI[l],c=L[n];hush();recOff();r.st='write';r.say=n?c:T.wr(w,c)+(l==='en'?' '+w:'');
  V.innerHTML=`<div class="evH"><button data-v="stop">${esc(r.exit||T.fin)}</button></div><p class="evT" lang="${l}">${esc(T.wr(w,c))}</p><div class="evW"><div class="evWp"><canvas aria-label="${c}"></canvas></div><div class="evWs"><div class="evP"></div><b lang="${l}">${(l==='en'?[c,w.slice(1)]:L).map((x,i)=>`<span class="${i===n?'on':''}">${x}</span>`).join('')}</b></div></div><div class="evB"><button data-v="again">${IC.spk}${T.again}</button><button data-v="wd">${T.wd}</button><button data-v="we">${T.we}</button></div>`;
  if(r.o)V.querySelector('.evP').append(r.o);const S=KOT.tRef(c),on=()=>R===r&&r.k===k;
- r.W=KOT.trPad(V.querySelector('.evWp canvas'),S,S.length>3?9:11.5,on,()=>{try{chime()}catch(e){}V.querySelector('.evWp').insertAdjacentHTML('beforeend',STAR);
+ r.W=KOT.trPad(V.querySelector('.evWp canvas'),S,S.length>3?9:11.5,on,()=>{ding();V.querySelector('.evWp').insertAdjacentHTML('beforeend',STAR);
   if(!r.exit){if(l==='ko')KOT.trOk(KOT.wL(w)[n].id);else{const G=got[l==='ja'?'h':'a'];if(!G.includes(c))G.push(c);save()}}
   const z=n+1>=L.length;speak(z?w:c);setTimeout(()=>on()&&(z?turn():write({w,L},n+1)),1900)});
  r.W.demo();speak(r.say)}
@@ -7518,15 +7528,15 @@ function step(st){const r=R,b=r.b,s=r.s,T=UI[b.lang],n=b.spreads.length;r.k++;re
  if(st==='end'){say=tx=T.end;if(!r.exit){say+=' '+T.stamp;mid=`<div class="evS">${STAR}<b>${T.stamp}</b></div>`}bt=(items(b).length>1?B1('qz','',T.play):'')+B1('re','',T.re)+B1('stop','next',T.fin,1)}
  r.say=say;const cv=(st==='open'||st==='mimic')&&r.o||r.c;
  V.innerHTML=`<div class="evH"><button data-v="stop">${esc(r.exit||T.fin)}</button><span aria-label="${Math.min(r.i+1,n)} / ${n}">${b.spreads.map((_,i)=>`<i class="${i<r.i?'e-d':i===r.i?'e-n':''}"></i>`).join('')}</span></div><div class="evP e-${st}"${st==='tap'?` data-v="opn" role="button" tabindex="0" aria-label="${T.tap}"`:''}></div>${tx?`<p class="evT" lang="${b.lang}">${esc(tx)}${st==='mimic'?`<small>${T.mim}</small>`:''}</p>`:''}${mid}${bt?`<div class="evB">${bt}</div>`:''}`;
- if(cv)V.querySelector('.evP').append(cv);if(st==='end')try{fanfare()}catch(e){}speak(say)}
+ if(cv)V.querySelector('.evP').append(cv);if(st==='end')ding(fanfare,1200);speak(say)}
 V.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset.v==='opn'){e.preventDefault();e.target.click()}});
 V.addEventListener('click',e=>{const x=e.target.closest('[data-v]');if(!x||!R)return;const v=x.dataset.v,T=UI[R.b.lang];
  if(v==='stop')stop();else if(v==='again'){if(rc)return;clip?.pause();speak(R.say)}else if(v==='turn'){x.disabled=true;adv()}else if(v==='re'){R.i=-1;x.disabled=true;turn()}
  else if(v==='qz')quizGo();else if(v==='qa')quizTap(x);else if(v==='vg')vGo(x);else if(v==='vs'){if(R.on)vRest();else if(R.pz)vShow()}else if(v==='vw')tmDue()?stop():vShow();
  else if(v==='rec')record();else if(v==='wd'||v==='we'){const W=R.W;if(!W.live&&!W.done)v==='wd'?W.demo():W.wipe()}else if(v==='mine'){hush();if(clip){clip.currentTime=0;clip.play().catch(e=>console.error(e))}}
- else if(v==='opn'){try{chime()}catch(e){}step('open')}
+ else if(v==='opn'){ding();step('open')}
  else if(v==='ch'){if(V.querySelector('.evQ .e-ok'))return;const i=+x.dataset.i;if(i!==R.s.quiz.answer){x.classList.add('e-no');return speak(T.no)}
-  x.classList.add('e-ok');try{chime()}catch(e){}speak(T.yes+' '+(R.s.quiz.choices[i].label||''));const r=R,k=r.k;setTimeout(()=>R===r&&r.k===k&&step('tap'),1800)}
+  x.classList.add('e-ok');ding();after(speak(T.yes+' '+(R.s.quiz.choices[i].label||'')),()=>step('tap'))}
  else step(v)});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&R){hush();if(rc||clip||R.ask){const m=R.st==='mimic';recOff();if(m)step('mimic'),hush()}}});
 
@@ -7619,8 +7629,8 @@ const vHead=()=>`<div class="evH"><button data-v="stop">${UI[R.b.lang].fin}</but
 function vBook(b,P,done){begin({b,P,i:-1,v:1,done});ytApi().catch(()=>{});return b.ng?vNg():vGuess()}
 async function vGuess(){const r=R,k=++r.k,a=r.b.quiz.items[0],U=new Set(r.b.quiz.items.map(x=>x.pic)),L=mix([{k:a.pic,label:a.label,s:pic(a.pic)?.s,a:1},...mix(VD.map(picFind).filter(c=>c&&!U.has(c.k))).slice(0,2).map(c=>({k:c.k,label:picLab(c,r.b.lang),s:c.s}))]),p=r.P.get(r.b.cover.photo),c=p&&await draw(p,1000).catch(()=>null);
  if(R!==r||r.k!==k)return;r.G=L;r.say=VX[r.b.lang].q;V.innerHTML=`${vHead()}<div class="evP">${c?'':`<b class="evC" lang="${r.b.lang}">${esc(r.b.title)}</b>`}</div><p class="evT" lang="${r.b.lang}">${r.say}</p><div class="evQ">${L.map((x,i)=>card(x,i).replace('"qa"','"vg"')).join('')}</div><div class="evB"><button data-v="again">${IC.spk}${UI[r.b.lang].again}</button></div>`;if(c)V.querySelector('.evP').append(c);speak(r.say)}
-function vGo(x){const r=R,k=r.k,T=UI[r.b.lang],c=r.G[x.dataset.i];if(V.querySelector('.evQ .e-ok'))return;if(!c.a){x.classList.add('e-no');return speak(T.no)}
- x.classList.add('e-ok');try{chime()}catch(e){}speak(T.yes+' '+(c.label||''));setTimeout(()=>R===r&&r.k===k&&vShow(),1800)}
+function vGo(x){const r=R,T=UI[r.b.lang],c=r.G[x.dataset.i];if(V.querySelector('.evQ .e-ok'))return;if(!c.a){x.classList.add('e-no');return speak(T.no)}
+ x.classList.add('e-ok');ding();after(speak(T.yes+' '+(c.label||'')),vShow)}
 // プレイヤーは さわれない（pointer-events）。とめたら 消して「つづきを みる」に する。さいしょの ▶ だけ iPad では iframe を じかに おす（.tap＝わくの そとへ 題名と ロゴを 出す。Watch & Learn と 同じ）
 function vShow(){const r=R,b=r.b,X=VX[b.lang];r.k++;hush();vKill();const my=vn,on=()=>R===r&&my===vn;r.st='vid';r.on=r.dn=r.pz=0;
  V.innerHTML=`${vHead()}<div class="evY" data-v="vs"><div class="evYf${TCH?' tap':''}"><div id="evYi"></div></div></div><div class="evB"><p class="evT" lang="${b.lang}" hidden>${X.tap}</p><button data-v="vs" class="m" hidden>${IC.pause}${X.pause}</button></div>`;
@@ -7636,14 +7646,14 @@ addEventListener('blur',()=>setTimeout(()=>{if(R?.st==='vid'&&!R.on&&!R.pz&&vp&&
 function vRest(){const r=R;if(!r?.on||r.dn)return;try{if(!r.ad())r.pos=vp.getCurrentTime()}catch(e){}vKill();r.on=0;r.pz=1;V.querySelector('.evY').innerHTML=`<span class="evR">${IC.next}</span>`;const b=V.querySelector('.evB button');b.innerHTML=IC.next+VX[r.b.lang].play}
 function vDone(){const r=R,b=r.b,t=b.quiz.type;if(r.dn)return;r.dn=1;vKill();r.on=0;r.st='';r.pos=null;if(tmDue()){vStamp(r);return stop()}if(t==='none')return vEnd();
  const L=b.quiz.items.map(x=>({k:x.pic,label:x.label,s:pic(x.pic)?.s,m:t==='sound'?x.say:x.label}));r.Q={L,q:t==='order'?[]:mix(L),n:0,o:null,nx:t!=='order',wh:t==='find'?VX[b.lang].find:''};quizShow()}
-function vEnd(){const r=R,T=UI[r.b.lang];r.k++;vStamp(r);r.say=T.stamp;V.innerHTML=`${vHead()}<div class="evP evG">${STAR}</div><p class="evT" lang="${r.b.lang}">${T.stamp}</p><div class="evB"><button data-v="vw">${VX[r.b.lang].watch}</button><button data-v="stop" class="m">${IC.next}${T.fin}</button></div>`;try{fanfare()}catch(e){}speak(T.good+' '+T.stamp)}
+function vEnd(){const r=R,T=UI[r.b.lang];r.k++;vStamp(r);r.say=T.stamp;V.innerHTML=`${vHead()}<div class="evP evG">${STAR}</div><p class="evT" lang="${r.b.lang}">${T.stamp}</p><div class="evB"><button data-v="vw">${VX[r.b.lang].watch}</button><button data-v="stop" class="m">${IC.next}${T.fin}</button></div>`;ding(fanfare,1200);speak(T.good+' '+T.stamp)}
 // 見られない とき（削除・埋め込み不可・ネットなし）
 function vNg(){const r=R,X=VX[r.b.lang];r.k++;vKill();r.st='';r.on=0;r.say=X.ask;V.innerHTML=`${vHead()}<div class="evP"><b class="evC" lang="${r.b.lang}">${esc(r.b.title)}</b></div><p class="evT" lang="${r.b.lang}">${X.ask}</p><div class="evB"><button data-v="again">${IC.spk}${UI[r.b.lang].again}</button></div>`;speak(X.ask)}
 window.ehOn=()=>R?.st==='vid'?!!R.on:null;// 学習タイマー: 動画の あいだは さわらなくても かぞえる、とめて いる あいだは かぞえない
 
 // ---- 本棚（子ども）。言語ごと。data-eh="en|ja|ko" の ボタンで ひらく（英語の島・にほんごの島・도서관）
 const H=$('#eh');let shN=0;
-async function shelf(l){const k=++shN,T=UI[l];A();view('eh');if(TMV!=='eh')return;H.lang=l;H.innerHTML=`<div class="top"><button class="back" data-h="back">${l==='en'?'Back':l==='ko'?'뒤로':'もどる'}</button></div><h2 class="ptitle">${T.shelf}</h2><div class="esL"></div>`;
+async function shelf(l){const k=++shN,T=UI[l];A();ev();view('eh');if(TMV!=='eh')return;H.lang=l;H.innerHTML=`<div class="top"><button class="back" data-h="back">${l==='en'?'Back':l==='ko'?'뒤로':'もどる'}</button></div><h2 class="ptitle">${T.shelf}</h2><div class="esL"></div>`;
  const G=H.querySelector('.esL');try{const[L,pr]=await Promise.all([tx('readonly',t=>t.objectStore('books').getAll()),tx('readonly',t=>t.objectStore('progress').getAll())]),M=new Map(pr.map(p=>[p.bookId,p]));
   const bs=L.filter(b=>b.lang===l&&(b.kind==='video'||b.spreads.length)).sort((a,b)=>a.at-b.at);if(k!==shN)return;if(!bs.length){G.innerHTML=`<p class="esN">${T.none}</p>`;return}
   // 表紙の 写真が なければ はじめの 場面の 絵
