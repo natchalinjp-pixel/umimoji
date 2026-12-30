@@ -1781,12 +1781,15 @@ body:has(#mi:not([hidden])){color-scheme:light;color:var(--ink)}main:has(>#mi:no
 .fyWin{font-size:110px;text-align:center;line-height:1;color:#ffc23d;text-shadow:0 0 30px #ffe39a}
 @media (orientation:portrait){.fyM{flex-direction:column-reverse;align-items:center}.fyB{align-self:stretch;flex:0 1 auto;margin-bottom:auto}.fyM{--pw:min(36vw,21vh)}.fyM.wide{--pw:min(28vw,15vh)}.fyL{grid-template-columns:repeat(3,1fr)}.fyTwo{flex-direction:column}}
 .fyPh{margin:0 auto;padding:12px 12px 4px;background:#fff;border:6px solid #c99a62;border-radius:14px;text-align:center}.fyPh img{border:0;border-radius:6px}.fyPh figcaption{font-size:22px}
-.fyZ.basket-fuyu,.fyZ.basket-natsu{position:relative;border-width:8px;font-weight:700}
-.fyZ.basket-fuyu{background:linear-gradient(#d6ecff,#79b4f2);border-color:#3f7fd6;box-shadow:0 6px 0 #2b5fa8;color:#0f3a75}
-.fyZ.basket-natsu{background:linear-gradient(#fff3a6,#ffac4a);border-color:#f07c1e;box-shadow:0 6px 0 #bd5a0c;color:#7a3200}
-.fyZ.basket-fuyu::before,.fyZ.basket-natsu::before{position:absolute;top:2px;left:10px;font-size:54px;line-height:1.1}
-.fyZ.basket-fuyu::before{content:'❄\FE0E';color:#fff;text-shadow:0 2px 4px #2b5fa8}
-.fyZ.basket-natsu::before{content:'☀\FE0E';color:#f4511e;text-shadow:0 0 6px #fff}
+.fyZ[class*=basket-]{width:min(370px,43vw);gap:2px;padding:14px 14px 18px;border:7px solid #fff;border-radius:48px;font-weight:700}
+.fyZ.basket-fuyu{background:radial-gradient(circle,#fff 3.5px,transparent 4.5px) 0 0/38px 38px,radial-gradient(circle,#fff 2px,transparent 3px) 19px 19px/38px 38px,linear-gradient(#cfe6ff,#a9ccfa);box-shadow:0 0 0 4px #8fb6ee,0 10px 0 4px #7aa3e0;color:#2c5296}
+.fyZ.basket-natsu{background:radial-gradient(circle,#fff 3.5px,transparent 4.5px) 0 0/38px 38px,radial-gradient(circle,#fff 2px,transparent 3px) 19px 19px/38px 38px,linear-gradient(#ffe9a8,#ffc3a0);box-shadow:0 0 0 4px #ffac7d,0 10px 0 4px #f0915f;color:#b04a1c}
+.fyZ[class*=basket-]>img{height:min(230px,28vh);filter:drop-shadow(0 8px 6px rgba(60,40,90,.22))}
+.fyZ[class*=basket-] span{margin-top:-6px;padding:2px 26px 8px;border-radius:999px;background:#fff;text-align:center;line-height:1.5;white-space:nowrap;box-shadow:0 4px 0 rgba(60,40,90,.12)}
+.fyZ[class*=basket-] em{font-style:normal;font-size:1.8em}
+.fyZ[class*=basket-] br{display:none}
+.fyZ[class*=basket-] rt{font-size:.55em}
+.fyNow:has(~.fyR [class*=basket-]) img{height:min(125px,16vh)}
 /*FYCSSEND*/
 /*EHONCSS*/
 #ehP{position:fixed;inset:0;z-index:63;overflow:auto;-webkit-overflow-scrolling:touch;background:#f3f6fa;color:#34435a;color-scheme:light;font-size:17px;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
@@ -8078,7 +8081,7 @@ function diff(s,o){const got_=new Set();frame(panel(s.q)+`<div class="fyTwo"><di
 function words(s,o){const heard=new Set();frame(`<div class="fyR">${s.w.map((w,i)=>`<button class="fyC" data-i="${i}">${im(w[2])}<span>${tx(w[0])}</span><small>${tx(w[1])}</small></button>`).join('')}</div><button class="fyN" data-i="n">つぎへ</button>`,{...o,p:'cape',cls:'wide'});
  on=async b=>{if(b.dataset.i==='n')return adv();stop();const t=tok,w=s.w[+b.dataset.i];b.classList.add('lit');await sp(w[0]);if(live(t))await sp(w[1]);b.classList.remove('lit')};
  (async()=>{const t=tok;for(let i=0;i<s.w.length&&live(t);i++){const e=F.querySelectorAll('.fyC')[i];e.classList.add('lit');await sp(s.w[i][0]);if(live(t))await sp(s.w[i][1]);e.classList.remove('lit')}})()}
-function sort(s,o){let k=0;const put=[[],[]];const show=()=>{stop();const x=s.i[k];frame(panel(s.q)+(x?`<div class="fyNow">${im(x[1])}<span>${tx(x[0])}</span></div>`:'')+`<div class="fyR">${s.z.map((z,j)=>`<button class="fyC fyZ${z[1].startsWith('basket-')?' '+z[1]:''}" data-i="${j}">${im(z[1])}<span>${tx(z[0])}</span><div class="fyIn">${put[j].map(p=>im(p)).join('')}</div></button>`).join('')}</div>`,{...o,cls:'wide'})};
+function sort(s,o){let k=0;const put=[[],[]];const show=()=>{stop();const x=s.i[k];frame(panel(s.q)+(x?`<div class="fyNow">${im(x[1])}<span>${tx(x[0])}</span></div>`:'')+`<div class="fyR">${s.z.map((z,j)=>`<button class="fyC fyZ${z[1].startsWith('basket-')?' '+z[1]:''}" data-i="${j}">${im(z[1])}<span>${z[1].startsWith('basket-')?tx(z[0]).replace(/^(ふゆ|なつ)の /,'<em>$1</em>の<br>').replace(/([ァ-ヶー]+)（([ぁ-ゖー]+)）/,'<ruby>$1<rt>$2</rt></ruby>'):tx(z[0])}</span><div class="fyIn">${put[j].map(p=>im(p)).join('')}</div></button>`).join('')}</div>`,{...o,cls:'wide'})};
  on=async b=>{const j=+b.dataset.i,x=s.i[k];if(!x)return;stop();const t=tok;if(j!==x[2]){await sp(x[0]);if(live(t))sp(FYL.again);return}put[j].push(x[1]);k++;show();const u=tok;await sp(x[0]);if(!live(u))return;if(k===s.i.length){await sp(FYL.ok);if(live(u))adv()}else sp(s.i[k][0])};
  show();(async()=>{const t=tok;await sp(s.q);if(live(t))sp(s.i[k][0])})()}
 // ペアさがし: 同じ 絵を 2つ 押す。見つけた 数を かぞえる
