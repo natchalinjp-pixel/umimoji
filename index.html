@@ -1756,7 +1756,7 @@ body:has(#mi:not([hidden])){color-scheme:light;color:var(--ink)}main:has(>#mi:no
 .fyC img{width:100%;height:min(150px,20vh);object-fit:contain}
 .fyC small{font-size:.75em;font-weight:700}
 .fyC.lit{border-color:#ffc23d;box-shadow:0 0 0 6px #ffe39a,0 6px 0 #a9c4e6;transform:translateY(-4px)}
-.fyC.ok{border-color:#ffb400;background:#fff6cf}
+.fyPr .fyC{width:min(150px,22vw)}.fyPr{max-width:560px;margin:auto}.fyC.fyFl img{transform:scaleX(-1)}.fyC.ok{border-color:#ffb400;background:#fff6cf}
 .fyZ{width:min(320px,40vw)}.fyIn{display:flex;flex-wrap:wrap;gap:4px;min-height:52px}.fyIn img{width:48px;height:48px}
 .fyNow{display:flex;justify-content:center;align-items:center;gap:14px;font-size:30px}.fyNow img{height:min(150px,20vh)}
 .fyPic{position:relative;align-self:center;max-width:100%}.fyPic img{display:block;max-width:100%;max-height:52vh;border-radius:22px;border:5px solid #fff}
@@ -1768,7 +1768,7 @@ body:has(#mi:not([hidden])){color-scheme:light;color:var(--ink)}main:has(>#mi:no
 .fyMic i{position:absolute;inset:-6px;border-radius:50%;border:5px dotted #fff;opacity:0;pointer-events:none}
 .fyMic.on i{animation:fyRing 1.6s ease-out infinite}.fyMic.on i+i{animation-delay:.8s}
 @keyframes fyRing{from{transform:scale(1);opacity:1}to{transform:scale(1.7);opacity:0}}
-.fyHint{margin:0;font-size:22px}.fyHeard{text-align:center;min-height:0}
+.fyHint{margin:0;font-size:26px;text-align:center}.fyHeard{text-align:center;min-height:0}
 .fyCh{display:inline-flex;align-items:center;gap:10px;padding:8px 22px;border-radius:999px;background:#fff;font-size:28px}.fyCh img{height:70px}
 .brr .fyP{animation:fyBrr .18s linear infinite}@keyframes fyBrr{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
 .fyL{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;padding:6px}
@@ -3526,7 +3526,7 @@ $('#pzBack')?.addEventListener('click',()=>{renderGrid();view('home')});
 {const hold=el=>{let t;el.classList.add('pzHold');const off=()=>{clearTimeout(t);el.classList.remove('hold')},on=e=>{e.preventDefault();off();el.classList.add('hold');t=setTimeout(()=>{off();otn(pzParent)},3000)};
  el.addEventListener('touchstart',on,{passive:false});el.addEventListener('touchend',off);el.addEventListener('touchcancel',off);el.onpointerdown=e=>{if(e.pointerType!=='touch')on(e)};el.onpointerup=e=>{if(e.pointerType!=='touch')off()}};
  const c=$('#pzCorner');if(c){hold(c);const h=c.parentNode.querySelector('.ptitle');if(h)hold(h)}}
-const APP_VER='2026.12.30-2';// こうしん する たび に かえる（おや よう せってい に でる）
+const APP_VER='2026.12.31-1';// こうしん する たび に かえる（おや よう せってい に でる）
 function pzParent(){const cats=Object.keys(PZ.price),st=(k,v)=>`<span class="pzSt"><button data-a="${k}" data-d="-1">−</button><b>${v}</b><button data-a="${k}" data-d="1">＋</button></span>`;
  pzModal(`<h3>おや よう せってい</h3><div class="pzPar">${coHTML()}
  <p>プリンセス <button data-a="all">ぜんいん よぶ</button><button data-a="none">さいしょに もどす</button></p>
@@ -7864,7 +7864,7 @@ window.EH_T={VD,picFind,vBook,now:()=>R,yp:()=>vp,ytId,vCheck,shelf,items,wWord,
 }
 //EHONEND
 //FYCODE
-const FYREADY=[0, 1, 2, 3, 4, 5];
+const FYREADY=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
 // テーマ学習「ふゆ」の なかみ。文は '画面の文|読み（漢字まじり。こえ用）'。カタカナの言葉は（ひらがな）を つける
 // 絵の 名前: 'ja/…' などは アプリに もう ある絵、ほかは site/fy/<名前>.webp（たりなければ そのセットは 出ない）
 const FYP={ // プリンセス
@@ -7927,7 +7927,56 @@ const FYS=[
   {type:'talk',turns:[{q:'さむいね。なにを きる？|寒いね。何を着る？',k:['coat','muffler','boushi','tebukuro','kutsushita']},{q:'てぶくろも いるかな？|手袋もいるかな？',k:['tebukuro','muffler','boushi'],yes:1}]},
   {type:'words',w:[['きる|着る','ふくは きる|服は着る','coat'],['はめる','てぶくろは はめる|手袋ははめる','tebukuro'],['まく|巻く','マフラー（まふらー）は まく|マフラーは巻く','muffler']]},
   {type:'ask',q:'マフラー（まふらー）は どこに まく？|マフラーはどこに巻く？',c:[['くび|首','kubi',1],['て|手','ja/jp-te',0],['あし|足','ashi',0]]},
-  {type:'talk',turns:[fyT('いっしょに いおう。ふゆは さむいから、コート（こーと）を きる。|一緒に言おう。冬は寒いから、コートを着る。',/コート|こーと|さむ|寒|ふゆ|冬/,'じょうずに いえたね！|上手に言えたね！','ふゆは さむいから、コート（こーと）を きる。|冬は寒いから、コートを着る。','coat')]}]}];
+  {type:'talk',turns:[fyT('いっしょに いおう。ふゆは さむいから、コート（こーと）を きる。|一緒に言おう。冬は寒いから、コートを着る。',/コート|こーと|さむ|寒|ふゆ|冬/,'じょうずに いえたね！|上手に言えたね！','ふゆは さむいから、コート（こーと）を きる。|冬は寒いから、コートを着る。','coat')]}]},
+ {t:'さむい ところの どうぶつ|寒い所の動物',bg:'ike',steps:[
+  {type:'ask',q:'こおりの うえに すむのは どれかな？|氷の上に住むのはどれかな？',c:[['ペンギン（ぺんぎん）|ペンギン','pengin',1],['ねこ|猫','ja/jp-neko',0]]},
+  {type:'sort',q:'さむい ところの こと ちかくの こに わけよう|寒い所の子と近くの子に分けよう',z:[['さむい ところ|寒い所','bg-ike'],['ちかくの まち|近くの町','bg-machi']],
+   i:[['ペンギン（ぺんぎん）|ペンギン','pengin',0],['いぬ|犬','ja/jp-inu',1],['シロクマ（しろくま）|シロクマ','shirokuma',0],['ねこ|猫','ja/jp-neko',1],['アザラシ（あざらし）|アザラシ','azarashi',0],['すずめ|雀','suzume',1]]},
+  {type:'story',p:[['ペンギン（ぺんぎん）は さむい ところで くらして いるよ|ペンギンは寒い所で暮らしているよ','ph-pengin'],['シロクマ（しろくま）は こおりの うえを あるくよ|シロクマは氷の上を歩くよ','ph-shirokuma'],['アザラシ（あざらし）の あかちゃんは ふわふわだよ|アザラシの赤ちゃんはふわふわだよ','ph-azarashi']]},
+  {type:'words',w:[['け|け','からだを まもる ふわふわ|体を守るふわふわ','ke'],['しぼう|脂肪','かわの したの あたたかい ところ|皮の下の温かいところ','shibou'],['うみ|海','ひろくて しょっぱい みず|広くてしょっぱい水','ja/jp-umi']]},
+  {type:'ask',q:'ペンギン（ぺんぎん）は どうして さむくても へいきなのかな？|ペンギンはどうして寒くても平気なのかな？',c:[['しぼうと はねが あるから|脂肪と羽があるから','shibou',1],['コート（こーと）を かったから|コートを買ったから','coat',0]]},
+  {type:'talk',turns:[fyT('いって みよう。シロクマ（しろくま）は ゆきの いろだね|言ってみよう。シロクマは雪の色だね',/しろくま|白くま|白熊|シロクマ|ゆき|雪|いろ|色/,'ほんとだね。まっしろだね|本当だね。真っ白だね','シロクマ（しろくま）は ゆきの いろだね|シロクマは雪の色だね','shirokuma'),
+   {q:'どの どうぶつが すき？|どの動物が好き？',c:[['pengin','pengin','ペンギン（ぺんぎん）|ペンギン',/ぺんぎん|ペンギン/,'ペンギン（ぺんぎん）、よちよち かわいいね|ペンギン、よちよちかわいいね'],['shirokuma','shirokuma','シロクマ（しろくま）|シロクマ',/しろくま|白くま|白熊|シロクマ|くま|熊/,'シロクマ（しろくま）、おおきいね|シロクマ、大きいね'],['azarashi','azarashi','アザラシ（あざらし）|アザラシ',/あざらし|アザラシ/,'アザラシ（あざらし）、まんまるだね|アザラシ、まんまるだね']]}]}]},
+ {t:'ゆきと こおり|雪と氷',bg:'ike',steps:[
+  {type:'ask',q:'ゆきだるまを つくろう。さいしょは どれ？|雪だるまを作ろう。最初はどれ？',c:[['ゆきだまを まるめる|雪玉を丸める','yukidama',1],['かおを つける|顔をつける','yukidaruma',0]]},
+  {type:'ask',q:'つぎは どうする？|次はどうする？',c:[['ゆきだまを かさねる|雪玉を重ねる','yukidama-2',1],['おゆを かける|お湯をかける','mizu',0]]},
+  {type:'ask',q:'さいごは どうする？|最後はどうする？',c:[['かおを つける|顔をつける','yukidaruma',1],['こおりに する|氷にする','koori',0]]},
+  {type:'story',p:[['つめたくて かたい こおりだよ|冷たくて固い氷だよ','koori'],['あたたかい へやに おくと、とけて きたよ|温かい部屋に置くと、とけてきたよ','koori-tokeru'],['ぜんぶ とけて、みずに なったよ|全部とけて、水になったよ','mizu']]},
+  {type:'words',w:[['とける|溶ける','こおりが みずに なること|氷が水になること','koori-tokeru'],['こおる|凍る','みずが かたく なること|水が固くなること','koori'],['つめたい|冷たい','さわると ひやっと するよ|触るとひやっとするよ','tsumetai']]},
+  {type:'ask',q:'こおりを あたたかい へやに おくと どうなる？|氷を温かい部屋に置くとどうなる？',c:[['とけて みずに なる|とけて水になる','mizu',1],['おおきく なる|大きくなる','koori',0]]},
+  {type:'talk',turns:[fyT('いって みよう。ゆきだるまを つくったよ|言ってみよう。雪だるまを作ったよ',/ゆきだるま|雪だるま|雪ダルマ|つくった|作った/,'じょうずな ゆきだるまだね|上手な雪だるまだね','ゆきだるまを つくったよ|雪だるまを作ったよ','yukidaruma'),
+   {q:'こおりは どんな かんじ？|氷はどんな感じ？',c:[['tsumetai','tsumetai','つめたい|冷たい',/つめた|冷た|ひや|さむ|寒/,'つめたいね。ひやっと するね|冷たいね。ひやっとするね'],['katai','koori','かたい|固い',/かた|固|硬/,'かたいね。こおってるね|固いね。凍ってるね']]}]}]},
+ {t:'あたたかい もの|温かい物',bg:'heya',steps:[
+  {type:'ask',q:'さむい ひに うれしいのは どれ？|寒い日にうれしいのはどれ？',c:[['あたたかい スープ（すーぷ）|温かいスープ','soup',1],['こおり|氷','koori',0]]},
+  {type:'sort',q:'あたたかい ものを おひめさまに あげよう|温かい物をお姫様にあげよう',z:[['おひめさまに あげる|お姫様にあげる','p-full-tebukuro']],
+   i:[['みかん','mikan',0],['スープ（すーぷ）|スープ','soup',0],['おちゃ|お茶','ocha',0],['こたつ','kotatsu',0]]},
+  {type:'story',p:[['スープ（すーぷ）は あついから、ふーふー してね|スープは熱いから、ふーふーしてね','fuufuu']]},
+  {type:'words',w:[['あまい|甘い','みかんは あまいね|みかんは甘いね','mikan'],['あつい|熱い','ゆげが でて いるよ|湯気が出ているよ','soup'],['ぽかぽか','からだが あたたかい かんじ|体が温かい感じ','kao-attakai']]},
+  {type:'ask',q:'スープ（すーぷ）が あついときは どうする？|スープが熱いときはどうする？',c:[['ふーふー する|ふーふーする','fuufuu',1],['すぐに ごくごく のむ|すぐにごくごく飲む','soup',0]]},
+  {type:'talk',turns:[fyT('いって みよう。あたたかい スープ（すーぷ）、おいしいね|言ってみよう。温かいスープ、美味しいね',/すーぷ|スープ|おいし|美味し|あたたか|温か|暖か/,'ほんとだね。ぽかぽか するね|本当だね。ぽかぽかするね','あたたかい スープ（すーぷ）、おいしいね|温かいスープ、美味しいね','soup'),
+   {q:'なにが のみたい？|何が飲みたい？',c:[['ocha','ocha','おちゃ|お茶',/おちゃ|お茶/,'おちゃ、ほっと するね|お茶、ほっとするね'],['soup','soup','スープ（すーぷ）|スープ',/すーぷ|スープ/,'スープ（すーぷ）、ふーふー してね|スープ、ふーふーしてね']]}]}]},
+ {t:'かんじる ことば|感じる言葉',bg:'heya',steps:[
+  {type:'ask',q:'てが ひえたのは どれかな？|手が冷えたのはどれかな？',c:[['てが ひえる|手が冷える','te-hieru',1],['ぽかぽか','kotatsu-poka',0]]},
+  {type:'ask',q:'いきが しろいのは どれかな？|息が白いのはどれかな？',c:[['はく いきが しろい|吐く息が白い','asa-3',1],['こたつで ぽかぽか|こたつでぽかぽか','kotatsu-poka',0]]},
+  {type:'ask',q:'ぽかぽかなのは どれかな？|ぽかぽかなのはどれかな？',c:[['こたつで ぽかぽか|こたつでぽかぽか','kotatsu-poka',1],['さむくて ぶるぶる|寒くてぶるぶる','kao-samui',0]]},
+  {type:'words',w:[['ひえる|冷える','からだが つめたく なる|体が冷たくなる','te-hieru'],['ふるえる|震える','ぶるぶる うごくこと|ぶるぶる動くこと','kao-samui'],['つめたい|冷たい','さわると ひやっと するよ|触るとひやっとするよ','tsumetai']]},
+  {type:'ask',q:'さむいと からだが ふるえるのは どうしてかな？|寒いと体が震えるのはどうしてかな？',c:[['からだを あたためようと するから|体を温めようとするから','kao-samui',1],['おどりたいから|踊りたいから','kao-attakai',0]]},
+  {type:'talk',turns:[fyT('いって みよう。てが ひえたよ|言ってみよう。手が冷えたよ',/ひえ|冷え|つめた|冷た|て|手/,'ほんとだね。てぶくろを はめようね|本当だね。手袋をはめようね','てが ひえたよ|手が冷えたよ','te-hieru'),
+    fyT('こたつに はいったよ。いって みよう。ぽかぽか してきた|こたつに入ったよ。言ってみよう。ぽかぽかしてきた',/ぽかぽか|ポカポカ|あったか|あたたか|暖か|温か/,'よかった。ぽかぽかだね|よかった。ぽかぽかだね','ぽかぽか してきた','kotatsu-poka')]}]},
+ {t:'てぶくろの ペア（ぺあ）|手袋のペア',bg:'heya',steps:[
+  {type:'ask',q:'てに はめるのは どれかな？|手にはめるのはどれかな？',c:[['てぶくろ|手袋','tebukuro',1],['くつした|靴下','kutsushita',0]]},
+  {type:'pair',q:'おなじ てぶくろを 2つ みつけよう|同じ手袋を二つ見つけよう',flip:1,p:[['ゆきの もよう|雪の模様','te-yuki'],['ほしの もよう|星の模様','te-hoshi'],['みずたま もよう|水玉模様','te-mizutama']]},
+  {type:'pair',q:'こんどは くつしたの ペア（ぺあ）だよ|今度は靴下のペアだよ',p:[['しま もよう|縞模様','ku-shima'],['ほしの もよう|星の模様','ku-hoshi'],['みずたま もよう|水玉模様','ku-mizutama']]},
+  {type:'words',w:[['ペア（ぺあ）|ペア','2つで ひとくみ|ふたつでひとくみ','tebukuro'],['おなじ|同じ','いろも かたちも そっくり|色も形もそっくり','kutsushita'],['もよう|模様','ふくに ついた かざり|服についた飾り','te-mizutama']]},
+  {type:'ask',q:'てぶくろは どうして 2つ あるのかな？|手袋はどうして二つあるのかな？',c:[['てが 2つ あるから|手が二つあるから','ja/jp-te',1],['あたまが 2つ あるから|頭が二つあるから','atama',0]]},
+  {type:'talk',turns:[fyT('いって みよう。おなじ もよう、みつけたよ|言ってみよう。同じ模様、見つけたよ',/おなじ|同じ|もよう|模様|みつけ|見つけ/,'やったね！ そっくりだね|やったね！そっくりだね','おなじ もよう、みつけたよ|同じ模様、見つけたよ','tebukuro'),{q:'てぶくろを はめると どうなる？|手袋をはめるとどうなる？',k:['attakai','samui']}]}]},
+ {t:'おうちで やって みよう|おうちでやってみよう',bg:'heya',note:'ほんとうの まどの そとも みて みよう|本当の窓の外も見てみよう',steps:[
+  {type:'ask',q:'まどの そとは、どんな てんき？ えらんでね|窓の外は、どんな天気？選んでね',c:[['ゆき|雪','ja/jp-yuki',1],['はれ|晴れ','ja/jp-taiyou',1],['くもり|曇り','ja/jp-kumo',1]]},
+  {type:'dress',start:'usu',cold:'きょうの ふくを えらぼう|今日の服を選ぼう',o:[['coat','coat','coat'],['muffler','muffler','coat_muffler'],['boushi','boushi','full']]},
+  {type:'words',w:[['きょう|今日','いまの この ひ|今のこの日','calendar'],['あした|明日','ねて おきたら くる ひ|寝て起きたら来る日','asa-1'],['てんき|天気','はれ、くもり、ゆき|晴れ、曇り、雪','ja/jp-taiyou']]},
+  {type:'ask',q:'あした もっと さむかったら なにを きる？|明日もっと寒かったら何を着る？',c:[['コート（こーと）|コート','coat',1],['うちわ','uchiwa',0]]},
+  {type:'talk',turns:[fyT('いって みよう。きょうは コート（こーと）を きるよ|言ってみよう。今日はコートを着るよ',/コート|こーと|きる|着る|きょう|今日/,'いいね！ ぽかぽかで でかけよう|いいね！ぽかぽかで出かけよう','きょうは コート（こーと）を きるよ|今日はコートを着るよ','coat'),{q:'ほかには なにが いるかな？|ほかには何がいるかな？',k:['muffler','boushi','tebukuro']}]}]}];
+const FYNUM=['ひとつ|一つ','ふたつ|二つ','みっつ|三つ'];
 // 共通の せりふ（こえ）
 const FYL={go:'ふゆの せかいへ いこう|冬の世界へ行こう',next:'どれかな？|どれかな？',ok:'そうだね！|そうだね！',again:'もういちど みて みよう|もう一度見てみよう',mic:'マイク（まいく）を おして、おはなし してね|マイクを押して、お話してね',hear:'きいて いるよ|聞いているよ',retry:'もういちど きかせて？|もう一度聞かせて？',pick:'えを えらんでも いいよ|絵を選んでもいいよ',iru:'はい どうぞ！|はいどうぞ！',iranai:'わかったよ。じゃあ そのまま いこう|分かったよ。じゃあそのまま行こう',agree:'ほんとだね|本当だね',end:'できたね！ ゆきの けっしょうが ひかったよ|出来たね！雪の結晶が光ったよ',mi:'ふゆの おはなしの じかんだよ！|冬のお話の時間だよ！',yes:'いる|いる',no:'いらない|要らない'};
 {const F=$('#fy'),SR=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -7951,7 +8000,7 @@ function frame(body,{bg='kyotsu',p,prog,cls=''}={}){F.innerHTML=`<img class="fyB
 function path(){stop();S=null;const d=DONE(),ok=i=>FYREADY.includes(i);
  frame(`<h2 class="fyH">ふゆの こみち</h2><div class="fyL">${[...Array(18)].map((_,i)=>`<button class="fyK${d[i]?' on':''}" data-set="${i}" ${ok(i)?'':'disabled'} aria-label="${i+1}ばん">❄<b>${i+1}</b>${FYS[i]&&ok(i)?`<small>${tx(FYS[i].t)}</small>`:''}</button>`).join('')}</div>`,{cls:'wide'});sp(FYL.go)}
 function go(i){stop();A();n=0;S=FYS[i];S.i=i;worn=[];const t=tok;load().then(()=>live(t)&&step())}
-function step(){stop();const s=S.steps[n];if(!s)return end();const prog=S.steps.map((_,i)=>`<i class="${i<n?'d':i===n?'n':''}">❄</i>`).join('');({ask,story,find,words,talk,sort,dress,diff})[s.type](s,{bg:S.bg,prog})}
+function step(){stop();const s=S.steps[n];if(!s)return end();const prog=S.steps.map((_,i)=>`<i class="${i<n?'d':i===n?'n':''}">❄</i>`).join('');({ask,story,find,words,talk,sort,dress,diff,pair})[s.type](s,{bg:S.bg,prog})}
 const adv=()=>{n++;step()};
 const panel=t=>`<p class="fyQ">${tx(t)}</p>`;
 // 選ぶ: 1つずつ 光らせて 読んで から「どれかな？」。読み上げの とちゅうの タップも うける
@@ -7975,6 +8024,13 @@ function words(s,o){const heard=new Set();frame(`<div class="fyR">${s.w.map((w,i
 function sort(s,o){let k=0;const put=[[],[]];const show=()=>{stop();const x=s.i[k];frame(panel(s.q)+(x?`<div class="fyNow">${im(x[1])}<span>${tx(x[0])}</span></div>`:'')+`<div class="fyR">${s.z.map((z,j)=>`<button class="fyC fyZ" data-i="${j}">${im(z[1])}<span>${tx(z[0])}</span><div class="fyIn">${put[j].map(p=>im(p)).join('')}</div></button>`).join('')}</div>`,{...o,cls:'wide'})};
  on=async b=>{const j=+b.dataset.i,x=s.i[k];if(!x)return;stop();const t=tok;if(j!==x[2]){await sp(x[0]);if(live(t))sp(FYL.again);return}put[j].push(x[1]);k++;show();const u=tok;await sp(x[0]);if(!live(u))return;if(k===s.i.length){await sp(FYL.ok);if(live(u))adv()}else sp(s.i[k][0])};
  show();(async()=>{const t=tok;await sp(s.q);if(live(t))sp(s.i[k][0])})()}
+// ペアさがし: 同じ 絵を 2つ 押す。見つけた 数を かぞえる
+function pair(s,o){const all=[...s.p.keys(),...s.p.keys()].map((i,n)=>[i,n>=s.p.length&&s.flip]).sort(()=>Math.random()-.5);let sel=null,found=0,busy=false;
+ frame(panel(s.q)+`<div class="fyR fyPr">${all.map(([i,f],n)=>`<button class="fyC${f?' fyFl':''}" data-i="${n}" aria-label="${tx(s.p[i][0])}">${im(s.p[i][1])}</button>`).join('')}</div>`,{...o,cls:'wide'});
+ on=async b=>{const n=+b.dataset.i;if(busy||b.classList.contains('ok'))return;stop();const t=tok;if(sel===null||sel===n){sel=n;b.classList.add('lit');return sp(s.p[all[n][0]][0])}
+  const a=F.querySelector(`.fyPr [data-i="${sel}"]`),hit=all[sel][0]===all[n][0];sel=null;b.classList.add('lit');busy=true;
+  if(hit){[a,b].forEach(e=>e.classList.add('ok'));await sp(FYNUM[found++])}else await sp(FYL.again);
+  if(!live(t))return;[a,b].forEach(e=>e.classList.remove('lit'));busy=false;if(found===s.p.length){busy=true;await sp(FYL.ok);if(live(t))adv()}};sp(s.q)}
 function dress(s,o){let k=0;const show=()=>{const x=s.o[k];stop();frame(panel(s.cold)+`<div class="fyR">${s.o.map((y,i)=>i<k?'':card(FYW[y[0]][0],y[1],i)).join('')}</div>`,{...o,p:k?wearKey():s.start,cls:k?'':'brr'});readAll(k?'ほかにも きよう|ほかにも着よう':s.cold,s.o.slice(k).map(y=>FYW[y[0]][0]),'.fyC')};
  on=async b=>{const x=s.o[+b.dataset.i];stop();if(s.o.every(y=>y===x||worn.includes(y[0])))on=null;const t=tok;worn.push(x[0]);F.querySelector('.fyM').classList.remove('brr');prin(wearKey());await sp(FYW[x[0]][3]);if(!live(t))return;k=s.o.findIndex(y=>!worn.includes(y[0]));if(k<0)adv();else show()};show()}
 // ---- おはなし（マイク）
@@ -8012,8 +8068,8 @@ function talk(s,o){let j=0,miss=0,busy=true,T=null;
   react(i==='no'?'no':T.c?{c:T.c[+i]}:{w:T.k[+i]})};
  turn()}
 async function end(){stop();const i=S.i,t=tok;if(!PV){DONE()[i]=1;save()}
- frame(`<div class="fyWin">❄</div><p class="fyQ">${tx(FYL.end)}</p><button class="fyN" data-i="n">つぎへ</button>`,{bg:S.bg,p:worn.length?wearKey():'zen',cls:'wide'});
- on=()=>{if(MIR&&MIR.v==='fy')miDone();else path()};fanfare();await wait(1200);if(live(t))sp(FYL.end)}
+ frame(`<div class="fyWin">❄</div><p class="fyQ">${tx(FYL.end)}</p>${S.note?`<p class="fyHint">${tx(S.note)}</p>`:''}<button class="fyN" data-i="n">つぎへ</button>`,{bg:S.bg,p:worn.length?wearKey():'zen',cls:'wide'});
+ on=()=>{if(MIR&&MIR.v==='fy')miDone();else path()};fanfare();await wait(1200);if(live(t))await sp(FYL.end);if(S?.note&&live(t))sp(S.note)}
 F.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.f==='x'){stop();if(MIR)return view('home');if(S)return path();return view('home')}
  if(b.dataset.set!=null)return go(+b.dataset.set);if(on&&b.dataset.i!=null)on(b)});
