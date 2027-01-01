@@ -1819,10 +1819,10 @@ body:has(#mi:not([hidden])){color-scheme:light;color:var(--ink)}main:has(>#mi:no
 #et9 .fyC>:first-child{display:block;width:100%;height:min(200px,21vh);object-fit:contain}
 /* 気もちは 顔で わかる → ペンギン1ぴきの 絵は 上半分を 大きく */
 #et9 .fyC>img[src*="et9-penguin"]:not([src*="together"]){object-fit:cover;object-position:50% 0;border-radius:14px}
-#et9 .fyC>img[src*="/bg-"]{object-fit:cover;border-radius:14px}
+#et9 .fyC>img.etBg{object-fit:cover;border-radius:14px}
 .etL{position:relative;display:block;overflow:hidden;border-radius:14px}
 .etL>*,.fyC .etL>*{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%}
-.etL>img[src*="/bg-"]{object-fit:cover}
+.etL>img.etBg{object-fit:cover}
 .etL.sky>:last-child{inset:2% auto auto 50%;width:48%;height:52%}
 .etL.warm>:first-child{width:74%}.etL.warm>:last-child{inset:0 0 auto auto;width:50%;height:54%}
 .etL.love>:first-child{width:80%}.etL.love>:last-child{inset:2% 0 auto auto;width:36%;height:36%}
@@ -1833,10 +1833,10 @@ body:has(#mi:not([hidden])){color-scheme:light;color:var(--ink)}main:has(>#mi:no
 .etGrow{display:flex!important;align-items:flex-end;justify-content:center}
 .etGrow img{flex:none;width:auto;height:28%;aspect-ratio:.6;object-fit:cover}.etGrow img+img{height:52%}.etGrow img+img+img{height:84%}
 .etH{align-self:center;width:min(230px,34vw);height:min(190px,21vh)}.etH>*{width:100%;height:100%;object-fit:contain}
-.etAns{align-self:center;width:min(420px,70vw);height:min(330px,40vh)}.etAns>*{display:block;width:100%;height:100%;object-fit:contain}.etAns>img[src*="/bg-"]{object-fit:cover;border-radius:22px;border:5px solid #fff;box-sizing:border-box}
+.etAns{align-self:center;width:min(420px,70vw);height:min(330px,40vh)}.etAns>*{display:block;width:100%;height:100%;object-fit:contain}.etAns>img.etBg{object-fit:cover;border-radius:22px;border:5px solid #fff;box-sizing:border-box}
 /* 英語のゲーム欄の カードと、セットの 一覧（ふえても 板の 中で たてに 動く） */
 .etIn{background:linear-gradient(120deg,#dcecff,#ffe3f0);box-shadow:0 6px 0 #a9c4e6}.etIn b{color:#2b5c94}.etIn span{color:#b4489a}.duIn.etIn img{object-position:50% 6%}
-.etSets .fyR{gap:18px 22px}.etSets .fyC{position:relative;color:#16305f}
+.etSets .fyR{gap:14px 16px}#et9 .etSets .fyC{width:min(200px,20vw);font-size:clamp(17px,2vw,23px)}#et9 .etSets .fyC>:first-child{height:min(160px,15vh)}.etSets .fyC{position:relative;color:#16305f}
 .etSets .fyC:disabled{cursor:default}.etSets .fyC:disabled>:not(.etLk){opacity:.38;filter:grayscale(.7)}
 #et9 .etLk{position:absolute;right:10px;top:10px;width:46px;height:auto}
 /* 大きな 場面 */
@@ -1877,6 +1877,30 @@ body:has(#mi:not([hidden])){color-scheme:light;color:var(--ink)}main:has(>#mi:no
 @keyframes etAsk{to{box-shadow:inset 0 0 0 4px #7f9fd0,0 0 0 9px #ffe39a}}
 .etBig{flex:1;min-height:0;display:flex;align-items:flex-end;justify-content:center}.etBig>.etMan{width:auto;height:100%}.etBig .etMan>svg>g{animation:none!important}
 #et9 .fyMic:not(.on){animation:etMic 1.2s ease-in-out infinite alternate}@keyframes etMic{to{transform:scale(1.07)}}
+/* Book 1 公園: 横切る（translate は 反転 scale の 前に かかるので、反転した 絵も 同じ 向きに 動く）・はずむ・すべる */
+.etF{scale:-1 1}
+.etP>img[src*="et1-princess"]:not([src*="apple"]){width:82%;margin-inline:auto}.etP>img[src*="p-kutsushita"]{width:88%;margin-inline:auto}
+.etP>img[src*="et1-princess-walking"],.etL.pair>*,.hop>*{animation:etBob .5s ease-in-out infinite alternate}.hop>*{animation-duration:.7s}
+@keyframes etBob{from{transform:translateY(0)}to{transform:translateY(-2.2%)}}
+.etScene>.etL.pair{width:auto;height:100%;aspect-ratio:auto;max-width:96vw;display:flex;align-items:flex-end;justify-content:center;gap:2vw;overflow:visible}
+.etL.pair>*{position:static;width:auto;height:88%;max-width:46vw}.etL.pair>*+*{height:42%;max-width:40vw}.etL.pair.one>*{height:54%;max-width:70vw}
+.cross{--t:4s}.slow{--t:6s}.quick{--t:1.6s}
+.cross>*{animation:etCross var(--t) linear both}.cross.quick>*{animation-iteration-count:2}button.cross>*{animation:etIn calc(var(--t)*.6) ease-out both}
+.quick .pair>*{animation-duration:.2s}
+@keyframes etCross{from{translate:-72vw 0}to{translate:72vw 0}}@keyframes etIn{from{translate:-96vw 0}to{translate:0 0}}
+.etScene>.etL.pass{width:100%;height:100%;aspect-ratio:auto;overflow:visible}.etL.pass>:first-child{height:88%;inset:auto 0 9%}
+.etL.pass>:last-child{inset:auto 0 0;width:min(34vw,46vh);height:auto;margin:auto;animation:etCross var(--t) linear .5s both}
+.etScene>.etL.sunny{width:96vw;height:100%;aspect-ratio:auto;overflow:visible}.etL.sunny>:first-child{width:36%;height:84%}.etL.sunny>:last-child{inset:0 4% auto auto;width:min(17vw,24vh);height:auto}
+.etScene>img.etBg{height:auto;width:auto;max-height:100%;max-width:96%;min-height:0;align-self:center;border-radius:26px;border:6px solid #fff;box-sizing:border-box}
+.etSl{position:relative;display:block;width:min(96vw,(100vh - 190px)*1.5);aspect-ratio:1.5}.etScene>.etSl{align-self:flex-end}
+.etSl>*{position:absolute}.etSl .sl{right:0;bottom:3%;width:66%}.etSl>i{width:24%;left:46%;bottom:53%;animation:etRide 3s ease-in .7s both}.etSl>i>img{display:block;width:100%}.etSl>i>img[src*="bunny"]{width:58%;margin:auto}.etSl>i>img[src*="sliding"]{margin-bottom:-22%}
+.etSl .w{bottom:0;left:0;height:62%}.etSl .w+.w{left:19%;height:34%}
+@keyframes etRide{20%{left:58%;bottom:49%}85%{left:79%;bottom:13%}to{left:82%;bottom:6%}}
+.etO{display:flex;justify-content:center;gap:14px}.etO i{width:min(150px,20vw);height:min(120px,14vh);border:4px dashed #7f9fd0;border-radius:18px;background:rgba(255,255,255,.5);overflow:hidden;box-sizing:border-box}
+.etO i.now{border-color:#ffc23d;background:#fff6cf}.etO i.in{border:4px solid #fff;background:#fff}.etO i.lit{border-color:#ffc23d;box-shadow:0 0 0 6px #ffe39a}.etO i>*{display:block;width:100%;height:100%;object-fit:contain}.etO i>img.etBg{object-fit:cover}
+.etOb{display:flex;flex-direction:column;gap:14px}
+/* 4枚の 問題は 1列に */
+@media all{#et9 .fyB:not(.etSets) .fyC:first-child:nth-last-child(4),#et9 .fyB:not(.etSets) .fyC:first-child:nth-last-child(4)~.fyC{width:min(172px,20.5vw)}#et9 .fyB:not(.etSets) .fyR:has(.fyC:nth-child(4)){gap:12px}}
 /* 縦: 板の 下の 残りを 全部 使って 大きく（あふれる分は 画面の 下へ） */
 @media (orientation:portrait){#et9 .fyM{--pw:min(58vw,37vh)}.etTwo>img{max-width:56vw}.etTwo>img+img{max-width:34vw}.etP{flex:1 1 0;min-height:0;display:flex;flex-direction:column}.etP>img,.etP>.etMan{flex:none;margin-top:auto}.etP>img[src*="penguin"]{max-height:100%;object-fit:contain;object-position:50% 100%}
  .etEnd>img:first-child{left:0;height:20%}.etEnd.win>img+img{height:68%}}
@@ -3671,7 +3695,7 @@ $('#pzBack')?.addEventListener('click',()=>{renderGrid();view('home')});
 {const hold=el=>{let t;el.classList.add('pzHold');const off=()=>{clearTimeout(t);el.classList.remove('hold')},on=e=>{e.preventDefault();off();el.classList.add('hold');t=setTimeout(()=>{off();otn(pzParent)},3000)};
  el.addEventListener('touchstart',on,{passive:false});el.addEventListener('touchend',off);el.addEventListener('touchcancel',off);el.onpointerdown=e=>{if(e.pointerType!=='touch')on(e)};el.onpointerup=e=>{if(e.pointerType!=='touch')off()}};
  const c=$('#pzCorner');if(c){hold(c);const h=c.parentNode.querySelector('.ptitle');if(h)hold(h)}}
-const APP_VER='2027.01.01-1';// こうしん する たび に かえる（おや よう せってい に でる）
+const APP_VER='2027.01.01-2';// こうしん する たび に かえる（おや よう せってい に でる）
 function pzParent(){const cats=Object.keys(PZ.price),st=(k,v)=>`<span class="pzSt"><button data-a="${k}" data-d="-1">−</button><b>${v}</b><button data-a="${k}" data-d="1">＋</button></span>`;
  pzModal(`<h3>おや よう せってい</h3><div class="pzPar">${coHTML()}
  <p>プリンセス <button data-a="all">ぜんいん よぶ</button><button data-a="none">さいしょに もどす</button></p>
@@ -8299,14 +8323,14 @@ $('#fyb')?.addEventListener('click',()=>{A();FY.open()});}
 //FYCODEEND
 //ET9CODE
 // もと: et9_src/ → python3 et9_src/patch_et9.py。入口=今日のミッション（ET9.go(番号)）と 英語のゲーム欄（ET9.open()）
-{// 英語テーマ学習 Book 9「Let's Go Skating（冬）」9-1〜9-4 の 中身。文と順番は book9_src の「詳細設計 v1」が正
+{// 英語テーマ学習の 中身。Book 9「Let's Go Skating（冬）」9-1〜9-4 の 文と順番は book9_src の「詳細設計 v1」が正（Book 1 は 下の方）
 // '画面|読み' の 英語は、1語だけだと 聞き取りにくい物を 読みだけ 変えた（音声認識で くらべて 決めた）
 // 読み上げる文: q=質問・お願い／l=選択肢・ことば／r=反応／ja・note=日本語（8文だけ）。'画面|読み'、'p:'=ペンギンの声 → make_voice.py が 集めて 声にする
 // 絵: p・h・bg（site/fy/ の 名前。'/' が あれば site/ から）。[奥,手前,置き方] は 重ねる。'<' で はじまれば そのまま 出す
 // 選ぶ問題は c の 1番目が 正解（画面では ならびを まぜる）
 // セット: id=本-番号（クリアの記録 got.et9.done の 名前。あとから 変えない）、n・p=英語のゲーム欄の カードの 題名と 絵。SETS の ならび＝ミッションに 出る 順。新しい セットは うしろに 足すだけで 出る
 // BOOKS=親の 設定画面だけに 出す 本の 名前
-const BOOKS={9:"Let's Go Skating（冬）"};
+const BOOKS={9:"Let's Go Skating（冬）",1:'At the Playground（公園・動き）'};
 const WHICH='Which one?',AGAIN='Hmm, listen again.',COMMON={q:[WHICH,AGAIN]};
 // 雪玉: 1枚の絵（et9-snowballs 1200x631）から 大・小を 切り出す。大きさの ちがいは 絵の まま
 const BALL=(x,y,w,h,at='')=>`<svg ${at} viewBox="${x} ${y} ${w} ${h}"><image href="fy/et9-snowballs.webp" width="1200" height="631"/></svg>`,
@@ -8360,14 +8384,66 @@ const SETS=[
  {t:'words',c:[{l:'friend',p:['et9-penguin-happy',HEART,'love']},{l:'together',p:'et9-penguin-together'},{l:'happy',p:'kao-attakai'}]},
  {t:'abc',o:[{q:'Uu, umbrella!|U, umbrella!',c:[W.umbrella,W.vest,W.snowman]},{q:'Vv, vest!|V, vest!',c:[W.vest,W.umbrella,W.snowman]},{q:'Ww, winter!|W, winter!',c:[W.winter,W.umbrella,W.vest]}]},
  {t:'talk',q:'May I join you?',p:'et9-penguin-alone',c:[{l:'May I join you?',p:'et9-penguin-together',re:/join|joy|john|\b(may|my) i\b/i}],r:'p:Yes!',then:(i,s)=>yes(s.r)}]}];
-const F=$('#et9'),SR=window.SpeechRecognition||window.webkitSpeechRecognition,GUIDE='p-full-tebukuro',Q=s=>F.querySelector(s);
-let tok=0,S=null,on=null,again=null,rec=null,recT=0,vox=null,keep;// on=カードなどを 押した時、again=聞き直しボタン
-const tx=s=>s.split('|')[0],show=s=>tx(s).replace(/^p:/,'').replace(/([ァ-ヶー]+)（([ぁ-ゖー]+)）/g,'<ruby>$1<rt>$2</rt></ruby>');
-const pic=p=>Array.isArray(p)?`<span class="etL ${p[2]||''}">${pic(p[0])}${pic(p[1])}</span>`:p[0]==='<'?p:`<img src="${p.includes('/')?p:'fy/'+p}.webp" alt="">`;
+// ---- Book 1「At the Playground（公園・動き）」1-1〜1-4。文と順番は book1_src の「詳細設計 v1」が正
+// セットの g=案内役、m=進みぐあいと おわりの 印、snow:0=雪なし、end.p=おわりの 絵（無ければ Book 9 の 物）。'b:'=うさぎの声、絵の '~'=左右を 反転（かめだけ）
+// gear: v=えらんだ 後の 場面（無ければ PLAY）、o の g=左に 出す 絵、quick=Which one? を 言わない、q が 無ければ 自由えらびなし
+const K1={g:'p-kutsushita',m:'hs/item/hs-star',snow:0,bg:'kouen'},G1='et1-princess-',
+ walk={l:'walk|Walk!',p:G1+'walking',re:/\bw[ao]l?k|\bwoke/i},run={l:'run',p:G1+'running',re:/\br[au]n/i},play={l:'play',p:'et1-play',re:/\bp[lr]ay|\bplate/i},hug={l:'hug',p:'et1-hug',re:/\bh[aou]g/i},
+ slow={l:'slow',p:'~et1-turtle',re:/\bs[ln]ow/i},fast={l:'fast',p:'et1-bunny-running',re:/\bf[ai]r?st/i},
+ halt={l:'stop',p:'et1-card-stop'},go1={l:'go|Go!',p:'et1-card-go'},help={l:'help',p:'et1-help'},Tu={l:'Turtle|Turtle!',p:'~et1-turtle'},Bu={l:'Bunny',p:'et1-bunny'},
+ apple={l:'apple',p:'hs/item/hs-apple'},ant={l:'ant|Ant!',p:'et1-ari'},bed={l:'bed|Bed!',p:'hs/item/bed'},turtle={l:'turtle|Turtle!',p:'~et1-turtle'},
+ WALK={q:'Walk, walk, walk!',p:[G1+'walking','','pair'],cls:'cross',ms:4000},
+ MOVE=[WALK,{q:'Run, run, run!',p:[G1+'running','','pair'],cls:'cross quick',ms:3400},{q:"Let's play!",p:'et1-play',cls:'hop'},{q:'A big hug!',p:'et1-hug',cls:'hop'}],MOVES=[walk,run,play,hug],
+ PACE=[{q:'Slow, slow, slow.',p:[G1+'walking','~et1-turtle','pair'],cls:'cross slow',ms:6000},{q:'Fast, fast, fast!',p:[G1+'running','et1-bunny-running','pair'],cls:'cross quick',ms:3400}],
+ // すべり台: すべる子と、待つ子（左に ならぶ）
+ SLIDE=(r,...w)=>`<span class="etSl"><img class="sl" src="fy/et1-slide.webp" alt=""><i><img src="fy/${r.replace('~','')}.webp" alt=""${r[0]==='~'?' class="etF"':''}></i>${w.map(x=>`<img class="w" src="fy/${x}.webp" alt="">`).join('')}</span>`;
+SETS.push(
+{...K1,id:'1-1',n:'At the Playground',p:'et1-park',end:{q:'Now you! Give a big hug!',p:'et1-hug'},steps:[
+ {t:'scene',q:"It's warm today! Let's play!",p:['p-kutsushita','hs/item/hs-sun','sunny'],bg:'et1-park',cls:'stand'},
+ {t:'gear',o:[{q:'I want to walk!',c:[walk,run,play]},{q:'I want to run!',c:[run,walk,hug]},{q:'I want to play!',c:[play,run,hug]},{q:'I want to hug Bunny!',c:[hug,walk,play]}],v:MOVE,q:'What do you want to do?',c:MOVES},
+ {t:'words',c:[{l:'playground',p:'et1-park'},walk,run]},
+ {t:'think',q:'Where can we run?',ja:'はしって いいのは どこかな？|走っていいのはどこかな？',
+  c:[{l:'At the playground.',p:['et1-park',G1+'running']},{l:'In my room.',p:['bg-room',G1+'running']}],note:'ひろいから、あんぜんだね|広いから、安全だね'},
+ {t:'talk',q:'I want to run!',p:G1+'running',c:MOVES,then:i=>scene(MOVE[i])}]},
+{...K1,id:'1-2',n:'Stop and Go',p:'et1-card-go',steps:[
+ {t:'scene',q:'Turtle is slow.|Turtle is slow!',p:['~et1-turtle','','pair one'],cls:'cross slow',ms:6000},
+ {t:'scene',q:'Bunny is fast!',p:['et1-bunny-running','','pair one'],cls:'cross quick',ms:3400},
+ {t:'gear',o:[{q:"Let's go slow!",c:[slow,fast]},{q:"Let's go fast!",c:[fast,slow]}],v:PACE,q:'Slow or fast?',c:[slow,fast]},
+ {t:'gear',quick:1,o:[{q:'Stop!',c:[halt,go1],g:G1+'walking'},{q:'Go!',c:[go1,halt],g:G1+'stop'},{q:'Stop!',c:[halt,go1],g:G1+'walking'},{q:'Go!',c:[go1,halt],g:G1+'stop'}],
+  v:[{p:[G1+'stop','~et1-turtle','pass'],cls:'slow',ms:5200},{...WALK,q:''},{p:[G1+'stop','et1-bunny-running','pass'],cls:'quick',ms:2600},{...WALK,q:'That was fun!'}]},
+ {t:'words',c:[slow,fast,halt]},
+ {t:'think',q:'A car is coming! What do we do?',ja:'くるまが きたよ。どうする？|車が来たよ。どうする？',h:'et1-car',
+  c:[{l:'Stop.',p:['bg-michi',G1+'stop']},{l:'Run fast!',p:['bg-michi',G1+'running']}],note:'とまれば、あんぜんだね|止まれば、安全だね'},
+ {t:'talk',q:'I want to go fast!',p:G1+'running',c:[fast,slow],then:i=>scene(PACE[1-i])}]},
+{...K1,id:'1-3',n:'Help a Friend',p:'et1-help',steps:[
+ {t:'scene',q:'Oh no! My friend fell down.',p:'et1-bunny-cry',cls:'stand'},
+ {t:'gear',o:[{q:'b:Help, please!',c:[help,run,walk],g:'et1-bunny-cry'},{q:'b:A towel, please.',c:[{l:'a towel|A towel!',p:'hs/item/hs-towel'},{l:'an apple',p:'hs/item/hs-apple'},{l:'a hat',p:'boushi'}],g:'et1-bunny-cry'},{q:'b:A hug, please!',c:[hug,run,walk],g:'et1-bunny'}],
+  v:[{q:'I can help!',p:'et1-help',cls:'hop'},{q:'b:All clean! Thank you!',p:['et1-bunny','hs/item/hs-towel','pair'],cls:'hop'},{q:'b:Thank you, my friend!',p:'et1-hug',cls:'hop'}]},
+ {t:'gear',o:[{q:"Turtle's turn!",c:[Tu,Bu]},{q:"Bunny's turn!",c:[Bu,Tu]}],v:[{q:'Wait, please.',p:SLIDE('~et1-turtle','p-kutsushita','et1-bunny'),ms:4200},{q:'Wait, please.',p:SLIDE('et1-bunny','p-kutsushita'),ms:4200}]},
+ {t:'think',q:'Why do we wait?',ja:'じゅんばんを まつのは どうしてかな？|順番を待つのはどうしてかな？',h:'et1-line',
+  c:[{l:'Everyone can play.',p:'et1-everyone'},{l:'I go first.',p:'et1-me-first'},{l:'No one can play.',p:'et1-park-empty'}],note:'みんなで あそべるからだね|みんなで遊べるからだね'},
+ {t:'scene',q:'My turn! Whee!',p:SLIDE(G1+'sliding'),ms:4200},
+ {t:'words',c:[{l:'friend',p:['et1-bunny',HEART,'love']},help,{l:'wait',p:'et1-line'}]},
+ {t:'talk',q:"Let's play!",p:'et1-play',c:[{l:"Let's play!",p:'et1-play',re:play.re}],r:"b:Yes! Let's play!",then:(i,s)=>scene({q:s.r,p:'et1-everyone'})}]},
+{...K1,id:'1-4',n:'My Day',p:'et1-asa',end:{q:'What a fun day!',p:'et1-play'},steps:[
+ {t:'scene',q:'Good morning!',p:'et1-asa',bg:'room'},
+ {t:'order',o:['First, I wake up.','Next, I eat an apple.','Then, I walk to the playground.','Last, I play with my friend!'].map(q=>({q})),c:[{l:'wake up',p:'et1-asa'},{l:'eat',p:G1+'apple'},{l:'walk',p:['et1-park',G1+'walking']},play]},
+ {t:'scene',q:'Look! An ant!',p:['p-kutsushita','et1-ari','idea'],cls:'stand'},
+ {t:'words',c:[bed,apple,ant]},
+ {t:'abc',o:[{q:'Aa, ant!|A! / Ant!',c:[ant,bed,turtle]},{q:'Aa, apple!|A! / Apple!',c:[apple,bed,turtle]},{q:'Bb, bed!|B! / Bed!',c:[bed,apple,ant]}]},
+ {t:'think',q:'Why do we eat breakfast?',ja:'あさごはんを たべるのは どうしてかな？|朝ごはんを食べるのはどうしてかな？',p:G1+'apple',h:'et1-breakfast',
+  c:[{l:'So we can play!',p:'et1-play'},{l:'So we can sleep!',p:'kao-nemui'}],note:'げんきに あそべるからだね|元気に遊べるからだね'},
+ {t:'talk',q:'I want to play!',p:'et1-play',c:MOVES,then:i=>scene(MOVE[i])}]});
+const F=$('#et9'),SR=window.SpeechRecognition||window.webkitSpeechRecognition,GUIDE=()=>S.g||'p-full-tebukuro',Q=s=>F.querySelector(s);
+let tok=0,S=null,on=null,again=null,rec=null,recT=0,vox={},keep;// on=カードなどを 押した時、again=聞き直しボタン
+const tx=s=>s.split('|')[0],show=s=>tx(s).replace(/^[pb]:/,'').replace(/([ァ-ヶー]+)（([ぁ-ゖー]+)）/g,'<ruby>$1<rt>$2</rt></ruby>');
+// 四角い 場面の 絵（class=etBg）は 枠いっぱいに 出す
+const SCN=/^bg-|^et1-(park|line|every|me-|car$|asa)/,pic=p=>Array.isArray(p)?`<span class="etL ${p[2]||''}">${p.slice(0,2).map(pic).join('')}</span>`:!p||p[0]==='<'?p||'':p[0]==='~'?pic(p.slice(1)).replace('<img','<img class="etF"'):`<img ${SCN.test(p)?'class="etBg" ':''}src="${p.includes('/')?p:'fy/'+p}.webp" alt="">`;
 // 止めると tok が かわり、待っている つづきは 二度と 来ない（前の 画面の 流れは そこで おわり）
 const wait=(ms,t=tok)=>new Promise(r=>setTimeout(()=>t===tok&&!F.hidden&&r(),ms));
 // 声は 事前に 作った物だけ（say() は 声が 無い時 ロボット声に なるので 使わない）。読みこめない時は 文字だけで 進む
-const load=()=>vox??=fetch('fy/et9-voice.json?v='+APP_VER).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>Object.assign(VOX,j)).catch(()=>{vox=null});
+// 声の ファイルは 本ごと（et9-voice.json・et1-voice.json）。開いた 本の 分だけ 読む
+const load=b=>vox[b]??=fetch(`fy/et${b}-voice.json?v=`+APP_VER).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>Object.assign(VOX,j)).catch(()=>{vox[b]=null});
 const sp=async s=>{const t=tok,d=tx(s),sec=await sayParts(['et9:'+d]);return wait(sec?sec*1000+150:600+d.length*70,t)};
 function stopRec(){clearTimeout(recT);const r=rec;rec=null;if(r){r.onresult=r.onerror=r.onend=null;try{r.abort()}catch(e){}}}
 function stop(){tok++;vt++;stopRec();vStop();F.querySelectorAll('.lit').forEach(e=>e.classList.remove('lit'))}
@@ -8389,7 +8465,8 @@ const FACE='<g fill="#3b2f2f"><ellipse cx="318" cy="262" rx="15" ry="20"/><ellip
  WRAP=(y,h)=>`<g class="scarf"><svg x="150" y="${302+y*1.15}" width="460" height="${h*1.15}" viewBox="0 ${y} 400 ${h}"><image href="fy/muffler.webp" width="400" height="400"/></svg></g>`;
 const MAN=(k='')=>`<div class="etMan ${k}"><svg viewBox="0 -90 760 1150"><circle class="at" cx="380" cy="732" r="296"/><circle class="at" cx="380" cy="295" r="152"/><g class="arms"><path class="l" d="M110 640L-10 520M42 572l-52 6M52 582l-14-62"/><path class="r" d="M650 640L770 520M718 572l52 6M708 582l14-62"/></g><g class="big">${BALL(...BIGB,'x="64" y="420" width="632" height="624"')}</g>${WRAP(0,130)}<g class="small">${BALL(...SMLB,'x="210" y="130" width="339" height="330"')}${FACE}</g><g class="nose"><g transform="translate(398 306) rotate(68) scale(.42) translate(-85 -176)"><svg y="176" width="230" height="244" viewBox="0 176 230 244"><image href="hs/item/hs-carrot.webp" width="230" height="420"/></svg></g></g>${WRAP(100,300)}<g class="hat"><image href="fy/boushi.webp" x="215" y="-72" width="330" height="330"/></g></svg>${[0,1,2].map(i=>`<button class="etBtn" data-i="${i}" aria-label="${i+1}" style="top:${65+i*10}%"></button>`).join('')}</div>`;
 const pg=n=>F.querySelectorAll('.fyD img').forEach((e,i)=>e.className=i<n?'d':i===n?'n':'');
-const frame=(h,cls='',bg=S.bg)=>{const m=Q('.fyM'),b=Q('.fyBg'),u=`fy/bg-${bg}.webp`;on=again=null;m.className='fyM '+cls;m.innerHTML=h;if(b.getAttribute('src')!==u)b.src=u};
+const bgf=b=>b.startsWith('et1-')?b:'bg-'+b;
+const frame=(h,cls='',bg=S.bg)=>{const m=Q('.fyM'),b=Q('.fyBg'),u=`fy/${bgf(bg)}.webp`;on=again=null;m.className='fyM '+cls;m.innerHTML=h;if(b.getAttribute('src')!==u)b.src=u};
 const stage=(left,body)=>frame(`<div class="etP">${left}</div><div class="fyB">${body}</div>`),body=h=>{Q('.fyB').innerHTML=h};
 // 着がえ: 絵を 用意してから 入れかえる（ちらつかない）。顔の 場所は 同じ
 const wearing=async p=>{const n=new Image();n.alt='';n.src=`fy/${p}.webp`;await n.decode().catch(()=>{});const P=Q('.etP');P.classList.remove('brr');P.style.setProperty('--w',+(P.style.getPropertyValue('--w')||0)+1);P.querySelector('img').replaceWith(n);n.animate?.([{filter:'brightness(1.7)'},{filter:'none'}],600)};
@@ -8403,13 +8480,13 @@ const pick=(s,ord,{any,both,bad}={})=>new Promise(ok=>{const at=i=>Q(`.fyC[data-
  read(1)});
 // 何度でも 聞ける・見られる 画面: 矢印で 次へ
 const replay=f=>new Promise(ok=>{on=i=>{stop();if(i==='next'){on=null;return ok()}f(i)};f()});
-const scene=(s,tap)=>{const T=tap?'button':'div';frame(`<${T} class="etScene ${s.cls}" ${tap?'data-i="0" aria-label="Play again"':''}>${pic(s.p)}${s.cls==='cold'?PUFF:''}</${T}>${cap(s.q)}${tap?NEXT:''}`,'etWide',s.bg);
- if(!tap)return Promise.all([s.q&&sp(s.q),wait(s.cls==='round'?5700:3300)]).then(()=>wait(600));// 声と 動きの 両方が おわるまで
+const scene=(s,tap)=>{const T=tap?'button':'div';frame(`<${T} class="etScene ${s.cls||''}" ${tap?'data-i="0" aria-label="Play again"':''}>${pic(s.p)}${s.cls==='cold'?PUFF:''}</${T}>${cap(s.q)}${tap?NEXT:''}`,'etWide',s.bg);
+ if(!tap)return Promise.all([s.q&&sp(s.q),wait(s.ms||(s.cls==='round'?5700:3300))]).then(()=>wait(600));// 声と 動きの 両方が おわるまで
  return replay(()=>{Q('.etScene').getAnimations?.({subtree:true}).forEach(a=>{a.currentTime=0;a.play()});if(s.q)sp(s.q)})};
 // ---- 反応（言ってみよう と メインの遊び で 使う）
 const wear=async(p,line)=>{await wearing(p);body(`<p class="fyQ">${show(line)}</p>`);await sp(line);await wait(700)};
 const hello=async line=>{frame(`<div class="etBig">${MAN('big small nose hat scarf btn arms')}</div>${cap(line)}`,'etWide');await sp(line);await wait(1300)};
-const yes=async(line,tap)=>{frame(`<div class="etTwo">${pic(GUIDE)}${pic('et9-penguin-happy')}</div>${cap(line)}`,'etWide');await sp(line);await wait(400);await scene(TOGETHER,tap)};
+const yes=async(line,tap)=>{frame(`<div class="etTwo">${pic(GUIDE())}${pic('et9-penguin-happy')}</div>${cap(line)}`,'etWide');await sp(line);await wait(400);await scene(TOGETHER,tap)};
 // ---- マイク（英語の 見本を まねる）。聞こえた文字は 判定だけに 使い、画面にも 保存にも 残さない。null=使えない、''=聞き取れない
 const hear=()=>new Promise(ok=>{const end=v=>{stopRec();ok(v)};try{const r=rec=new SR();r.lang='en-US';r.continuous=r.interimResults=false;r.maxAlternatives=3;
  r.onresult=e=>end([...e.results[0]].map(x=>x.transcript).join(' / '));r.onerror=e=>end(/no-speech|aborted/.test(e.error)?'':null);r.onend=()=>end('');r.start();recT=setTimeout(()=>end(''),9000)}catch(e){end(null)}});
@@ -8421,8 +8498,8 @@ const STEP={scene:s=>scene(s),
   for(const o of s.o){const m=mix(o.c);body(head(o.q)+cards(o.c,m));
    await pick(o,m,{bad:c=>{if(!c.hot)return sp(AGAIN);P.animate?.([0,-7,7,-7,7,0].map(d=>({transform:`rotate(${d/2}deg) translateX(${d}px)`})),700);return sp(s.hot.r)}});chime();await wearing(o.p);await wait(900)}
   body(`<p class="fyQ">${show(s.r)}</p>`);await sp(s.r);await wait(700)},
- async gear(s){for(const[k,o]of s.o.entries()){const m=mix(o.c);stage(pic(GUIDE),head(o.q)+cards(o.c,m));await pick(o,m);chime();await scene(PLAY[k])}
-  stage(pic(GUIDE),head(s.q)+cards(s.c,keys(s.c)));await scene(PLAY[await pick(s,keys(s.c),{any:1})],1)},
+ async gear(s){for(const[k,o]of s.o.entries()){const m=mix(o.c);stage(pic(o.g||GUIDE()),head(o.q)+cards(o.c,m));await pick(o,m,{both:s.quick});chime();await scene((s.v||PLAY)[k])}
+  if(!s.q)return;stage(pic(GUIDE()),head(s.q)+cards(s.c,keys(s.c)));await scene((s.v||PLAY)[await pick(s,keys(s.c),{any:1})],1)},
  async build(s){stage(MAN(),'');const M=Q('.etMan'),put=k=>{M.classList.add(k);chime();return wait(900)};
   for(const o of s.o){const m=mix(o.c);body(head(o.q)+cards(o.c,m));await pick(o,m);await put(o.k)}
   for(let l=[0,1];l.length;){body(head(s.q)+cards(s.c,l));const i=await pick({q:l.length>1&&s.q,c:s.c},l,{any:1,both:1});l=l.filter(x=>x!==i);await put(['hat','scarf'][i])}
@@ -8431,26 +8508,30 @@ const STEP={scene:s=>scene(s),
   await new Promise(ok=>{const model=async()=>{stop();for(const[i,b]of B.entries()){b.classList.add('lit');await sp(s.n.q[i]);b.classList.remove('lit')}};
    again=model;on=async i=>{if(B[i].classList.contains('ok'))return;stop();B[i].classList.add('ok');await sp(s.n.q[n++]);if(n===3)ok()};model()});
   await hello(s.r)},
- words(s){stage(pic(GUIDE),cards(s.c,keys(s.c))+NEXT);const one=async i=>{const e=Q(`.fyC[data-i="${i}"]`);e.classList.add('lit');await sp(s.c[i].l);e.classList.remove('lit')};
+ // 順番に ならべる: 文を 聞いて 絵を えらぶ → 左の 枠から 入る → さいごに 通して 読む
+ async order(s){stage(pic(GUIDE()),`<div class="etO">${s.o.map(()=>'<i></i>').join('')}</div><div class="etOb"></div>`);const B=Q('.etOb'),I=[...F.querySelectorAll('.etO i')];
+  for(const[k,o]of s.o.entries()){const q={q:o.q,c:s.c.slice(k)},m=mix(q.c);I[k].className='now';B.innerHTML=head(o.q)+cards(q.c,m);await pick(q,m);chime();I[k].className='in';I[k].innerHTML=pic(s.c[k].p);await wait(700)}
+  for(const[k,o]of s.o.entries()){B.innerHTML=`<p class="fyQ">${show(o.q)}</p>`;I[k].classList.add('lit');await sp(o.q);await wait(300);I[k].classList.remove('lit')}await wait(700)},
+ words(s){stage(pic(GUIDE()),cards(s.c,keys(s.c))+NEXT);const one=async i=>{const e=Q(`.fyC[data-i="${i}"]`);e.classList.add('lit');await sp(s.c[i].l);e.classList.remove('lit')};
   return replay(async i=>{if(i)return one(i);await wait(400);for(const k of keys(s.c))await one(k)})},
- async think(s){const m=mix(s.c),L=pic(s.p||GUIDE);stage(L,head(s.q)+`<p class="etJa">${show(s.ja)}</p>`+(s.h?`<div class="etH">${pic(s.h)}</div>`:'')+cards(s.c,m));await pick(s,m);chime();
+ async think(s){const m=mix(s.c),L=pic(s.p||GUIDE());stage(L,head(s.q)+`<p class="etJa">${show(s.ja)}</p>`+(s.h?`<div class="etH">${pic(s.h)}</div>`:'')+cards(s.c,m));await pick(s,m);chime();
   const a=s.c[0];stage(L,`<div class="etAns">${pic(a.p)}</div><p class="fyQ">${show(a.l)}</p><p class="etJa">${show(s.note)}</p>`);await sp(a.l);Q('.etJa').classList.add('on');await sp(s.note);await wait(900)},
- async join(s){frame(`<div class="etTwo">${pic(GUIDE)}${pic('et9-penguin-alone')}</div>${cap(s.q)}`,'etWide');await wait(500);await sp(s.q);await wait(300);await yes(s.r,1)},
+ async join(s){frame(`<div class="etTwo">${pic(GUIDE())}${pic('et9-penguin-alone')}</div>${cap(s.q)}`,'etWide');await wait(500);await sp(s.q);await wait(300);await yes(s.r,1)},
  // 音あそび: 文字は 大きく 添えるだけ（読ませない）
- async abc(s){for(const o of s.o){const m=mix(o.c);stage(pic(GUIDE),`<div class="etQ">${EAR}<p class="etAbc">${o.q.slice(0,2)}</p></div>`+cards(o.c,m));await pick(o,m);chime();await wait(700)}},
+ async abc(s){for(const o of s.o){const m=mix(o.c);stage(pic(GUIDE()),`<div class="etQ">${EAR}<p class="etAbc">${o.q.slice(0,2)}</p></div>`+cards(o.c,m));await pick(o,m);chime();await wait(700)}},
  async talk(s){stage(s.man?MAN('big small nose hat scarf btn'):pic(s.p),head(s.q)+'<div class="fyA"></div>');if(s.cls)Q('.etP').classList.add(s.cls);const a=Q('.fyA');let i=-1;
   if(SR&&got.fyMic!==0)for(let k=0;k<2&&i<0;k++){if(k)await sp(AGAIN);await sp(s.q);const h=await mic(a,s.q);if(h===null)break;i=s.c.findIndex(c=>c.re.test(h))}
   if(i<0){a.innerHTML=cards(s.c,keys(s.c));i=await pick(s,keys(s.c),{any:1})}
   chime();await s.then(i,s)}};
 // おわり: さきに 記録 → 矢印（Back も）で ミッションの つぎへ／一覧へ
-async function end(){if(!PV){DONE()[S.id]=1;save()}const e=S.end||{};pg(9);frame(`<div class="etScene stand etEnd ${e.bg?'win':''}">${pic('kesshou')}${pic('p-full-zen')}</div>${cap(e.q)}${NEXT}`,'etWide',e.bg);
+async function end(){if(!PV){DONE()[S.id]=1;save()}const e=S.end||{};pg(9);frame(`<div class="etScene stand etEnd ${e.bg?'win':''}">${pic(S.m||'kesshou')}${pic(e.p||S.g||'p-full-zen')}</div>${cap(e.q)}${NEXT}`,'etWide',e.bg);
  on=()=>{stop();MIR?miDone():open()};fanfare();if(e.q){await wait(1200);await sp(e.q)}}
 // 絵の 先読み（着がえや 場面の ちらつきを ふせぐ）
-const pics=o=>Object.entries(o||{}).flatMap(([k,v])=>k==='bg'?['bg-'+v]:k==='p'||k==='h'?(Array.isArray(v)?v.slice(0,2):[v]).filter(x=>x[0]!=='<'):v&&typeof v==='object'&&!(v instanceof RegExp)?pics(v):[]);
+const pics=o=>Object.entries(o||{}).flatMap(([k,v])=>k==='bg'?[bgf(v)]:'phgm'.includes(k)?(Array.isArray(v)?v.slice(0,2):[v]).flatMap(x=>x[0]==='<'?[...x.matchAll(/fy\/([\w-]+)\.webp/g)].map(m=>m[1]):x?[x.replace('~','')]:[]):v&&typeof v==='object'&&!(v instanceof RegExp)?pics(v):[]);
 async function go(i){stop();A();S=SETS[i];const t=tok;
- F.innerHTML=`<img class="fyBg" src="fy/bg-${S.bg}.webp" alt="">${SNOW}<div class="fyT"><button class="back">Back</button><div class="fyD">${S.steps.map(()=>pic('kesshou')).join('')}</div><span></span></div><div class="fyM"></div>`;
- keep=[...new Set([...pics({S,T:i===3&&TOGETHER}),GUIDE,'p-full-zen','et9-snowballs'])].map(p=>Object.assign(new Image(),{src:`${p.includes('/')?p:'fy/'+p}.webp`}));
- await load();if(t!==tok||F.hidden)return;
+ F.innerHTML=`<img class="fyBg" src="fy/${bgf(S.bg)}.webp" alt="">${S.snow===0?'':SNOW}<div class="fyT"><button class="back">Back</button><div class="fyD">${S.steps.map(()=>pic(S.m||'kesshou')).join('')}</div><span></span></div><div class="fyM"></div>`;
+ keep=[...new Set([...pics({S,T:i===3&&TOGETHER}),GUIDE(),...(S.g?[]:['p-full-zen','et9-snowballs'])])].map(p=>Object.assign(new Image(),{src:`${p.includes('/')?p:'fy/'+p}.webp`}));
+ await load(S.id.split('-')[0]);if(t!==tok||F.hidden)return;
  for(const[n,s]of S.steps.entries()){pg(n);await STEP[s.t](s)}end()}
 // 英語のゲーム欄から: ミッションで さいごまで 遊んだ セットだけ 開ける（おとな確認中は 全部）
 const LOCK='<svg class="etLk" viewBox="0 0 40 44"><path d="M11 20v-7a9 9 0 0118 0v7" fill="none" stroke="#16305f" stroke-width="5"/><rect x="5" y="19" width="30" height="22" rx="6" fill="#ffc23d" stroke="#16305f" stroke-width="3"/></svg>';
