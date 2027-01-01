@@ -1910,6 +1910,20 @@ body:has(#mi:not([hidden])){color-scheme:light;color:var(--ink)}main:has(>#mi:no
 @media (orientation:portrait){#et9 .fyM{--pw:min(58vw,37vh)}.etTwo>img{max-width:56vw}.etTwo>img+img{max-width:34vw}.etP{flex:1 1 0;min-height:0;display:flex;flex-direction:column}.etP>img,.etP>.etMan{flex:none;margin-top:auto}.etP>img[src*="penguin"]{max-height:100%;object-fit:contain;object-position:50% 100%}
  .etEnd>img:first-child{left:0;height:20%}.etEnd.win>img+img{height:68%}}
 @media (prefers-reduced-motion:reduce){#et9 *,#et9 ::before,#et9 ::after{animation:none!important}}
+/* Watch & Sing!（導入動画）。よこの 絵は これから あそぶ セットの 目じるし */
+#et9 .fyM.etWatch{justify-content:center;gap:12px}
+.etVt{margin:0;padding:2px 30px;border-radius:999px;background:rgba(255,255,255,.85);color:#16305f;font-size:clamp(28px,5vmin,46px)}
+.etV{display:flex;align-items:center;justify-content:center;gap:14px;width:100%}.etV>img{width:min(11vw,120px);height:auto}
+.etVf{position:relative;width:min(70vw,100vh);aspect-ratio:16/9;max-width:860px;overflow:hidden;border-radius:18px;border:5px solid #fff;background:#000}
+.etVy,.etVy iframe,.etVo{position:absolute;inset:0;width:100%;height:100%;border:0}.etVy iframe{pointer-events:none}
+.etVy.ad iframe{pointer-events:auto}
+.etVy.tap iframe{pointer-events:auto;left:-25%;top:-25%;width:150%;height:150%}
+.etVo{display:flex;align-items:center;justify-content:center;background:#dff1fb}.etVo[hidden]{display:none}.etVo>img{max-width:60%;max-height:80%}
+.etVm{margin:0}.etVb{display:flex;align-items:center;gap:28px}
+#et9 .etWatch .etEar{position:static}
+.etPl{width:104px;height:104px;border-radius:50%;border:5px solid #fff;background:linear-gradient(#ff9fbc,#e8618c);box-shadow:0 5px 0 #b94469}.etPl svg{width:60px;height:60px;display:block;margin:auto}.etPl[hidden]{display:none}
+#et9 .etSk{position:static;padding:14px 44px}.etSk svg{display:block;width:84px;height:56px}
+@media (orientation:portrait){.etVf{width:94vw}.etV>img{display:none}.etV>img:first-child{display:block;position:absolute;top:96px;left:12px;width:90px}}
 /*ET9CSSEND*/
 /*EHONCSS*/
 #ehP{position:fixed;inset:0;z-index:63;overflow:auto;-webkit-overflow-scrolling:touch;background:#f3f6fa;color:#34435a;color-scheme:light;font-size:17px;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
@@ -3714,7 +3728,7 @@ $('#pzBack')?.addEventListener('click',()=>{renderGrid();view('home')});
 {const hold=el=>{let t;el.classList.add('pzHold');const off=()=>{clearTimeout(t);el.classList.remove('hold')},on=e=>{e.preventDefault();off();el.classList.add('hold');t=setTimeout(()=>{off();otn(pzParent)},3000)};
  el.addEventListener('touchstart',on,{passive:false});el.addEventListener('touchend',off);el.addEventListener('touchcancel',off);el.onpointerdown=e=>{if(e.pointerType!=='touch')on(e)};el.onpointerup=e=>{if(e.pointerType!=='touch')off()}};
  const c=$('#pzCorner');if(c){hold(c);const h=c.parentNode.querySelector('.ptitle');if(h)hold(h)}}
-const APP_VER='2027.01.01-3';// こうしん する たび に かえる（おや よう せってい に でる）
+const APP_VER='2027.01.01-4';// こうしん する たび に かえる（おや よう せってい に でる）
 function pzParent(){const cats=Object.keys(PZ.price),st=(k,v)=>`<span class="pzSt"><button data-a="${k}" data-d="-1">−</button><b>${v}</b><button data-a="${k}" data-d="1">＋</button></span>`;
  pzModal(`<h3>おや よう せってい</h3><div class="pzPar">${coHTML()}
  <p>プリンセス <button data-a="all">ぜんいん よぶ</button><button data-a="none">さいしょに もどす</button></p>
@@ -8350,7 +8364,7 @@ $('#fyb')?.addEventListener('click',()=>{A();FY.open()});}
 // セット: id=本-番号（クリアの記録 got.et9.done の 名前。あとから 変えない）、n・p=英語のゲーム欄の カードの 題名と 絵。SETS の ならび＝ミッションに 出る 順。新しい セットは うしろに 足すだけで 出る
 // BOOKS=親の 設定画面だけに 出す 本の 名前
 const BOOKS={9:"Let's Go Skating（冬）",1:'At the Playground（公園・動き）'};
-const WHICH='Which one?',AGAIN='Hmm, listen again.',COMMON={q:[WHICH,AGAIN]};
+const WHICH='Which one?',AGAIN='Hmm, listen again.',WATCH={q:'Watch and sing! Tap play, or tap the arrow to skip.',l:'The video can not play now. Tap the arrow!',r:"Let's play!"},COMMON={q:[WHICH,AGAIN],w:WATCH};
 // 雪玉: 1枚の絵（et9-snowballs 1200x631）から 大・小を 切り出す。大きさの ちがいは 絵の まま
 const BALL=(x,y,w,h,at='')=>`<svg ${at} viewBox="${x} ${y} ${w} ${h}"><image href="fy/et9-snowballs.webp" width="1200" height="631"/></svg>`,
  BIGB='3 3 632 624'.split(' '),SMLB='858 298 339 330'.split(' '),
@@ -8367,7 +8381,7 @@ const PLAY=[{l:'skating|Skating!',q:'Skating is fun!',bg:'ike',p:'et9-princess-s
  {l:'sledding|Sledding!',q:'Sledding is fun!|Sled-ding is fun!',bg:'oka',p:'et9-princess-sledding',cls:'slope',re:/\bsl[aeiou]+[dt]|sleigh|threading/i}];
 const TOGETHER={bg:'ike',p:'et9-penguin-together',cls:'round'};
 const SETS=[
-{id:'9-1',n:'Dress Warm',p:'p-coat',bg:'ie',end:{q:'Look out the window. Is it cold today?',bg:'heya'},steps:[
+{id:'9-1',v:['KDE6i_ZZkFU',115],n:'Dress Warm',p:'p-coat',bg:'ie',end:{q:'Look out the window. Is it cold today?',bg:'heya'},steps:[
  {t:'scene',q:"Brr! It's cold!",p:'kao-samui',cls:'cold'},
  {t:'dress',p:'p-usu',o:[
   {q:'I want a coat, please.',c:[W.coat,W.fan,W.ring],p:'p-coat'},
@@ -8380,14 +8394,14 @@ const SETS=[
  {t:'talk',q:"It's cold. I want a coat.",p:'p-usu',cls:'brr',
   c:[{l:"It's cold.",p:'bg-kyotsu',re:/\b(cold|called|gold|code|call|could|old)\b/i},{...W.coat,re:/\b(coats?|court|goat|cote|quote|caught|boat)\b/i}],
   r:"Now I'm warm! Thank you!",then:(i,s)=>wear('p-coat',s.r)}]},
-{id:'9-2',n:"Let's Go Skating!",p:'et9-princess-skating',bg:'ike',steps:[
+{id:'9-2',v:['4hIPBBTiEQ0',101],n:"Let's Go Skating!",p:'et9-princess-skating',bg:'ike',steps:[
  {t:'scene',q:'Look! Ice!',p:'p-full-zen',cls:'stand'},
  {t:'gear',o:[{q:"Let's go skating!",c:[W.skates,W.skis,W.sled]},{q:"Let's go skiing!",c:[W.skis,W.skates,W.sled]},{q:"Let's go sledding!",c:[W.sled,W.skates,W.skis]}],q:'Which one do you like?',c:PLAY},
  {t:'words',c:[{l:'skate',p:'skate'},{l:'ski',p:'ski'},{l:'sled',p:'sori'}]},
  {t:'think',q:'Is the ice slippery?',ja:'こおりの うえは すべるかな？|氷の上はすべるかな？',h:'koori',
   c:[{l:'Yes. Be careful.',p:['bg-ike','et9-princess-walking']},{l:'No. Run fast!',p:['bg-ike','et9-princess-running']}],note:'すべるから、ゆっくりだね'},
  {t:'talk',q:"Let's go skating!",p:'p-full-tebukuro',c:PLAY,then:i=>scene(PLAY[i])}]},
-{id:'9-3',n:'Make a Snowman',p:'yukidaruma',bg:'oka',steps:[
+{id:'9-3',v:['F0Fe576R7C4',123],n:'Make a Snowman',p:'yukidaruma',bg:'oka',steps:[
  {t:'scene',q:"Let's make a snowman!",p:['p-full-zen','yukidaruma','idea'],cls:'stand'},
  {t:'build',o:[{q:'First, a big snowball.',c:[W.big,W.small],k:'big'},{q:'Next, a small snowball.',c:[W.small,W.big],k:'small'},{q:'A carrot nose, please.',c:[W.carrot,W.hat,W.scarf],k:'nose'}],
   q:'A hat and a scarf, please.',c:[W.hat,W.scarf],n:{q:['One,','two,|Two.','three!']},r:'Hello, snowman!'},
@@ -8395,7 +8409,7 @@ const SETS=[
  {t:'think',q:'What happens in the sun?',ja:'おひさまに あたると、ゆきだるまは どうなるかな？|お日さまに当たると、雪だるまはどうなるかな？',h:['yukidaruma','hs/item/hs-sun','warm'],
   c:[{l:'It melts.',p:'et9-snowman-melting'},{l:'It grows.',p:GROW}],note:'とけて みずに なっちゃうね|とけて水になっちゃうね'},
  {t:'talk',q:'Hello, snowman!',man:1,c:[{l:'Hello, snowman!',p:'yukidaruma',re:/hello|hallo|hullo|\bhi\b|snow|\bman\b/i}],r:'Hello, snowman!',then:(i,s)=>hello(s.r)}]},
-{id:'9-4',n:'May I Join You?',p:'et9-penguin-together',bg:'ike',steps:[
+{id:'9-4',v:['JkiglO98YYo',126],n:'May I Join You?',p:'et9-penguin-together',bg:'ike',steps:[
  {t:'scene',p:'et9-penguin-alone',cls:'alone'},
  {t:'think',q:'How does he feel?',ja:'ペンギン（ぺんぎん）さんは どんな きもちかな？|ペンギンさんはどんな気持ちかな？',p:'et9-penguin-alone',
   c:[{l:'He is sad.',p:'et9-penguin-alone'},{l:'He is happy.',p:'et9-penguin-happy'},{l:'He is sleepy.',p:'et9-penguin-sleepy'}],note:'ひとりで さみしいんだね'},
@@ -8465,7 +8479,7 @@ const wait=(ms,t=tok)=>new Promise(r=>setTimeout(()=>t===tok&&!F.hidden&&r(),ms)
 const load=b=>vox[b]??=fetch(`fy/et${b}-voice.json?v=`+APP_VER).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>Object.assign(VOX,j)).catch(()=>{vox[b]=null});
 const sp=async s=>{const t=tok,d=tx(s),sec=await sayParts(['et9:'+d]);return wait(sec?sec*1000+150:600+d.length*70,t)};
 function stopRec(){clearTimeout(recT);const r=rec;rec=null;if(r){r.onresult=r.onerror=r.onend=null;try{r.abort()}catch(e){}}}
-function stop(){tok++;vt++;stopRec();vStop();F.querySelectorAll('.lit').forEach(e=>e.classList.remove('lit'))}
+function stop(){vEnd?.();tok++;vt++;stopRec();vStop();F.querySelectorAll('.lit').forEach(e=>e.classList.remove('lit'))}
 miX.push(stop);
 // クリアの記録 got.et9={done:{'9-1':1}}。書くのは end() だけ（おとな確認中 PV は 書かない）。next()=つぎの まだの セット、ぜんぶ おわったら null
 const ob=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{},DONE=()=>{const e=got.et9=ob(got.et9);return e.done=ob(e.done)};
@@ -8542,6 +8556,36 @@ const STEP={scene:s=>scene(s),
   if(SR&&got.fyMic!==0)for(let k=0;k<2&&i<0;k++){if(k)await sp(AGAIN);await sp(s.q);const h=await mic(a,s.q);if(h===null)break;i=s.c.findIndex(c=>c.re.test(h))}
   if(i<0){a.innerHTML=cards(s.c,keys(s.c));i=await pick(s,keys(s.c),{any:1})}
   chime();await s.then(i,s)}};
+// ---- Watch & Sing!: きょうの ミッションの ときだけ、Book 9 の セットの まえに 1本。何も 記録しない
+// おわり（1.5びょう前）・矢印（スキップ）・失敗の どれでも セットへ。プレイヤーの しくみは 曜日ソング（dw.js）と 同じ
+let vEnd=null;
+const IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1;
+const watch=([id,dur])=>new Promise(done=>{const t=tok;let yp=null,iv=0,to=0,rv=0,st='load',isAd=0,on_=0,pt=0,pa=0;
+ frame(`<h2 class="etVt">Watch &amp; Sing!</h2><div class="etV">${pic(S.p)}<div class="etVf"><div class="etVy"><div id="etVi"></div></div><div class="etVo">${pic(S.p)}</div></div>${pic(S.p)}</div><p class="fyQ etVm" hidden></p><div class="etVb">${EAR}<button class="etPl" data-i="play" aria-label="Play" hidden><svg viewBox="0 0 40 40"><path d="M11 6l24 14-24 14z" fill="#fff"/></svg></button><button class="fyN etSk" data-i="next" aria-label="Skip"><svg viewBox="0 0 48 32"><path d="M4 5l15 11L4 27zM21 5l15 11-15 11z" fill="#fff"/><path d="M41 5v22" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg></button></div>`,'etWide etWatch');
+ const Y=Q('.etVy'),el=s=>Q(s);
+ const kill=vEnd=()=>{vEnd=null;clearInterval(iv);clearTimeout(to);clearTimeout(rv);removeEventListener('blur',blur);document.removeEventListener('visibilitychange',hide);try{yp&&yp.destroy()}catch(e){}yp=null;Y.innerHTML=''};
+ // load（よみこみ）／go（▶ まち・やすみ）／tap（iPad: iframe の ▶ を じかに タップ）／play／ng（みられない）
+ const set=s=>{st=s;const o=el('.etVo');if(!o)return;o.hidden=s==='play'||s==='tap';Y.classList.toggle('tap',s==='tap');el('.etPl').hidden=s!=='go';const m=el('.etVm');m.hidden=s!=='tap'&&s!=='ng';m.textContent=s==='ng'?WATCH.l:'Tap ▶'};
+ const end=()=>{if(t!==tok)return;kill();on=again=null;done()};
+ const ng=()=>{if(t!==tok||st==='ng')return;clearTimeout(to);clearInterval(iv);try{yp&&yp.destroy()}catch(e){}yp=null;Y.innerHTML='';set('ng');sp(WATCH.l)};
+ const play=()=>{if(!yp)return;stop_();try{yp.playVideo()}catch(e){}};
+ const stop_=()=>{vt++;vStop();try{vsrc.stop()}catch(e){}};// 案内の 声を 止める（tok は 変えない）
+ const blur=()=>setTimeout(()=>{if(st==='tap'&&yp&&Y.contains(document.activeElement))play()},500);
+ const hide=()=>{if(document.hidden&&st==='play'&&yp){set('go');try{yp.pauseVideo()}catch(e){}}};
+ addEventListener('blur',blur);document.addEventListener('visibilitychange',hide);
+ on=async i=>{if(i==='play')return play();if(i!=='next')return;on=again=null;kill();stop_();await sp(WATCH.r);done()};
+ again=()=>{if(st!=='play')sp(st==='ng'?WATCH.l:WATCH.q)};
+ to=setTimeout(()=>{if(st==='load')ng()},12000);
+ sp(WATCH.q);
+ ytApi().then(()=>{if(t!==tok||!Y.isConnected||!el('#etVi'))return;yp=new YT.Player('etVi',{videoId:id,playerVars:{playsinline:1,controls:0,fs:0,disablekb:1,iv_load_policy:3,rel:0,autoplay:0,hl:'en',cc_load_policy:1,cc_lang_pref:'en'},events:{
+  onReady:()=>{if(t!==tok||!yp)return;clearTimeout(to);set(IOS?'tap':'go');
+   // 0.1びょうごと: CM の あいだ だけ iframe を おせる（.ad）、本編の おわり 1.5びょう前に とじる
+   iv=setInterval(()=>{if(t!==tok||!yp?.getCurrentTime)return;let a=false,n=0;try{const d=yp.getVideoData(),len=yp.getDuration(),ps=yp.getPlayerState();n=yp.getCurrentTime();
+     if(ps!==-1)pa=0;else if(n>pt&&pt>0)pa=1;pt=n;a=!!pa||!!(d?.video_id&&d.video_id!==id)||!!(on_&&len>1&&Math.abs(len-dur)>3)}catch(e){return}
+    if(a!==!!isAd){isAd=a;Y.classList.toggle('ad',a);if(a){stop_();set('play')}}
+    if(!a&&st==='play'&&n>=dur-1.5)end()},100)},
+  onError:ng,
+  onStateChange:e=>{if(t!==tok)return;if(e.data===1){on_=1;stop_();set('play')}else if(e.data===2&&on_&&st==='play'&&!isAd)setTimeout(()=>{if(t===tok&&yp?.getPlayerState()===2&&st==='play')set('go')},500);else if(e.data===0&&!isAd)end()}}})}).catch(ng)});
 // おわり: さきに 記録 → 矢印（Back も）で ミッションの つぎへ／一覧へ
 async function end(){if(!PV){DONE()[S.id]=1;save()}const e=S.end||{};pg(9);frame(`<div class="etScene stand etEnd ${e.bg?'win':''}">${pic(S.m||'kesshou')}${pic(e.p||S.g||'p-full-zen')}</div>${cap(e.q)}${NEXT}`,'etWide',e.bg);
  on=()=>{stop();MIR?miDone():open()};fanfare();if(e.q){await wait(1200);await sp(e.q)}}
@@ -8551,6 +8595,7 @@ async function go(i){stop();A();S=SETS[i];const t=tok;
  F.innerHTML=`<img class="fyBg" src="fy/${bgf(S.bg)}.webp" alt="">${S.snow===0?'':SNOW}<div class="fyT"><button class="back">Back</button><div class="fyD">${S.steps.map(()=>pic(S.m||'kesshou')).join('')}</div><span></span></div><div class="fyM"></div>`;
  keep=[...new Set([...pics({S,T:i===3&&TOGETHER}),GUIDE(),...(S.g?[]:['p-full-zen','et9-snowballs'])])].map(p=>Object.assign(new Image(),{src:`${p.includes('/')?p:'fy/'+p}.webp`}));
  await load(S.id.split('-')[0]);if(t!==tok||F.hidden)return;
+ if(MIR&&S.v){await watch(S.v);if(t!==tok||F.hidden)return}
  for(const[n,s]of S.steps.entries()){pg(n);await STEP[s.t](s)}end()}
 // 英語のゲーム欄から: ミッションで さいごまで 遊んだ セットだけ 開ける（おとな確認中は 全部）
 const LOCK='<svg class="etLk" viewBox="0 0 40 44"><path d="M11 20v-7a9 9 0 0118 0v7" fill="none" stroke="#16305f" stroke-width="5"/><rect x="5" y="19" width="30" height="22" rx="6" fill="#ffc23d" stroke="#16305f" stroke-width="3"/></svg>';
