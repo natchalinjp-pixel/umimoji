@@ -3728,7 +3728,7 @@ $('#pzBack')?.addEventListener('click',()=>{renderGrid();view('home')});
 {const hold=el=>{let t;el.classList.add('pzHold');const off=()=>{clearTimeout(t);el.classList.remove('hold')},on=e=>{e.preventDefault();off();el.classList.add('hold');t=setTimeout(()=>{off();otn(pzParent)},3000)};
  el.addEventListener('touchstart',on,{passive:false});el.addEventListener('touchend',off);el.addEventListener('touchcancel',off);el.onpointerdown=e=>{if(e.pointerType!=='touch')on(e)};el.onpointerup=e=>{if(e.pointerType!=='touch')off()}};
  const c=$('#pzCorner');if(c){hold(c);const h=c.parentNode.querySelector('.ptitle');if(h)hold(h)}}
-const APP_VER='2027.01.01-4';// こうしん する たび に かえる（おや よう せってい に でる）
+const APP_VER='2027.01.02-1';// こうしん する たび に かえる（おや よう せってい に でる）
 function pzParent(){const cats=Object.keys(PZ.price),st=(k,v)=>`<span class="pzSt"><button data-a="${k}" data-d="-1">−</button><b>${v}</b><button data-a="${k}" data-d="1">＋</button></span>`;
  pzModal(`<h3>おや よう せってい</h3><div class="pzPar">${coHTML()}
  <p>プリンセス <button data-a="all">ぜんいん よぶ</button><button data-a="none">さいしょに もどす</button></p>
@@ -8561,9 +8561,10 @@ const STEP={scene:s=>scene(s),
 let vEnd=null;
 const IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1;
 const watch=([id,dur])=>new Promise(done=>{const t=tok;let yp=null,iv=0,to=0,rv=0,st='load',isAd=0,on_=0,pt=0,pa=0;
+ const bw=bgW;bgm('off');// 動画の 画面の あいだは BGM を 止める（kill で もどす）
  frame(`<h2 class="etVt">Watch &amp; Sing!</h2><div class="etV">${pic(S.p)}<div class="etVf"><div class="etVy"><div id="etVi"></div></div><div class="etVo">${pic(S.p)}</div></div>${pic(S.p)}</div><p class="fyQ etVm" hidden></p><div class="etVb">${EAR}<button class="etPl" data-i="play" aria-label="Play" hidden><svg viewBox="0 0 40 40"><path d="M11 6l24 14-24 14z" fill="#fff"/></svg></button><button class="fyN etSk" data-i="next" aria-label="Skip"><svg viewBox="0 0 48 32"><path d="M4 5l15 11L4 27zM21 5l15 11-15 11z" fill="#fff"/><path d="M41 5v22" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg></button></div>`,'etWide etWatch');
  const Y=Q('.etVy'),el=s=>Q(s);
- const kill=vEnd=()=>{vEnd=null;clearInterval(iv);clearTimeout(to);clearTimeout(rv);removeEventListener('blur',blur);document.removeEventListener('visibilitychange',hide);try{yp&&yp.destroy()}catch(e){}yp=null;Y.innerHTML=''};
+ const kill=vEnd=()=>{vEnd=null;if(bgW==='off')bgm(bw);clearInterval(iv);clearTimeout(to);clearTimeout(rv);removeEventListener('blur',blur);document.removeEventListener('visibilitychange',hide);try{yp&&yp.destroy()}catch(e){}yp=null;Y.innerHTML=''};
  // load（よみこみ）／go（▶ まち・やすみ）／tap（iPad: iframe の ▶ を じかに タップ）／play／ng（みられない）
  const set=s=>{st=s;const o=el('.etVo');if(!o)return;o.hidden=s==='play'||s==='tap';Y.classList.toggle('tap',s==='tap');el('.etPl').hidden=s!=='go';const m=el('.etVm');m.hidden=s!=='tap'&&s!=='ng';m.textContent=s==='ng'?WATCH.l:'Tap ▶'};
  const end=()=>{if(t!==tok)return;kill();on=again=null;done()};
